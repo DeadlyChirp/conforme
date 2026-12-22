@@ -250,6 +250,7 @@ export function startHero(): void {
     $("#detail").replaceChildren(el("strong", { class: "cue" }, `${t.turn}. `), el("span", { class: "what" }, say(purpose(WHEEL[at]).detail[lang])), el("span", { class: "hidden" }, say(` ${current.ban ? t.banned : t.points(n)} ${current.ban ? ref(current.ban.text, lang) : ""}. ${t.unchanged}`)));
     labels.forEach((l, k) => {
       l.classList.toggle("on", k === at);
+      l.classList.toggle("far", Math.abs(k - at) > 2);
       l.querySelector("input")!.checked = k === at;
     });
     up.disabled = at === 0;

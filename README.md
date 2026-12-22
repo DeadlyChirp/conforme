@@ -13,7 +13,7 @@ Live demo: https://conforme.longtang.workers.dev (address planned, see `the work
 ## What it does
 
 1. **The wheel.** Twelve lines call a language model and test a score. The visitor turns the wheel of uses. The code does not change. The file goes from 1 point (fix spelling) to 14 (answer customers), 29 (grade papers), 30 (sort CVs), and ends on one red page for a practice listed in Article 5 (read a worker's emotion on their face or in their voice). These numbers are computed in the page by the rule engine, for someone who both wrote and uses the code, at today's date.
-2. **A repository.** A public GitHub address, a local folder, or three stored examples. The browser reads the files, asks for the use and the role, and writes the draft: where AI is called, what seems to go in, who receives it, the points that would apply with their condition and date, the draft entry for the record of processing, and the questions for the lawyer. Each item links to the line and the commit.
+2. **A repository.** A public GitHub address, a local folder, or three stored examples. The browser reads the files, asks for the use and the role, and writes the draft: where AI is called, what seems to go in, who receives it, the points that would apply with their condition and date, the draft entry for the record of processing, and the questions for the lawyer. Each item links to the line and the commit. Uses seen only in tests, examples and scripts are counted and set aside.
 3. **The guard.** `conforme.yml` lists the declared uses. `conforme check` exits with 1 when a call is not declared, and prints the line and the question.
 
 ## How it works

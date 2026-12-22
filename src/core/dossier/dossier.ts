@@ -109,7 +109,7 @@ export const cite = (t: LawText, lang: Lang): string => {
 };
 
 /** French typography: narrow no-break space before double punctuation. */
-export const typo = (s: string, lang: Lang): string => (lang === "fr" ? s.replace(/ ([;!?»])/g, "\u202f$1").replace(/ :/g, "\u00a0:").replace(/« /g, "«\u202f").replace(/'/g, "’") : s);
+export const typo = (s: string, lang: Lang): string => (lang === "fr" ? s.replace(/ ([;!?»])/g, "\u202f$1").replace(/ :/g, "\u00a0:").replace(/« /g, "«\u202f").replace(/'/g, "’") : s.replace(/'/g, "’"));
 
 /** Lines listed in the inventory before the rest is counted. */
 const MOST = 40;
@@ -175,7 +175,8 @@ export function toMarkdown(d: Dossier, lang: Lang): string {
   p(...LIMITS.map((x) => `- ${t(x)}`));
   p(lawSources(lang));
   p(`> **${t(NOTICE)}**`);
-  return typo(L.join("\n"), lang).replace(/`[^`\n]*`/g, (m) => m).replace(/\n{3,}/g, "\n\n");
+  // Code between backquotes and link targets stay as they are in the repository
+  return L.join("\n").split(/(`[^`\n]*`|\]\([^)\s]*\))/).map((part, i) => (i % 2 ? part : typo(part, lang))).join("").replace(/\n{3,}/g, "\n\n");
 }
 
 /** Words that would sound like a verdict on a repository. They are kept out of every generated text, and a test checks it. */

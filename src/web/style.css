@@ -98,6 +98,7 @@ main > section, footer { padding-inline: var(--edge); max-width: 1392px; margin-
 .drag .cylinder, .drag.drum::before, .drag.drum::after { transition: none; }
 .drum label { position: absolute; inset: calc(50% - 22px) 16px auto; height: 44px; display: flex; align-items: center; justify-content: center; text-align: center; font: 500 1.0625rem / 1.15 var(--slab); backface-visibility: hidden; transform: rotateX(calc(var(--k) * -25deg)) translateZ(104px); cursor: pointer; color: var(--quiet); transition: color 0.2s; }
 .drum input { position: absolute; opacity: 0; pointer-events: none; }
+.drum label.far { color: transparent; }
 .drum label.on { color: #fff; font-weight: 700; font-size: 1.1875rem; }
 .turners { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
 .turners button { width: 48px; height: 44px; padding: 0; border: 2px solid var(--ink); border-radius: var(--round); background: none; display: grid; place-items: center; }

@@ -42,6 +42,10 @@ describe("the draft file", () => {
   it("links each use to the line and the commit", () => {
     expect(toMarkdown(draft(source, hero, "cv", "both", NOW), "fr")).toContain("[lire.py:6](https://github.com/exemple/depot/blob/abc/lire.py#L6)");
   });
+  it("leaves the code it quotes as it is", () => {
+    const quoted = hero.map((f) => ({ ...f, excerpt: "ask(row['cv'] ? 1 : 0)" }));
+    expect(toMarkdown(draft(source, quoted, "cv", "both", NOW), "fr")).toContain("`ask(row['cv'] ? 1 : 0)`");
+  });
   it("sets tests aside, and counts them", () => {
     const inTests = hero.map((f) => ({ ...f, file: "tests/test_lire.py" }));
     const d = draft(source, [...hero, ...inTests], "cv", "both", NOW);

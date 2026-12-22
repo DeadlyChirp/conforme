@@ -133,7 +133,7 @@ Aucun indice dans les noms ou les consignes. À vérifier avec l’équipe.
 5. Faut-il enregistrer le système dans la base de l’Union, et à partir de quand ? L’article 113 modifié ne reporte pas l’article 49, alors que le classement dont il dépend est reporté. (Règlement IA, article 49(1)) [lire.py:6](https://github.com/exemple/depot/blob/abc/lire.py#L6)
 6. À partir de quand une personne peut-elle demander une explication ? Même doute de date que pour l’article 49. (Règlement IA, article 86(1)) [lire.py:6](https://github.com/exemple/depot/blob/abc/lire.py#L6)
 7. Le système est-il déjà en service, et une modification importante est-elle prévue ? La règle de transition en dépend. (Règlement IA, article 111(2)) [lire.py:6](https://github.com/exemple/depot/blob/abc/lire.py#L6)
-8. Êtes-vous un organisme public ou un service public privé ? Une analyse d’impact sur les droits fondamentaux serait alors due. (Règlement IA, article 27(1)) [lire.py:6](https://github.com/exemple/depot/blob/abc/lire.py#L6)
+8. Êtes-vous un organisme public, ou une entreprise privée qui rend un service public ? Une analyse d’impact sur les droits fondamentaux serait alors due. (Règlement IA, article 27(1)) [lire.py:6](https://github.com/exemple/depot/blob/abc/lire.py#L6)
 9. Une analyse d’impact relative à la protection des données a-t-elle été faite avant la mise en service ? (RGPD, article 35(1) ; RGPD, article 35(3)) [lire.py:9](https://github.com/exemple/depot/blob/abc/lire.py#L9)
 
 ## Points applicables sous condition (30)
