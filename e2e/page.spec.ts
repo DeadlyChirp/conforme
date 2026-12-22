@@ -55,6 +55,20 @@ test("the wheel with the keyboard, and by dragging", async ({ page }) => {
   await expect(page.getByRole("radio", { name: "trier des CV" })).toBeChecked();
 });
 
+test("a scroll that began on the page does not turn the wheel", async ({ page }) => {
+  await page.goto("/");
+  const spelling = page.getByRole("radio", { name: "corriger l’orthographe" });
+  await page.locator(".drum").hover();
+  await page.evaluate(() => new Promise((r) => { addEventListener("scroll", r, { once: true }); scrollBy(0, 20); }));
+  await page.mouse.wheel(0, 40);
+  await page.waitForTimeout(700);
+  await expect(spelling).toBeChecked();
+  await page.locator(".drum").hover();
+  await page.waitForTimeout(500);
+  await page.mouse.wheel(0, 40);
+  await expect(page.getByRole("radio", { name: "répondre aux clients" })).toBeChecked();
+});
+
 test("a stored example becomes a draft, and the use changes it", async ({ page }) => {
   await page.goto("/");
   await page.locator("#repo").scrollIntoViewIfNeeded();

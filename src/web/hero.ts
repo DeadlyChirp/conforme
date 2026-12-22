@@ -5,14 +5,13 @@ import { purpose, WHEEL } from "../core/law/purposes.ts";
 import { isGdpr, ref, said, title } from "../core/law/texts.ts";
 import type { Finding } from "../core/types.ts";
 import hero from "../data/hero.json" with { type: "json" };
-import { $, el, lang, say, t } from "./dom.ts";
+import { $, el, lang, say, svg, t } from "./dom.ts";
 
 /** Stored result of the scan of the twelve lines. A test checks that a fresh scan gives the same. */
 const findings = hero as Finding[];
 const today = new Date();
 const STEP = 45;
 const still = matchMedia("(prefers-reduced-motion: reduce)");
-const svg = <T extends SVGElement>(tag: string): T => document.createElementNS("http://www.w3.org/2000/svg", tag) as T;
 
 export function startHero(): void {
   const section = $("#hero");
@@ -79,9 +78,12 @@ export function startHero(): void {
   addEventListener("pointerup", release);
   addEventListener("pointercancel", release);
   let last = 0;
+  let scrolled = -1000;
+  addEventListener("scroll", () => (scrolled = performance.now()), { passive: true });
   drum.addEventListener("wheel", (e) => {
     const next = clamp(at + Math.sign(e.deltaY));
     if (next === at) return; // at the end of the wheel, the page scrolls again
+    if (performance.now() - scrolled < 400) return; // a scroll that began on the page goes on, even when the wheel passes under the pointer
     e.preventDefault();
     if (e.timeStamp - last < 220) return;
     last = e.timeStamp;
@@ -104,7 +106,10 @@ export function startHero(): void {
     for (const c of id) h = (h * 31 + c.charCodeAt(0)) >>> 0;
     return (h % 1000) / 500 - 1;
   };
-  const tabText = (i: Item): string => (i.text.id.startsWith("AIA-A3") ? `III, ${i.text.paragraph}` : ref(i.text, lang));
+  const tabText = (i: Item): HTMLElement[] => [
+    el("b", {}, i.text.id.startsWith("AIA-A3") ? `III, ${i.text.paragraph}` : ref(i.text, lang)),
+    el("span", {}, say(title(i.text)[lang].replace(/^Annexe? III[^:]*: */, ""))),
+  ];
 
   function light(item?: Item): void {
     threads.classList.toggle("focus", !!item);
@@ -128,7 +133,7 @@ export function startHero(): void {
       const id = item.text.id;
       let s = sheets.get(id);
       if (!s) {
-        const tab = el("div", { class: `tab${isGdpr(item.text) ? "" : " act"}${item.inForce ? "" : " later"}` }, tabText(item));
+        const tab = el("div", { class: `tab${isGdpr(item.text) ? "" : " act"}${item.inForce ? "" : " later"}` }, ...tabText(item));
         s = el("div", { class: "sheet away", "--x": (jitter(id, 1) * 2.5).toFixed(1), "--y": (jitter(id, 2) * 1.5).toFixed(1), "--r": (jitter(id, 3) * 0.28).toFixed(2), "--i": i }, el("div", { class: "side" }), el("div", { class: "front" }, tab));
         s.addEventListener("pointerenter", () => { const now = current.items.find((x) => x.text.id === id); if (now) light(now); });
         s.addEventListener("pointerleave", () => light());
@@ -192,15 +197,19 @@ export function startHero(): void {
       if (!lines.includes(line)) continue;
       const x = codeBox.right - box.left;
       const py = y - box.top;
-      if (wide) path({ line: String(line) }, `M${x} ${py}C${x + 34} ${py} ${left - 34} ${mid} ${left} ${mid}`, "in", 0);
-      else path({ line: String(line) }, `M${x} ${py}C${x + 14} ${py} ${x + 12} ${mid - 20} ${right - 1} ${mid}`, "in", 0);
+      if (!wide) path({ line: String(line) }, `M${x} ${py}C${x + 14} ${py} ${x + 12} ${mid - 20} ${right - 1} ${mid}`, "in", 0);
     }
     rows.forEach((r, i) => r.classList.toggle("tied", lines.includes(i + 1)));
+    const at0 = stage.getBoundingClientRect();
     current.items.forEach((item, i) => {
-      const target = current.ban ? stage.getBoundingClientRect() : probes[i].getBoundingClientRect();
-      const x = target.left - box.left + (current.ban && !wide ? 8 : 0);
-      const y = (current.ban ? target.bottom - 200 : target.top) - box.top;
-      const shape = wide ? `M${right} ${mid}C${right + 34} ${mid} ${x - 40} ${y} ${x} ${y}` : `M${left + 1} ${mid}C${left - 12} ${mid + 34} ${x - 14} ${y - 26} ${x} ${y}`;
+      const target = current.ban ? { left: at0.left + page.offsetLeft, top: at0.top + page.offsetTop + page.offsetHeight * 0.4 } : probes[i].getBoundingClientRect();
+      const x = target.left - box.left;
+      const y = target.top - box.top;
+      // Wide: the thread goes from the line of code to its sheet. Narrow: it passes behind the wheel, which lies between the two.
+      const row = rows[item.evidence[0].line - 1].getBoundingClientRect();
+      const [ax, ay] = [codeBox.right - box.left, row.top + row.height / 2 - box.top];
+      const bend = (x - ax) * 0.55;
+      const shape = wide ? `M${ax} ${ay}C${ax + bend} ${ay} ${x - bend} ${y} ${x} ${y}` : `M${left + 1} ${mid}C${left - 12} ${mid + 34} ${x - 14} ${y - 26} ${x} ${y}`;
       path({ id: item.text.id }, shape, "", 180 + i * 22);
     });
     threads.replaceChildren(...paths);

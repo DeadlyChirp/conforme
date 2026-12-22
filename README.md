@@ -8,7 +8,7 @@ Personal project by Thanh Long Tang, built with AI assistance in December 2026. 
 
 Live demo: https://conforme.longtang.workers.dev
 
-![The wheel on « trier des CV »: twelve lines of code, threads through the wheel, and a stack of thirty-eight sheets](docs/reveal.png)
+![The wheel on « trier des CV »: twelve lines of code, thirty-eight threads, and a stack of thirty-eight sheets](docs/reveal.png)
 
 ## What it does
 

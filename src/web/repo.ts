@@ -47,7 +47,7 @@ export async function startRepo(root: HTMLElement): Promise<void> {
   const actions = el("div", { class: "actions", hidden: true }, copy, save, print);
   const page = el("article", { id: "draft", class: "blank", "aria-label": t.draft }, el("p", {}, say(t.empty)));
   const choices = el("div", { class: "choices", hidden: true }, el("p", { class: "field" }, el("label", { for: "purpose" }, say(t.purpose)), purposes), el("p", { class: "field" }, el("label", { for: "role" }, t.role), roles));
-  root.replaceChildren(form, el("div", { class: "examples" }, el("p", {}, say(t.examples)), examples), state, meter, choices, chosen, cues, actions, page);
+  root.replaceChildren(form, el("div", { class: "examples" }, el("p", {}, say(t.examples)), examples), el("div", { class: "work" }, el("div", { class: "side" }, state, meter, choices, chosen, cues, actions), page));
 
   addEventListener("beforeprint", () => page.querySelectorAll("details").forEach((d) => (d.open = true)));
   const markdown = (): string => purposes.value ? toMarkdown(draft({ ...source!, ours }, findings, purposes.value, roles.value as Role, new Date()), lang) : toInventory(source!, findings, lang);

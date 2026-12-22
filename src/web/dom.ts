@@ -21,4 +21,5 @@ export function el<K extends keyof HTMLElementTagNameMap>(tag: K, props: Props =
   for (const c of children) if (c !== undefined && c !== false) e.append(c);
   return e;
 }
+export const svg = <T extends SVGElement>(tag: string): T => document.createElementNS("http://www.w3.org/2000/svg", tag) as T;
 export const $ = <T extends Element = HTMLElement>(s: string): T => document.querySelector<T>(s)!;
