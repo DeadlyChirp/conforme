@@ -24,27 +24,27 @@ const source = (text: string, mark?: number): HTMLElement => {
 };
 const run = guard[lang];
 $("#guard-body").append(
-  el("div", { class: "pair" }, el("div", {}, el("h3", {}, t.declared), source(guard.config)), el("div", {}, el("h3", {}, t.added), source(guard.added, guard.line))),
-  el("div", { class: "out" }, el("h3", {}, say(t.output(run.code))), el("pre", { class: "src", tabindex: 0 }, `$ ${run.command}\n\n${run.output}`), el("p", { class: "note" }, t.guardNote)),
+  el("div", { class: "pair" }, el("div", {}, el("h3", {}, say(t.declared)), source(guard.config)), el("div", {}, el("h3", {}, say(t.added)), source(guard.added, guard.line))),
+  el("div", { class: "out" }, el("h3", {}, say(t.output(run.code))), el("pre", { class: "src", tabindex: 0 }, `$ ${run.command}\n\n${run.output}`), el("p", { class: "note" }, say(t.guardNote))),
 );
 
 /* Limits and measures */
 const e = evaluation.heldOut;
 const share = (x: number | null): string => new Intl.NumberFormat(lang === "fr" ? "fr-FR" : "en-GB", { style: "percent", maximumFractionDigits: 0 }).format(x ?? 0);
 $("#limits-body").append(
-  el("div", {}, el("p", { class: "notice" }, say(NOTICE[lang])), el("ul", {}, ...LIMITS.map((l) => el("li", {}, say(l[lang]))))),
+  el("div", {}, el("ul", {}, ...[...LIMITS.map((l) => l[lang]), ...t.notDone].map((l) => el("li", {}, say(l))))),
   el(
     "div",
     {},
-    el("h3", {}, t.measured),
+    el("h3", {}, say(t.measured)),
     el("p", {}, say(t.measuredIntro(e.files, e.nothing))),
     el("p", {}, say(t.rates(share(e.precision), share(e.recall)))),
     el(
       "table",
       {},
-      el("thead", {}, el("tr", {}, el("th", { scope: "col" }, t.table.family), ...[t.table.right, t.table.wrong, t.table.missed].map((h) => el("th", { class: "n", scope: "col" }, h)))),
-      el("tbody", {}, ...e.families.map((f) => el("tr", {}, el("td", {}, t.families[f.family]), ...[f.right, f.wrong, f.missed].map((n) => el("td", { class: "n" }, String(n)))))),
-      el("tfoot", {}, el("tr", {}, el("td", {}, t.table.total), ...[e.total.right, e.total.wrong, e.total.missed].map((n) => el("td", { class: "n" }, String(n))))),
+      el("thead", {}, el("tr", {}, el("th", { scope: "col" }, say(t.table.family)), ...[t.table.right, t.table.wrong, t.table.missed].map((h) => el("th", { class: "n", scope: "col" }, h)))),
+      el("tbody", {}, ...e.families.map((f) => el("tr", {}, el("td", {}, say(t.families[f.family])), ...[f.right, f.wrong, f.missed].map((n) => el("td", { class: "n" }, String(n)))))),
+      el("tfoot", {}, el("tr", {}, el("td", {}, say(t.table.total)), ...[e.total.right, e.total.wrong, e.total.missed].map((n) => el("td", { class: "n" }, String(n))))),
     ),
   ),
 );

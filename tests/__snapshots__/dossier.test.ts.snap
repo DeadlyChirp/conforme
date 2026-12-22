@@ -11,7 +11,7 @@ exports[`the draft file > snapshot en 1`] = `
 - Files read: 1
 - Drafted on 22 December 2026
 
-## Where the code uses AI
+## Where the code uses AI (1)
 
 - [lire.py:6](https://github.com/exemple/depot/blob/abc/lire.py#L6) \`gpt-5-mini\`, call to a language model (openai.OpenAI().responses.create): \`sortie = client.responses.create(\`
 
@@ -22,6 +22,18 @@ No clue in names or prompts. To be checked with the team.
 ## Who receives the data
 
 - OpenAI, publisher in the United States. Actual region to be confirmed. [lire.py:6](https://github.com/exemple/depot/blob/abc/lire.py#L6)
+
+## Questions for the lawyer (9)
+
+1. Are we provider, deployer, or both? The code calls a third-party model, but the system may carry our name. (AI Act, article 3(3) ; AI Act, article 3(4)) [lire.py:6](https://github.com/exemple/depot/blob/abc/lire.py#L6)
+2. Does a person really review the result before it counts? The code compares the output of the model to a value. (GDPR, article 22(1) ; GDPR, article 22(2)) [lire.py:12](https://github.com/exemple/depot/blob/abc/lire.py#L12)
+3. Is a processing agreement signed with each model provider? Can they reuse our data? (GDPR, article 28(3)) [lire.py:3](https://github.com/exemple/depot/blob/abc/lire.py#L3)
+4. Where is the data processed? What allows the transfer: adequacy or appropriate safeguards? (GDPR, article 45(1) ; GDPR, article 46(1)) [lire.py:3](https://github.com/exemple/depot/blob/abc/lire.py#L3)
+5. Must the system be registered in the EU database, and from when? Article 113 as amended does not postpone Article 49, although the classification it relies on is postponed. (AI Act, article 49(1)) [lire.py:6](https://github.com/exemple/depot/blob/abc/lire.py#L6)
+6. From when can a person ask for an explanation? Same doubt about the date as for Article 49. (AI Act, article 86(1)) [lire.py:6](https://github.com/exemple/depot/blob/abc/lire.py#L6)
+7. Is the system already in service, and is a significant change planned? The transition rule depends on it. (AI Act, article 111(2)) [lire.py:6](https://github.com/exemple/depot/blob/abc/lire.py#L6)
+8. Are you a public body or a private provider of public services? A fundamental rights impact assessment would then be due. (AI Act, article 27(1)) [lire.py:6](https://github.com/exemple/depot/blob/abc/lire.py#L6)
+9. Was a data protection impact assessment done before going live? (GDPR, article 35(1) ; GDPR, article 35(3)) [lire.py:9](https://github.com/exemple/depot/blob/abc/lire.py#L9)
 
 ## Points that would apply, with their condition (30)
 
@@ -64,18 +76,6 @@ No clue in names or prompts. To be checked with the team.
 - **AI Act, article 26(9)**, if an impact assessment is required. Deployer: link to the DPIA: The deployer reuses Article 13 information for its GDPR impact assessment (Art. 35). Lines: [lire.py:9](https://github.com/exemple/depot/blob/abc/lire.py#L9)
 - **AI Act, article 26(11)**, if the system makes a decision about a person or helps make it. Deployer: inform affected persons: The deployer informs people subject to decisions made or assisted by an Annex III system. Lines: [lire.py:6](https://github.com/exemple/depot/blob/abc/lire.py#L6)
 
-## Questions for the lawyer (9)
-
-1. Are we provider, deployer, or both? The code calls a third-party model, but the system may carry our name. (AI Act, article 3(3) ; AI Act, article 3(4)) [lire.py:6](https://github.com/exemple/depot/blob/abc/lire.py#L6)
-2. Does a person really review the result before it counts? The code compares the output of the model to a value. (GDPR, article 22(1) ; GDPR, article 22(2)) [lire.py:12](https://github.com/exemple/depot/blob/abc/lire.py#L12)
-3. Is a processing agreement signed with each model provider? Can they reuse our data? (GDPR, article 28(3)) [lire.py:3](https://github.com/exemple/depot/blob/abc/lire.py#L3)
-4. Where is the data processed? What allows the transfer: adequacy or appropriate safeguards? (GDPR, article 45(1) ; GDPR, article 46(1)) [lire.py:3](https://github.com/exemple/depot/blob/abc/lire.py#L3)
-5. Must the system be registered in the EU database, and from when? Article 113 as amended does not postpone Article 49, although the classification it relies on is postponed. (AI Act, article 49(1)) [lire.py:6](https://github.com/exemple/depot/blob/abc/lire.py#L6)
-6. From when can a person ask for an explanation? Same doubt about the date as for Article 49. (AI Act, article 86(1)) [lire.py:6](https://github.com/exemple/depot/blob/abc/lire.py#L6)
-7. Is the system already in service, and is a significant change planned? The transition rule depends on it. (AI Act, article 111(2)) [lire.py:6](https://github.com/exemple/depot/blob/abc/lire.py#L6)
-8. Are you a public body or a private provider of public services? A fundamental rights impact assessment would then be due. (AI Act, article 27(1)) [lire.py:6](https://github.com/exemple/depot/blob/abc/lire.py#L6)
-9. Was a data protection impact assessment done before going live? (GDPR, article 35(1) ; GDPR, article 35(3)) [lire.py:9](https://github.com/exemple/depot/blob/abc/lire.py#L9)
-
 ## Draft entry for the record of processing
 
 | Heading | Draft |
@@ -112,7 +112,7 @@ exports[`the draft file > snapshot fr 1`] = `
 - Fichiers lus : 1
 - Établi le 22 décembre 2026
 
-## Où le code utilise l’IA
+## Où le code utilise l’IA (1)
 
 - [lire.py:6](https://github.com/exemple/depot/blob/abc/lire.py#L6) \`gpt-5-mini\`, appel à un modèle de langage (openai.OpenAI().responses.create) : \`sortie = client.responses.create(\`
 
@@ -123,6 +123,18 @@ Aucun indice dans les noms ou les consignes. À vérifier avec l’équipe.
 ## Qui reçoit les données
 
 - OpenAI, éditeur aux États-Unis. Région réelle à confirmer. [lire.py:6](https://github.com/exemple/depot/blob/abc/lire.py#L6)
+
+## Questions pour l’avocat (9)
+
+1. Sommes-nous fournisseur, déployeur, ou les deux ? Le code appelle un modèle tiers, mais le système porte peut-être notre nom. (Règlement IA, article 3(3) ; Règlement IA, article 3(4)) [lire.py:6](https://github.com/exemple/depot/blob/abc/lire.py#L6)
+2. Une personne revoit-elle vraiment le résultat avant qu’il compte ? Le code compare la sortie du modèle à une valeur. (RGPD, article 22(1) ; RGPD, article 22(2)) [lire.py:12](https://github.com/exemple/depot/blob/abc/lire.py#L12)
+3. Un contrat de sous-traitance est-il signé avec chaque fournisseur de modèle ? Peut-il réutiliser nos données ? (RGPD, article 28(3)) [lire.py:3](https://github.com/exemple/depot/blob/abc/lire.py#L3)
+4. Où les données sont-elles traitées ? Quelle base permet le transfert : adéquation ou garanties appropriées ? (RGPD, article 45(1) ; RGPD, article 46(1)) [lire.py:3](https://github.com/exemple/depot/blob/abc/lire.py#L3)
+5. Faut-il enregistrer le système dans la base de l’Union, et à partir de quand ? L’article 113 modifié ne reporte pas l’article 49, alors que le classement dont il dépend est reporté. (Règlement IA, article 49(1)) [lire.py:6](https://github.com/exemple/depot/blob/abc/lire.py#L6)
+6. À partir de quand une personne peut-elle demander une explication ? Même doute de date que pour l’article 49. (Règlement IA, article 86(1)) [lire.py:6](https://github.com/exemple/depot/blob/abc/lire.py#L6)
+7. Le système est-il déjà en service, et une modification importante est-elle prévue ? La règle de transition en dépend. (Règlement IA, article 111(2)) [lire.py:6](https://github.com/exemple/depot/blob/abc/lire.py#L6)
+8. Êtes-vous un organisme public ou un service public privé ? Une analyse d’impact sur les droits fondamentaux serait alors due. (Règlement IA, article 27(1)) [lire.py:6](https://github.com/exemple/depot/blob/abc/lire.py#L6)
+9. Une analyse d’impact relative à la protection des données a-t-elle été faite avant la mise en service ? (RGPD, article 35(1) ; RGPD, article 35(3)) [lire.py:9](https://github.com/exemple/depot/blob/abc/lire.py#L9)
 
 ## Points applicables sous condition (30)
 
@@ -164,18 +176,6 @@ Aucun indice dans les noms ou les consignes. À vérifier avec l’équipe.
 - **Règlement IA, article 26(6)**, si ces journaux sont sous votre contrôle. Déployeur : conservation des journaux : Le déployeur conserve les journaux sous son contrôle au moins six mois, sauf autre règle de l’Union ou nationale (notamment protection des données). Lignes : [lire.py:6](https://github.com/exemple/depot/blob/abc/lire.py#L6)
 - **Règlement IA, article 26(9)**, si une analyse d’impact est requise. Déployeur : lien avec l’AIPD : Le déployeur réutilise les informations de l’art. 13 pour son analyse d’impact RGPD (art. 35). Lignes : [lire.py:9](https://github.com/exemple/depot/blob/abc/lire.py#L9)
 - **Règlement IA, article 26(11)**, si le système prend une décision sur une personne ou y aide. Déployeur : informer les personnes concernées : Le déployeur informe les personnes qui font l’objet de décisions prises ou facilitées par un système de l’annexe III. Lignes : [lire.py:6](https://github.com/exemple/depot/blob/abc/lire.py#L6)
-
-## Questions pour l’avocat (9)
-
-1. Sommes-nous fournisseur, déployeur, ou les deux ? Le code appelle un modèle tiers, mais le système porte peut-être notre nom. (Règlement IA, article 3(3) ; Règlement IA, article 3(4)) [lire.py:6](https://github.com/exemple/depot/blob/abc/lire.py#L6)
-2. Une personne revoit-elle vraiment le résultat avant qu’il compte ? Le code compare la sortie du modèle à une valeur. (RGPD, article 22(1) ; RGPD, article 22(2)) [lire.py:12](https://github.com/exemple/depot/blob/abc/lire.py#L12)
-3. Un contrat de sous-traitance est-il signé avec chaque fournisseur de modèle ? Peut-il réutiliser nos données ? (RGPD, article 28(3)) [lire.py:3](https://github.com/exemple/depot/blob/abc/lire.py#L3)
-4. Où les données sont-elles traitées ? Quelle base permet le transfert : adéquation ou garanties appropriées ? (RGPD, article 45(1) ; RGPD, article 46(1)) [lire.py:3](https://github.com/exemple/depot/blob/abc/lire.py#L3)
-5. Faut-il enregistrer le système dans la base de l’Union, et à partir de quand ? L’article 113 modifié ne reporte pas l’article 49, alors que le classement dont il dépend est reporté. (Règlement IA, article 49(1)) [lire.py:6](https://github.com/exemple/depot/blob/abc/lire.py#L6)
-6. À partir de quand une personne peut-elle demander une explication ? Même doute de date que pour l’article 49. (Règlement IA, article 86(1)) [lire.py:6](https://github.com/exemple/depot/blob/abc/lire.py#L6)
-7. Le système est-il déjà en service, et une modification importante est-elle prévue ? La règle de transition en dépend. (Règlement IA, article 111(2)) [lire.py:6](https://github.com/exemple/depot/blob/abc/lire.py#L6)
-8. Êtes-vous un organisme public ou un service public privé ? Une analyse d’impact sur les droits fondamentaux serait alors due. (Règlement IA, article 27(1)) [lire.py:6](https://github.com/exemple/depot/blob/abc/lire.py#L6)
-9. Une analyse d’impact relative à la protection des données a-t-elle été faite avant la mise en service ? (RGPD, article 35(1) ; RGPD, article 35(3)) [lire.py:9](https://github.com/exemple/depot/blob/abc/lire.py#L9)
 
 ## Projet de fiche pour le registre
 

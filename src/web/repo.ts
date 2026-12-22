@@ -47,6 +47,7 @@ export async function startRepo(root: HTMLElement): Promise<void> {
   const choices = el("div", { class: "choices", hidden: true }, el("p", { class: "field" }, el("label", { for: "purpose" }, say(t.purpose)), purposes), el("p", { class: "field" }, el("label", { for: "role" }, t.role), roles));
   root.replaceChildren(form, el("div", { class: "examples" }, el("p", {}, say(t.examples)), examples), state, meter, choices, cues, actions, page);
 
+  addEventListener("beforeprint", () => page.querySelectorAll("details").forEach((d) => (d.open = true)));
   const markdown = (): string => toMarkdown(draft(source!, findings, purposes.value, roles.value as Role, new Date()), lang);
   const show = (): void => {
     if (!source) return;
@@ -102,7 +103,14 @@ export async function startRepo(root: HTMLElement): Promise<void> {
       meter.hidden = true;
       if ((e as Error).name === "AbortError") say2("");
       else say2(e instanceof ReadError ? t.errors[e.code] : t.errors.engine, true);
-      if (e instanceof ReadError && e.code === "address") address.focus();
+      if (e instanceof ReadError && e.code === "address") return address.focus();
+      if ((e as Error).name === "AbortError") return;
+      // The page never shows the draft of another repository under an error
+      source = undefined;
+      actions.hidden = choices.hidden = true;
+      cues.textContent = "";
+      page.classList.add("blank");
+      page.replaceChildren(el("p", {}, say(t.empty)));
     } finally {
       if (running === mine) {
         running = undefined;

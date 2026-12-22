@@ -24,8 +24,23 @@ function inline(s: string): (Node | string)[] {
   return out.filter((x) => x !== "");
 }
 
+/** The dated lists of points are long: each one folds under its date. Everything opens again for printing. */
+function fold(blocks: HTMLElement[]): HTMLElement[] {
+  const out: HTMLElement[] = [];
+  let open: HTMLElement | undefined;
+  for (const b of blocks) {
+    if (b.tagName === "H3") out.push((open = el("details", {}, el("summary", {}, b))));
+    else if (open && !/^(H[12]|BLOCKQUOTE)$/.test(b.tagName)) open.append(b);
+    else {
+      open = undefined;
+      out.push(b);
+    }
+  }
+  return out;
+}
+
 export function render(md: string): HTMLElement[] {
-  return md.split(/\n{2,}/).filter((b) => b.trim()).map((block) => {
+  const blocks = md.split(/\n{2,}/).filter((b) => b.trim()).map((block) => {
     const lines = block.trim().split("\n");
     const head = lines[0].match(/^(#{1,3}) (.*)$/);
     if (head) return el(`h${head[1].length}` as "h1", {}, ...inline(head[2]));
@@ -38,4 +53,5 @@ export function render(md: string): HTMLElement[] {
     }
     return el("p", {}, ...inline(lines.join(" ")));
   });
+  return fold(blocks);
 }

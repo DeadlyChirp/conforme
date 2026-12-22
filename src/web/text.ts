@@ -68,11 +68,17 @@ const fr = {
   guardNote: "Sortie recopiée d'une exécution sur les fichiers d'essai du projet.",
 
   limits: "Ce que Conforme ne fait pas",
+  notDone: [
+    "Aucun avocat n'a relu les règles ni les questions.",
+    "Les carnets Jupyter, les fichiers Docker et les noms de variables d'environnement ne sont pas lus.",
+    "Pas d'export SARIF pour l'onglet sécurité de GitHub.",
+    "Un seul usage et un seul rôle par dépôt.",
+  ],
   measured: "Ce qui est mesuré",
   measuredIntro: (n: number, none: number) => `Sur ${n} cas de test à nous, dont ${none} sans rien à trouver, écrits après la mise au point des détecteurs et jamais utilisés pour les corriger. La mesure sur de vrais dépôts n'a pas été faite.`,
-  rates: (p: string, r: string) => `${p} de ce que l'outil signale est juste. Il trouve ${r} de ce qu'il fallait trouver : une lecture par l'équipe reste nécessaire.`,
+  rates: (p: string, r: string) => `Sur ces cas, ${p} de ce que l'outil signale est juste, et il trouve ${r} de ce qu'il fallait trouver. Une lecture par l'équipe reste nécessaire.`,
   table: { family: "Ce que l'outil cherche", right: "Trouvés", wrong: "En trop", missed: "Manqués", total: "Total" },
-  families: { call: "Appel à un modèle", embedding: "Vecteurs", "vector store": "Base de vecteurs", "local model": "Modèle local", "face and emotion": "Visage et émotion", "agent tool": "Outil d'agent", "personal data clue": "Indice de donnée personnelle", "output used to decide": "Sortie qui décide", log: "Journal" } as Record<string, string>,
+  families: { call: "Appel à un modèle", embedding: "Calcul de vecteurs", "vector store": "Base de vecteurs", "local model": "Modèle local", "face and emotion": "Visage et émotion", "agent tool": "Outil d'agent", "personal data clue": "Indice de donnée personnelle", "output used to decide": "Sortie qui décide", log: "Journal" } as Record<string, string>,
   code: "Le code est montré sur demande. Projet personnel, construit avec l'aide de l'IA, décembre 2026.",
 };
 
@@ -82,7 +88,7 @@ const en: Text = {
   htmlTitle: "Conforme: the same code, five uses, five files",
   skip: "Skip to content",
   lang: "Language",
-  sentence: "This code is used to",
+  sentence: "Use this code to",
   turn: "Turn the wheel",
   previous: "Previous use",
   next: "Next use",
@@ -146,9 +152,15 @@ const en: Text = {
   guardNote: "Output copied from a run on the project's test files.",
 
   limits: "What Conforme does not do",
+  notDone: [
+    "No lawyer has reviewed the rules or the questions.",
+    "Jupyter notebooks, Docker files and environment variable names are not read.",
+    "No SARIF export for the security tab of GitHub.",
+    "One use and one role per repository.",
+  ],
   measured: "What is measured",
   measuredIntro: (n, none) => `On ${n} test cases of our own, ${none} of them with nothing to find, written after the detectors were tuned and never used to correct them. No measure on real repositories was done.`,
-  rates: (p, r) => `${p} of what the tool reports is right. It finds ${r} of what there was to find: the team still has to read the code.`,
+  rates: (p, r) => `On these cases, ${p} of what the tool reports is right, and it finds ${r} of what there was to find. The team still has to read the code.`,
   table: { family: "What the tool looks for", right: "Found", wrong: "Extra", missed: "Missed", total: "Total" },
   families: { call: "Call to a model", embedding: "Embeddings", "vector store": "Vector store", "local model": "Local model", "face and emotion": "Face and emotion", "agent tool": "Agent tool", "personal data clue": "Personal data clue", "output used to decide": "Output that decides", log: "Log" },
   code: "The code is shown on request. Personal project, built with AI assistance, December 2026.",

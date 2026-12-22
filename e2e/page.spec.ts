@@ -72,7 +72,7 @@ test("a local folder is read in the browser and sent nowhere", async ({ page }) 
   await page.goto("/");
   await page.locator("#repo").scrollIntoViewIfNeeded();
   await page.locator("input[type=file]").setInputFiles("fixtures/undeclared");
-  await expect(page.locator("#state")).toContainText("2 fichiers lus, 2 usages");
+  await expect(page.locator("#state")).toContainText("3 fichiers lus, 2 usages");
   await expect(page.locator("#draft")).toContainText("src/triage.ts:5");
 });
 
@@ -105,7 +105,7 @@ test("a GitHub repository: only GitHub is asked", async ({ page }) => {
 
 test("English", async ({ page }) => {
   await page.goto("/?lang=en");
-  await expect(page.locator("h1")).toHaveText("This code is used to");
+  await expect(page.locator("h1")).toHaveText("Use this code to");
   await page.getByRole("button", { name: "Next use" }).click();
   await expect(page.locator(".cover")).toContainText("14 points to check");
 });
