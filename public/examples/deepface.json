@@ -10,6 +10,131 @@
  "filesTotal": 273,
  "findings": [
   {
+   "file": "deepface/models/face_detection/external/Dlib.py",
+   "line": 38,
+   "endLine": 38,
+   "excerpt": "file_name=\"shape_predictor_5_face_landmarks.dat\",",
+   "rule": "data-face",
+   "kind": "data",
+   "topic": "face",
+   "of": 44,
+   "confidence": "medium",
+   "reason": {
+    "fr": "mot « face » dans le texte envoyé",
+    "en": "word “face” in the text sent"
+   }
+  },
+  {
+   "file": "deepface/models/face_detection/external/Dlib.py",
+   "line": 43,
+   "endLine": 43,
+   "excerpt": "face_detector = dlib.get_frontal_face_detector()",
+   "rule": "dlib-face",
+   "kind": "face",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 43,
+   "clientLine": 43,
+   "reason": {
+    "fr": "traitement de visages (dlib.get_frontal_face_detector)",
+    "en": "processing of faces (dlib.get_frontal_face_detector)"
+   }
+  },
+  {
+   "file": "deepface/models/face_detection/external/Dlib.py",
+   "line": 44,
+   "endLine": 44,
+   "excerpt": "sp = dlib.shape_predictor(weight_file)",
+   "rule": "dlib-face",
+   "kind": "face",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 44,
+   "clientLine": 44,
+   "reason": {
+    "fr": "traitement de visages (dlib.shape_predictor)",
+    "en": "processing of faces (dlib.shape_predictor)"
+   }
+  },
+  {
+   "file": "deepface/models/facial_recognition/dlib/Dlib.py",
+   "line": 73,
+   "endLine": 73,
+   "excerpt": "file_name=\"dlib_face_recognition_resnet_model_v1.dat\",",
+   "rule": "data-face",
+   "kind": "data",
+   "topic": "face",
+   "of": 78,
+   "confidence": "medium",
+   "reason": {
+    "fr": "mot « face » dans le texte envoyé",
+    "en": "word “face” in the text sent"
+   }
+  },
+  {
+   "file": "deepface/models/facial_recognition/dlib/Dlib.py",
+   "line": 78,
+   "endLine": 78,
+   "excerpt": "self.model = dlib.face_recognition_model_v1(weight_file)",
+   "rule": "dlib-face",
+   "kind": "face",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 78,
+   "clientLine": 78,
+   "reason": {
+    "fr": "traitement de visages (dlib.face_recognition_model_v1)",
+    "en": "processing of faces (dlib.face_recognition_model_v1)"
+   }
+  },
+  {
+   "file": "deepface/api/src/modules/models/service.py",
+   "line": 25,
+   "endLine": 25,
+   "excerpt": "DeepFace.build_model(task=\"facial_recognition\", model_name=model.strip())",
+   "rule": "deepface",
+   "kind": "face",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 25,
+   "clientLine": 25,
+   "reason": {
+    "fr": "traitement de visages (deepface.DeepFace.build_model)",
+    "en": "processing of faces (deepface.DeepFace.build_model)"
+   }
+  },
+  {
+   "file": "deepface/api/src/modules/models/service.py",
+   "line": 29,
+   "endLine": 29,
+   "excerpt": "DeepFace.build_model(task=\"face_detector\", model_name=model.strip())",
+   "rule": "deepface",
+   "kind": "face",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 29,
+   "clientLine": 29,
+   "reason": {
+    "fr": "traitement de visages (deepface.DeepFace.build_model)",
+    "en": "processing of faces (deepface.DeepFace.build_model)"
+   }
+  },
+  {
+   "file": "deepface/api/src/modules/models/service.py",
+   "line": 29,
+   "endLine": 29,
+   "excerpt": "DeepFace.build_model(task=\"face_detector\", model_name=model.strip())",
+   "rule": "data-face",
+   "kind": "data",
+   "topic": "face",
+   "of": 29,
+   "confidence": "medium",
+   "reason": {
+    "fr": "mot « face » dans le texte envoyé",
+    "en": "word “face” in the text sent"
+   }
+  },
+  {
    "rule": "package-dlib",
    "kind": "dependency",
    "vendor": "local",
@@ -528,154 +653,6 @@
    }
   },
   {
-   "file": "deepface/models/face_detection/external/Dlib.py",
-   "line": 38,
-   "endLine": 38,
-   "excerpt": "file_name=\"shape_predictor_5_face_landmarks.dat\",",
-   "rule": "data-face",
-   "kind": "data",
-   "topic": "face",
-   "of": 44,
-   "confidence": "medium",
-   "reason": {
-    "fr": "mot « face » dans le texte envoyé",
-    "en": "word “face” in the text sent"
-   }
-  },
-  {
-   "file": "deepface/models/face_detection/external/Dlib.py",
-   "line": 43,
-   "endLine": 43,
-   "excerpt": "face_detector = dlib.get_frontal_face_detector()",
-   "rule": "dlib-face",
-   "kind": "face",
-   "vendor": "local",
-   "confidence": "high",
-   "inputLine": 43,
-   "clientLine": 43,
-   "reason": {
-    "fr": "traitement de visages (dlib.get_frontal_face_detector)",
-    "en": "processing of faces (dlib.get_frontal_face_detector)"
-   }
-  },
-  {
-   "file": "deepface/models/face_detection/external/Dlib.py",
-   "line": 44,
-   "endLine": 44,
-   "excerpt": "sp = dlib.shape_predictor(weight_file)",
-   "rule": "dlib-face",
-   "kind": "face",
-   "vendor": "local",
-   "confidence": "high",
-   "inputLine": 44,
-   "clientLine": 44,
-   "reason": {
-    "fr": "traitement de visages (dlib.shape_predictor)",
-    "en": "processing of faces (dlib.shape_predictor)"
-   }
-  },
-  {
-   "file": "deepface/models/face_detection/external/Dlib.py",
-   "line": 76,
-   "endLine": 76,
-   "excerpt": "y = int(max(0, top))",
-   "rule": "decision",
-   "kind": "decision",
-   "of": 43,
-   "confidence": "high",
-   "reason": {
-    "fr": "la sortie du modèle sert à classer",
-    "en": "the output of the model is used to rank"
-   }
-  },
-  {
-   "file": "deepface/models/face_detection/external/Dlib.py",
-   "line": 77,
-   "endLine": 77,
-   "excerpt": "h = int(min(bottom, img.shape[0]) - y)",
-   "rule": "decision",
-   "kind": "decision",
-   "of": 43,
-   "confidence": "high",
-   "reason": {
-    "fr": "la sortie du modèle sert à classer",
-    "en": "the output of the model is used to rank"
-   }
-  },
-  {
-   "file": "deepface/models/face_detection/external/Dlib.py",
-   "line": 78,
-   "endLine": 78,
-   "excerpt": "x = int(max(0, left))",
-   "rule": "decision",
-   "kind": "decision",
-   "of": 43,
-   "confidence": "high",
-   "reason": {
-    "fr": "la sortie du modèle sert à classer",
-    "en": "the output of the model is used to rank"
-   }
-  },
-  {
-   "file": "deepface/models/face_detection/external/Dlib.py",
-   "line": 79,
-   "endLine": 79,
-   "excerpt": "w = int(min(right, img.shape[1]) - x)",
-   "rule": "decision",
-   "kind": "decision",
-   "of": 43,
-   "confidence": "high",
-   "reason": {
-    "fr": "la sortie du modèle sert à classer",
-    "en": "the output of the model is used to rank"
-   }
-  },
-  {
-   "file": "deepface/models/face_detection/external/Dlib.py",
-   "line": 102,
-   "endLine": 102,
-   "excerpt": "confidence=min(max(0, confidence), 1.0),",
-   "rule": "decision",
-   "kind": "decision",
-   "of": 43,
-   "confidence": "high",
-   "reason": {
-    "fr": "la sortie du modèle sert à classer",
-    "en": "the output of the model is used to rank"
-   }
-  },
-  {
-   "file": "deepface/models/facial_recognition/dlib/Dlib.py",
-   "line": 73,
-   "endLine": 73,
-   "excerpt": "file_name=\"dlib_face_recognition_resnet_model_v1.dat\",",
-   "rule": "data-face",
-   "kind": "data",
-   "topic": "face",
-   "of": 78,
-   "confidence": "medium",
-   "reason": {
-    "fr": "mot « face » dans le texte envoyé",
-    "en": "word “face” in the text sent"
-   }
-  },
-  {
-   "file": "deepface/models/facial_recognition/dlib/Dlib.py",
-   "line": 78,
-   "endLine": 78,
-   "excerpt": "self.model = dlib.face_recognition_model_v1(weight_file)",
-   "rule": "dlib-face",
-   "kind": "face",
-   "vendor": "local",
-   "confidence": "high",
-   "inputLine": 78,
-   "clientLine": 78,
-   "reason": {
-    "fr": "traitement de visages (dlib.face_recognition_model_v1)",
-    "en": "processing of faces (dlib.face_recognition_model_v1)"
-   }
-  },
-  {
    "file": "deepface/api/src/modules/core/service.py",
    "line": 48,
    "endLine": 56,
@@ -736,163 +713,6 @@
    "reason": {
     "fr": "analyse d'un visage : âge, genre, émotion ou origine selon les options (deepface.DeepFace.analyze)",
     "en": "analysis of a face: age, gender, emotion or origin depending on options (deepface.DeepFace.analyze)"
-   }
-  },
-  {
-   "file": "deepface/api/src/modules/models/service.py",
-   "line": 25,
-   "endLine": 25,
-   "excerpt": "DeepFace.build_model(task=\"facial_recognition\", model_name=model.strip())",
-   "rule": "deepface",
-   "kind": "face",
-   "vendor": "local",
-   "confidence": "high",
-   "inputLine": 25,
-   "clientLine": 25,
-   "reason": {
-    "fr": "traitement de visages (deepface.DeepFace.build_model)",
-    "en": "processing of faces (deepface.DeepFace.build_model)"
-   }
-  },
-  {
-   "file": "deepface/api/src/modules/models/service.py",
-   "line": 29,
-   "endLine": 29,
-   "excerpt": "DeepFace.build_model(task=\"face_detector\", model_name=model.strip())",
-   "rule": "deepface",
-   "kind": "face",
-   "vendor": "local",
-   "confidence": "high",
-   "inputLine": 29,
-   "clientLine": 29,
-   "reason": {
-    "fr": "traitement de visages (deepface.DeepFace.build_model)",
-    "en": "processing of faces (deepface.DeepFace.build_model)"
-   }
-  },
-  {
-   "file": "deepface/api/src/modules/models/service.py",
-   "line": 29,
-   "endLine": 29,
-   "excerpt": "DeepFace.build_model(task=\"face_detector\", model_name=model.strip())",
-   "rule": "data-face",
-   "kind": "data",
-   "topic": "face",
-   "of": 29,
-   "confidence": "medium",
-   "reason": {
-    "fr": "mot « face » dans le texte envoyé",
-    "en": "word “face” in the text sent"
-   }
-  },
-  {
-   "file": "tests/integration/test_filestore_find.py",
-   "line": 88,
-   "endLine": 88,
-   "excerpt": "dfs = DeepFace.find(img_path=TARGET, db_path=db_path, silent=True)",
-   "rule": "deepface",
-   "kind": "face",
-   "vendor": "local",
-   "confidence": "high",
-   "inputLine": 88,
-   "clientLine": 88,
-   "reason": {
-    "fr": "traitement de visages (deepface.DeepFace.find)",
-    "en": "processing of faces (deepface.DeepFace.find)"
-   }
-  },
-  {
-   "file": "tests/integration/test_filestore_find.py",
-   "line": 96,
-   "endLine": 96,
-   "excerpt": "dfs = DeepFace.find(img_path=TARGET, db_path=db_path, silent=True)",
-   "rule": "deepface",
-   "kind": "face",
-   "vendor": "local",
-   "confidence": "high",
-   "inputLine": 96,
-   "clientLine": 96,
-   "reason": {
-    "fr": "traitement de visages (deepface.DeepFace.find)",
-    "en": "processing of faces (deepface.DeepFace.find)"
-   }
-  },
-  {
-   "file": "tests/integration/test_filestore_find.py",
-   "line": 98,
-   "endLine": 98,
-   "excerpt": "assert f\"{db_path}/img5.jpg\" in dfs[0][\"identity\"].values",
-   "rule": "decision",
-   "kind": "decision",
-   "of": 88,
-   "confidence": "medium",
-   "reason": {
-    "fr": "la sortie du modèle est comparée à une valeur",
-    "en": "the output of the model is compared to a value"
-   }
-  },
-  {
-   "file": "tests/integration/test_filestore_find.py",
-   "line": 105,
-   "endLine": 105,
-   "excerpt": "dfs = DeepFace.find(img_path=TARGET, db_path=db_path, silent=True, datastore_format=\"parquet\")",
-   "rule": "deepface",
-   "kind": "face",
-   "vendor": "local",
-   "confidence": "high",
-   "inputLine": 105,
-   "clientLine": 105,
-   "reason": {
-    "fr": "traitement de visages (deepface.DeepFace.find)",
-    "en": "processing of faces (deepface.DeepFace.find)"
-   }
-  },
-  {
-   "file": "tests/integration/test_filestore_find.py",
-   "line": 110,
-   "endLine": 110,
-   "excerpt": "dfs = DeepFace.find(img_path=TARGET, db_path=db_path, silent=True, datastore_format=\"parquet\")",
-   "rule": "deepface",
-   "kind": "face",
-   "vendor": "local",
-   "confidence": "high",
-   "inputLine": 110,
-   "clientLine": 110,
-   "reason": {
-    "fr": "traitement de visages (deepface.DeepFace.find)",
-    "en": "processing of faces (deepface.DeepFace.find)"
-   }
-  },
-  {
-   "file": "tests/integration/test_filestore_find.py",
-   "line": 119,
-   "endLine": 119,
-   "excerpt": "dfs = DeepFace.find(img_path=TARGET, db_path=db_path, silent=True)",
-   "rule": "deepface",
-   "kind": "face",
-   "vendor": "local",
-   "confidence": "high",
-   "inputLine": 119,
-   "clientLine": 119,
-   "reason": {
-    "fr": "traitement de visages (deepface.DeepFace.find)",
-    "en": "processing of faces (deepface.DeepFace.find)"
-   }
-  },
-  {
-   "file": "tests/integration/test_filestore_find.py",
-   "line": 130,
-   "endLine": 130,
-   "excerpt": "dfs = DeepFace.find(img_path=TARGET, db_path=db_path, silent=True)",
-   "rule": "deepface",
-   "kind": "face",
-   "vendor": "local",
-   "confidence": "high",
-   "inputLine": 130,
-   "clientLine": 130,
-   "reason": {
-    "fr": "traitement de visages (deepface.DeepFace.find)",
-    "en": "processing of faces (deepface.DeepFace.find)"
    }
   },
   {
@@ -1011,6 +831,116 @@
    "reason": {
     "fr": "une entrée ou une sortie du modèle est écrite dans un journal",
     "en": "an input or an output of the model is written to a log"
+   }
+  },
+  {
+   "file": "tests/integration/test_filestore_find.py",
+   "line": 88,
+   "endLine": 88,
+   "excerpt": "dfs = DeepFace.find(img_path=TARGET, db_path=db_path, silent=True)",
+   "rule": "deepface",
+   "kind": "face",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 88,
+   "clientLine": 88,
+   "reason": {
+    "fr": "traitement de visages (deepface.DeepFace.find)",
+    "en": "processing of faces (deepface.DeepFace.find)"
+   }
+  },
+  {
+   "file": "tests/integration/test_filestore_find.py",
+   "line": 96,
+   "endLine": 96,
+   "excerpt": "dfs = DeepFace.find(img_path=TARGET, db_path=db_path, silent=True)",
+   "rule": "deepface",
+   "kind": "face",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 96,
+   "clientLine": 96,
+   "reason": {
+    "fr": "traitement de visages (deepface.DeepFace.find)",
+    "en": "processing of faces (deepface.DeepFace.find)"
+   }
+  },
+  {
+   "file": "tests/integration/test_filestore_find.py",
+   "line": 98,
+   "endLine": 98,
+   "excerpt": "assert f\"{db_path}/img5.jpg\" in dfs[0][\"identity\"].values",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 88,
+   "confidence": "medium",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/integration/test_filestore_find.py",
+   "line": 105,
+   "endLine": 105,
+   "excerpt": "dfs = DeepFace.find(img_path=TARGET, db_path=db_path, silent=True, datastore_format=\"parquet\")",
+   "rule": "deepface",
+   "kind": "face",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 105,
+   "clientLine": 105,
+   "reason": {
+    "fr": "traitement de visages (deepface.DeepFace.find)",
+    "en": "processing of faces (deepface.DeepFace.find)"
+   }
+  },
+  {
+   "file": "tests/integration/test_filestore_find.py",
+   "line": 110,
+   "endLine": 110,
+   "excerpt": "dfs = DeepFace.find(img_path=TARGET, db_path=db_path, silent=True, datastore_format=\"parquet\")",
+   "rule": "deepface",
+   "kind": "face",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 110,
+   "clientLine": 110,
+   "reason": {
+    "fr": "traitement de visages (deepface.DeepFace.find)",
+    "en": "processing of faces (deepface.DeepFace.find)"
+   }
+  },
+  {
+   "file": "tests/integration/test_filestore_find.py",
+   "line": 119,
+   "endLine": 119,
+   "excerpt": "dfs = DeepFace.find(img_path=TARGET, db_path=db_path, silent=True)",
+   "rule": "deepface",
+   "kind": "face",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 119,
+   "clientLine": 119,
+   "reason": {
+    "fr": "traitement de visages (deepface.DeepFace.find)",
+    "en": "processing of faces (deepface.DeepFace.find)"
+   }
+  },
+  {
+   "file": "tests/integration/test_filestore_find.py",
+   "line": 130,
+   "endLine": 130,
+   "excerpt": "dfs = DeepFace.find(img_path=TARGET, db_path=db_path, silent=True)",
+   "rule": "deepface",
+   "kind": "face",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 130,
+   "clientLine": 130,
+   "reason": {
+    "fr": "traitement de visages (deepface.DeepFace.find)",
+    "en": "processing of faces (deepface.DeepFace.find)"
    }
   },
   {

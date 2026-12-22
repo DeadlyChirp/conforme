@@ -40,6 +40,14 @@ describe("details", () => {
     expect((await find("a.py", code("https://openrouter.ai/api/v1")))[0].vendor).toBe("openrouter");
     expect((await find("a.py", code("https://llm.example.org/v1")))[0].vendor).toBe("router");
   });
+  it("follows a model kept on self and imported from a submodule", async () => {
+    const f = await find("a.py", "from langchain_openai.chat_models import ChatOpenAI\n\nclass Bot:\n  def __init__(self):\n    self.llm = ChatOpenAI(model=\"m\")\n\n  def ask(self, messages):\n    return self.llm.invoke(messages)\n");
+    expect(f.map((x) => [x.kind, x.vendor, x.line, x.clientLine])).toEqual([["llm", "openai", 8, 5]]);
+  });
+  it("max(0, x) keeps a number in a range, max(scores) chooses", async () => {
+    const code = (last: string) => `from openai import OpenAI\nc = OpenAI()\nscore = float(c.responses.create(model="m", input="x").output_text)\n${last}\n`;
+    expect((await find("a.py", code("score = max(0, score)"))).map((x) => x.kind)).toEqual(["llm"]);
+  });
   it("a host that only looks like a vendor is not that vendor", async () => {
     expect(await find("a.py", `import requests\nrequests.post("https://api.openai.com.example.org/v1", json={})\n`)).toEqual([]);
   });

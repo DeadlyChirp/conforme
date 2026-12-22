@@ -42,6 +42,13 @@ describe("the draft file", () => {
   it("links each use to the line and the commit", () => {
     expect(toMarkdown(draft(source, hero, "cv", "both", NOW), "fr")).toContain("[lire.py:6](https://github.com/exemple/depot/blob/abc/lire.py#L6)");
   });
+  it("sets tests aside, and counts them", () => {
+    const inTests = hero.map((f) => ({ ...f, file: "tests/test_lire.py" }));
+    const d = draft(source, [...hero, ...inTests], "cv", "both", NOW);
+    expect([d.uses.length, d.aside.length]).toEqual([1, 1]);
+    expect(toMarkdown(d, "fr")).toContain("1 usage de plus dans les tests");
+    expect(draft(source, inTests, "cv", "both", NOW).uses).toHaveLength(1);
+  });
   it("says so when nothing is found, without concluding", () => {
     expect(toMarkdown(draft(source, [], "cv", "both", NOW), "fr")).toContain("Cela ne prouve pas");
   });

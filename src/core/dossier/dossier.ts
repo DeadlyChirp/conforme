@@ -1,6 +1,6 @@
 import type { Bi, Finding, Lang, Role } from "../types.ts";
 import { TOPICS } from "../detect/words.ts";
-import { usesOf } from "../detect/scan.ts";
+import { isSecondary, usesOf } from "../detect/scan.ts";
 import { VENDORS } from "../detect/vendors.ts";
 import { type Assessment, assess, byDate, type Evidence, type Item } from "../law/engine.ts";
 import { isGdpr, law, type LawText, ref, said, title } from "../law/texts.ts";
@@ -24,6 +24,8 @@ export interface Dossier {
   source: Source;
   findings: Finding[];
   uses: Finding[];
+  /** Uses seen only in tests, examples and scripts. Counted, not listed: they show how the code may be used. */
+  aside: Finding[];
   assessment: Assessment;
   data: { label: Bi; sensitive: boolean; findings: Finding[] }[];
   vendors: { id: string; name: string; seat: Bi; uses: Finding[] }[];
@@ -40,8 +42,11 @@ const SEATS: Record<string, Bi> = {
   config: { fr: "éditeur ou région fixés par la configuration", en: "publisher or region set by the configuration" },
 };
 
-export function draft(source: Source, findings: Finding[], purposeId: string, role: Role, today: Date): Dossier {
+export function draft(source: Source, all: Finding[], purposeId: string, role: Role, today: Date): Dossier {
+  const main = all.filter((f) => !isSecondary(f.file));
+  const findings = usesOf(main).length ? main : all;
   const uses = usesOf(findings);
+  const aside = usesOf(all).filter((u) => !uses.includes(u));
   const topics = new Map<string, Finding[]>();
   for (const f of findings) if (f.kind === "data" && f.topic) topics.set(f.topic, [...(topics.get(f.topic) ?? []), f]);
   const vendors = new Map<string, Finding[]>();
@@ -50,6 +55,7 @@ export function draft(source: Source, findings: Finding[], purposeId: string, ro
     source,
     findings,
     uses,
+    aside,
     assessment: assess(findings, purposeId, role, today),
     data: TOPICS.filter((t) => topics.has(t.id)).map((t) => ({ label: t.label, sensitive: !!t.sensitive, findings: topics.get(t.id)! })),
     vendors: [...vendors].map(([id, u]) => ({ id, name: VENDORS[id].name, seat: SEATS[VENDORS[id].seat], uses: u })),
@@ -105,6 +111,9 @@ export const cite = (t: LawText, lang: Lang): string => {
 /** French typography: narrow no-break space before double punctuation. */
 export const typo = (s: string, lang: Lang): string => (lang === "fr" ? s.replace(/ ([;!?»])/g, "\u202f$1").replace(/ :/g, "\u00a0:").replace(/« /g, "«\u202f").replace(/'/g, "’") : s);
 
+/** Lines listed in the inventory before the rest is counted. */
+const MOST = 40;
+
 export function toMarkdown(d: Dossier, lang: Lang): string {
   const a = d.assessment;
   const t = (b: Bi): string => b[lang];
@@ -123,9 +132,13 @@ export function toMarkdown(d: Dossier, lang: Lang): string {
     `- ${lang === "fr" ? "Établi le" : "Drafted on"} ${day(d.today.toISOString().slice(0, 10), lang)}`,
   );
 
-  p(`## ${t(WORDS.inventory)}`);
+  p(`## ${t(WORDS.inventory)} (${d.uses.length})`);
   if (!d.uses.length) p(lang === "fr" ? "Aucun appel à un modèle trouvé dans les fichiers lus. Cela ne prouve pas qu'il n'y en a pas." : "No call to a model found in the files read. This does not prove there is none.");
-  else p(...d.uses.map((u) => `- ${at(u)} ${u.model ? `\`${u.model}\`, ` : ""}${t(u.reason)}${colon} \`${u.excerpt.replaceAll("`", "'")}\``));
+  else p(...d.uses.slice(0, MOST).map((u) => `- ${at(u)} ${u.model ? `\`${u.model}\`, ` : ""}${t(u.reason)}${colon} \`${u.excerpt.replaceAll("`", "'")}\``));
+
+  const more = d.uses.length - MOST;
+  if (more > 0) p(lang === "fr" ? `Et ${more} autres dans le même code.` : `And ${more} more in the same code.`);
+  if (d.aside.length) p(lang === "fr" ? `${d.aside.length} usage${d.aside.length > 1 ? "s" : ""} de plus dans les tests, les exemples et les scripts, laissé${d.aside.length > 1 ? "s" : ""} de côté.` : `${d.aside.length} more use${d.aside.length > 1 ? "s" : ""} in tests, examples and scripts, set aside.`);
 
   p(`## ${t(WORDS.data)}`);
   if (!d.data.length) p(lang === "fr" ? "Aucun indice dans les noms ou les consignes. À vérifier avec l'équipe." : "No clue in names or prompts. To be checked with the team.");
@@ -133,6 +146,9 @@ export function toMarkdown(d: Dossier, lang: Lang): string {
 
   p(`## ${t(WORDS.vendors)}`);
   p(...(d.vendors.length ? d.vendors.map((v) => `- ${v.id === "local" && lang === "en" ? "The machine that runs the code" : v.name}, ${t(v.seat)}. ${lang === "fr" ? "Région réelle à confirmer." : "Actual region to be confirmed."} ${seen(v.uses)}`) : [`- ${t(WORDS.ask)}`]));
+
+  p(`## ${t(WORDS.questions)} (${a.questions.length})`);
+  p(...a.questions.map((q, i) => `${i + 1}. ${t(q.ask)} (${q.texts.map((x) => cite(x, lang)).join(" ; ")}) ${seen(q.evidence)}`));
 
   const points = (list: Item[]): void => {
     for (const g of byDate(list)) {
@@ -145,9 +161,6 @@ export function toMarkdown(d: Dossier, lang: Lang): string {
   if (a.ban)
     p(lang === "fr" ? "Avec cet usage, le dossier se réduit à une question : le règlement range cette pratique parmi les interdictions, sauf exception." : "With this use, the file comes down to one question: the regulation lists this practice among the bans, subject to an exception.", "", `> ${a.ban.text.extract_fr}`);
   points(a.items);
-
-  p(`## ${t(WORDS.questions)} (${a.questions.length})`);
-  p(...a.questions.map((q, i) => `${i + 1}. ${t(q.ask)} (${q.texts.map((x) => cite(x, lang)).join(" ; ")}) ${seen(q.evidence)}`));
 
   if (a.items.some((i) => i.text.id === "GDPR-30-1")) {
     const ask = `*${t(WORDS.ask)}*`;

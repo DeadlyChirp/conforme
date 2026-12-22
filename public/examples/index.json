@@ -1,14 +1,14 @@
 [
  {
-  "id": "resume-matcher",
-  "name": "srbhr/Resume-Matcher",
-  "commit": "a3a502463e4e63ef5b94e6df50fada2c3bb9c0af",
-  "base": "https://github.com/srbhr/Resume-Matcher/blob/a3a502463e4e63ef5b94e6df50fada2c3bb9c0af/",
+  "id": "resume-screening",
+  "name": "Hungreeee/Resume-Screening-RAG-Pipeline",
+  "commit": "7ebf3e6ca72c04c5fde53b0d1cf99a5421332a9a",
+  "base": "https://github.com/Hungreeee/Resume-Screening-RAG-Pipeline/blob/7ebf3e6ca72c04c5fde53b0d1cf99a5421332a9a/",
   "licence": "Apache-2.0",
   "purpose": "cv",
   "readOn": "2026-12-22",
-  "filesRead": 300,
-  "filesTotal": 830
+  "filesRead": 8,
+  "filesTotal": 8
  },
  {
   "id": "deepface",

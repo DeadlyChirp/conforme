@@ -1,0 +1,269 @@
+{
+ "id": "resume-screening",
+ "name": "Hungreeee/Resume-Screening-RAG-Pipeline",
+ "commit": "7ebf3e6ca72c04c5fde53b0d1cf99a5421332a9a",
+ "base": "https://github.com/Hungreeee/Resume-Screening-RAG-Pipeline/blob/7ebf3e6ca72c04c5fde53b0d1cf99a5421332a9a/",
+ "licence": "Apache-2.0",
+ "purpose": "cv",
+ "readOn": "2026-12-22",
+ "filesRead": 8,
+ "filesTotal": 8,
+ "findings": [
+  {
+   "file": "demo/llm_agent.py",
+   "line": 29,
+   "endLine": 34,
+   "excerpt": "system_message = SystemMessage(content=\"\"\"",
+   "rule": "data-candidate",
+   "kind": "data",
+   "topic": "candidate",
+   "of": 109,
+   "confidence": "medium",
+   "reason": {
+    "fr": "mot « resume » dans le texte envoyé",
+    "en": "word “resume” in the text sent"
+   }
+  },
+  {
+   "file": "demo/llm_agent.py",
+   "line": 29,
+   "endLine": 34,
+   "excerpt": "system_message = SystemMessage(content=\"\"\"",
+   "rule": "data-credit",
+   "kind": "data",
+   "topic": "credit",
+   "of": 109,
+   "confidence": "medium",
+   "reason": {
+    "fr": "mot « salary » dans le texte envoyé",
+    "en": "word “salary” in the text sent"
+   }
+  },
+  {
+   "file": "demo/llm_agent.py",
+   "line": 109,
+   "endLine": 109,
+   "excerpt": "response = self.llm.invoke([system_message, oneshot_example, oneshot_response, user_message])",
+   "rule": "langchain-openai",
+   "kind": "llm",
+   "vendor": "openai",
+   "confidence": "high",
+   "inputLine": 109,
+   "clientLine": 22,
+   "reason": {
+    "fr": "appel à un modèle de langage (langchain_openai.chat_models.ChatOpenAI().invoke)",
+    "en": "call to a language model (langchain_openai.chat_models.ChatOpenAI().invoke)"
+   }
+  },
+  {
+   "file": "demo/llm_agent.py",
+   "line": 117,
+   "endLine": 123,
+   "excerpt": "system_message = SystemMessage(content=\"\"\"",
+   "rule": "data-candidate",
+   "kind": "data",
+   "topic": "candidate",
+   "of": 145,
+   "confidence": "medium",
+   "reason": {
+    "fr": "mot « resume » dans le texte envoyé",
+    "en": "word “resume” in the text sent"
+   }
+  },
+  {
+   "file": "demo/llm_agent.py",
+   "line": 145,
+   "endLine": 145,
+   "excerpt": "stream = self.llm.stream([system_message, user_message])",
+   "rule": "langchain-openai",
+   "kind": "llm",
+   "vendor": "openai",
+   "confidence": "high",
+   "inputLine": 145,
+   "clientLine": 22,
+   "reason": {
+    "fr": "appel à un modèle de langage (langchain_openai.chat_models.ChatOpenAI().stream)",
+    "en": "call to a language model (langchain_openai.chat_models.ChatOpenAI().stream)"
+   }
+  },
+  {
+   "rule": "package-huggingface-hub",
+   "kind": "dependency",
+   "vendor": "huggingface",
+   "file": "requirements.txt",
+   "line": 2,
+   "endLine": 2,
+   "excerpt": "huggingface-hub==0.25.0",
+   "confidence": "low",
+   "reason": {
+    "fr": "bibliothèque « huggingface-hub » déclarée (Hugging Face)",
+    "en": "library “huggingface-hub” declared (Hugging Face)"
+   }
+  },
+  {
+   "rule": "package-langchain",
+   "kind": "dependency",
+   "vendor": "router",
+   "file": "requirements.txt",
+   "line": 3,
+   "endLine": 3,
+   "excerpt": "langchain==0.1.17",
+   "confidence": "low",
+   "reason": {
+    "fr": "bibliothèque « langchain » déclarée (Choisi par la configuration)",
+    "en": "library “langchain” declared (Choisi par la configuration)"
+   }
+  },
+  {
+   "rule": "package-langchain-community",
+   "kind": "dependency",
+   "vendor": "router",
+   "file": "requirements.txt",
+   "line": 4,
+   "endLine": 4,
+   "excerpt": "langchain-community==0.0.36",
+   "confidence": "low",
+   "reason": {
+    "fr": "bibliothèque « langchain-community » déclarée (Choisi par la configuration)",
+    "en": "library “langchain-community” declared (Choisi par la configuration)"
+   }
+  },
+  {
+   "rule": "package-langchain-openai",
+   "kind": "dependency",
+   "vendor": "openai",
+   "file": "requirements.txt",
+   "line": 6,
+   "endLine": 6,
+   "excerpt": "langchain-openai==0.1.6",
+   "confidence": "low",
+   "reason": {
+    "fr": "bibliothèque « langchain-openai » déclarée (OpenAI)",
+    "en": "library “langchain-openai” declared (OpenAI)"
+   }
+  },
+  {
+   "rule": "package-openai",
+   "kind": "dependency",
+   "vendor": "openai",
+   "file": "requirements.txt",
+   "line": 8,
+   "endLine": 8,
+   "excerpt": "openai==1.25.2",
+   "confidence": "low",
+   "reason": {
+    "fr": "bibliothèque « openai » déclarée (OpenAI)",
+    "en": "library “openai” declared (OpenAI)"
+   }
+  },
+  {
+   "rule": "package-sentence-transformers",
+   "kind": "dependency",
+   "vendor": "local",
+   "file": "requirements.txt",
+   "line": 12,
+   "endLine": 12,
+   "excerpt": "sentence-transformers==2.2.2",
+   "confidence": "low",
+   "reason": {
+    "fr": "bibliothèque « sentence-transformers » déclarée (Machine qui exécute le code)",
+    "en": "library “sentence-transformers” declared (Machine qui exécute le code)"
+   }
+  },
+  {
+   "rule": "package-faiss-cpu",
+   "kind": "dependency",
+   "vendor": "local",
+   "file": "requirements.txt",
+   "line": 13,
+   "endLine": 13,
+   "excerpt": "faiss_cpu==1.7.4",
+   "confidence": "low",
+   "reason": {
+    "fr": "bibliothèque « faiss_cpu » déclarée (Machine qui exécute le code)",
+    "en": "library “faiss_cpu” declared (Machine qui exécute le code)"
+   }
+  },
+  {
+   "file": "demo/ingest_data.py",
+   "line": 23,
+   "endLine": 23,
+   "excerpt": "vectorstore_db = FAISS.from_documents(document_chunks, embedding_model, distance_strategy=DistanceStrategy.COSINE)",
+   "rule": "langchain-store",
+   "kind": "vector-store",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 23,
+   "clientLine": 23,
+   "reason": {
+    "fr": "base de vecteurs (langchain_community.vectorstores.FAISS.from_documents)",
+    "en": "vector store (langchain_community.vectorstores.FAISS.from_documents)"
+   }
+  },
+  {
+   "file": "demo/interface.py",
+   "line": 107,
+   "endLine": 107,
+   "excerpt": "vectordb = FAISS.load_local(FAISS_PATH, st.session_state.embedding_model, distance_strategy=DistanceStrategy.COSINE, allow_dangerous_deserialization=True)",
+   "rule": "langchain-store",
+   "kind": "vector-store",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 107,
+   "clientLine": 107,
+   "reason": {
+    "fr": "base de vecteurs (langchain_community.vectorstores.FAISS.load_local)",
+    "en": "vector store (langchain_community.vectorstores.FAISS.load_local)"
+   }
+  },
+  {
+   "file": "demo/interface.py",
+   "line": 135,
+   "endLine": 135,
+   "excerpt": "vectordb = FAISS.load_local(FAISS_PATH, st.session_state.embedding_model, distance_strategy=DistanceStrategy.COSINE, allow_dangerous_deserialization=True)",
+   "rule": "langchain-store",
+   "kind": "vector-store",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 135,
+   "clientLine": 135,
+   "reason": {
+    "fr": "base de vecteurs (langchain_community.vectorstores.FAISS.load_local)",
+    "en": "vector store (langchain_community.vectorstores.FAISS.load_local)"
+   }
+  },
+  {
+   "file": "demo/interface.py",
+   "line": 142,
+   "endLine": 146,
+   "excerpt": "_ = openai.chat.completions.create(",
+   "rule": "openai-chat",
+   "kind": "llm",
+   "vendor": "openai",
+   "confidence": "high",
+   "model": "gpt-4o-mini",
+   "inputLine": 144,
+   "clientLine": 142,
+   "reason": {
+    "fr": "appel à un modèle de langage (openai.chat.completions.create)",
+    "en": "call to a language model (openai.chat.completions.create)"
+   }
+  },
+  {
+   "file": "demo/interactive/ingest_data.py",
+   "line": 38,
+   "endLine": 38,
+   "excerpt": "vectorstore_db = FAISS.from_documents(document_chunks, embedding_model, distance_strategy=DistanceStrategy.COSINE)",
+   "rule": "langchain-store",
+   "kind": "vector-store",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 38,
+   "clientLine": 38,
+   "reason": {
+    "fr": "base de vecteurs (langchain_community.vectorstores.FAISS.from_documents)",
+    "en": "vector store (langchain_community.vectorstores.FAISS.from_documents)"
+   }
+  }
+ ]
+}

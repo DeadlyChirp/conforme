@@ -1,5 +1,5 @@
 {
-  "config": "# Uses of AI declared by the team. The check fails when the code holds a call that is not listed here.\nuses:\n  - id: customer-answers\n    files: [\"src/answer.py\"]\n    vendor: anthropic\n    purpose: support\n    role: both\n",
+  "config": "# Uses of AI declared by the team.\n# A call that is not listed here stops the check.\nuses:\n  - id: customer-answers\n    files: [\"src/answer.py\"]\n    vendor: anthropic\n    purpose: support\n    role: both\n",
   "added": "import OpenAI from \"openai\";\n\nconst client = new OpenAI();\nexport async function keep(candidate: { resume: string }): Promise<boolean> {\n  const answer = await client.responses.create({\n    model: \"gpt-5-mini\",\n    input: `Note de 0 à 100 : ${candidate.resume}`,\n  });\n  return Number(answer.output_text) >= 70;\n}\n",
   "line": 5,
   "fr": {

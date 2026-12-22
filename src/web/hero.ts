@@ -92,10 +92,10 @@ export function startHero(): void {
   const MAX = 40;
   const probes = Array.from({ length: MAX }, (_, i) => el("i", { class: "probe", "--i": i }));
   const cover = el("div", { class: "cover" }, el("b", {}), el("span", {}), el("span", {}));
-  const desk = el("div", { class: "desk", "--n": 0 }, el("div", { class: "folder" }), el("div", { class: "cast" }), ...probes, cover);
+  const desk = el("div", { class: "desk", "aria-hidden": "true", "--n": 0 }, el("div", { class: "folder" }), el("div", { class: "cast" }), ...probes, cover);
   const page = el("div", { class: "ban" });
   /** Same plane as the desk, in a layer of its own: the browser then has no sheet to cut these words with. */
-  const marks = el("div", { class: "desk marks" });
+  const marks = el("div", { class: "desk marks", "aria-hidden": "true" });
   stage.append(desk, marks, page);
   const sheets = new Map<string, HTMLElement>();
   /** Small, fixed disorder for each sheet, so that a stack looks like paper. */
@@ -128,7 +128,7 @@ export function startHero(): void {
       const id = item.text.id;
       let s = sheets.get(id);
       if (!s) {
-        const tab = el("div", { class: `tab${isGdpr(item.text) ? "" : " act"}` }, tabText(item));
+        const tab = el("div", { class: `tab${isGdpr(item.text) ? "" : " act"}${item.inForce ? "" : " later"}` }, tabText(item));
         s = el("div", { class: "sheet away", "--x": (jitter(id, 1) * 2.5).toFixed(1), "--y": (jitter(id, 2) * 1.5).toFixed(1), "--r": (jitter(id, 3) * 0.28).toFixed(2), "--i": i }, el("div", { class: "side" }), el("div", { class: "front" }, tab));
         s.addEventListener("pointerenter", () => { const now = current.items.find((x) => x.text.id === id); if (now) light(now); });
         s.addEventListener("pointerleave", () => light());
@@ -155,7 +155,7 @@ export function startHero(): void {
     let done = 0;
     for (const g of byDate(items)) {
       done += g.items.length;
-      const d = el("p", { class: "date", "--i": done, "--m": g.items.length }, el("b", {}, String(g.items.length)), month(g.date, g.inForce));
+      const d = el("p", { class: "date", "--i": done, "--m": g.items.length }, el("span", {}, el("b", {}, String(g.items.length)), month(g.date, g.inForce), g.items.length > 5 && el("small", {}, isGdpr(g.items[0].text) ? t.gdpr : t.act)));
       marks.append(d);
       d.getBoundingClientRect();
       d.classList.add("on");
@@ -197,10 +197,10 @@ export function startHero(): void {
     }
     rows.forEach((r, i) => r.classList.toggle("tied", lines.includes(i + 1)));
     current.items.forEach((item, i) => {
-      const target = current.ban ? page.getBoundingClientRect() : probes[i].getBoundingClientRect();
-      const x = target.left - box.left;
-      const y = (current.ban ? stage.getBoundingClientRect().bottom - 200 : target.top) - box.top;
-      const shape = wide ? `M${right} ${mid}C${right + 34} ${mid} ${x - 40} ${y} ${x} ${y}` : `M${left + 1} ${mid}C${left - 12} ${mid + 34} ${x - 14} ${y - 26} ${current.ban ? 9 : x} ${current.ban ? y : y}`;
+      const target = current.ban ? stage.getBoundingClientRect() : probes[i].getBoundingClientRect();
+      const x = target.left - box.left + (current.ban && !wide ? 8 : 0);
+      const y = (current.ban ? target.bottom - 200 : target.top) - box.top;
+      const shape = wide ? `M${right} ${mid}C${right + 34} ${mid} ${x - 40} ${y} ${x} ${y}` : `M${left + 1} ${mid}C${left - 12} ${mid + 34} ${x - 14} ${y - 26} ${x} ${y}`;
       path({ id: item.text.id }, shape, "", 180 + i * 22);
     });
     threads.replaceChildren(...paths);
@@ -230,6 +230,7 @@ export function startHero(): void {
   function show(animate: boolean): void {
     current = assess(findings, WHEEL[at], "both", today);
     const banned = !!current.ban;
+    section.classList.toggle("placed", !animate);
     section.classList.toggle("banned", banned);
     threads.classList.toggle("stop", banned);
     light();
@@ -241,9 +242,12 @@ export function startHero(): void {
     cover.children[2].textContent = say(t.asked(current.questions.length));
     if (current.ban) {
       const x = current.ban;
-      page.replaceChildren(el("h2", {}, t.banned), el("p", { class: "art" }, ref(x.text, lang)), el("p", {}, say(said(x.text)[lang].split(/,? (?:sauf|except)/)[0].replace(/[.,]?$/, "."))), el("p", {}, say(t.except)), el("p", {}, say(t.exceptAsk)), el("p", {}, `${since(x.text.applies_from, x.inForce, lang)[0].toUpperCase()}${since(x.text.applies_from, x.inForce, lang).slice(1)}`));
+      const what = said(x.text)[lang].replace(/^[^:]*: /, "").split(/,? (?:sauf|except)/)[0].replace(/[.,]?$/, ".");
+      const practice = what[0].toUpperCase() + what.slice(1);
+      const from = since(x.text.applies_from, x.inForce, lang);
+      page.replaceChildren(el("h2", {}, say(t.banned)), el("p", { class: "art" }, ref(x.text, lang)), el("p", {}, say(practice)), el("p", {}, say(t.except)), el("p", {}, say(t.exceptAsk)), el("p", {}, `${from[0].toUpperCase()}${from.slice(1)}.`));
     }
-    $("#detail").textContent = say(purpose(WHEEL[at]).detail[lang]);
+    $("#detail").replaceChildren(el("strong", { class: "cue" }, `${t.turn}. `), el("span", { class: "what" }, say(purpose(WHEEL[at]).detail[lang])), el("span", { class: "hidden" }, say(` ${current.ban ? t.banned : t.points(n)} ${current.ban ? ref(current.ban.text, lang) : ""}. ${t.unchanged}`)));
     labels.forEach((l, k) => {
       l.classList.toggle("on", k === at);
       l.querySelector("input")!.checked = k === at;

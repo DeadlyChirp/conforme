@@ -1,4 +1,4 @@
-import { isReadable, MAX_BYTES, scanFile } from "../core/detect/scan.ts";
+import { isReadable, MAX_BYTES, scanFile, usesOf } from "../core/detect/scan.ts";
 import { Trees } from "../core/detect/tree.ts";
 import { TOPICS } from "../core/detect/words.ts";
 import { draft, day, type Source, toMarkdown } from "../core/dossier/dossier.ts";
@@ -68,7 +68,7 @@ export async function startRepo(root: HTMLElement): Promise<void> {
   const finish = (s: Source, f: Finding[]): void => {
     source = s;
     findings = f;
-    const uses = draft(s, f, purposes.value, "both", new Date()).uses.length;
+    const uses = usesOf(f).length;
     say2(`${t.done(s.filesRead, uses)}${s.filesTotal && s.filesTotal > s.filesRead ? ` ${t.capped(s.filesRead, s.filesTotal)}` : ""}`);
     show();
   };

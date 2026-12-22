@@ -505,7 +505,9 @@ export function analyse(file: SourceFile, root: N): Finding[] {
       if (CALLS.has(n.t) && n.f.function) {
         const fn = n.f.function;
         const name = text(fn.f.attribute ?? fn.f.property ?? fn);
-        if (/^(sort|sorted|toSorted|argsort|argmax|nlargest|max|min|sort_values|orderBy|sortBy)$/.test(name) && !uses.has(n)) {
+        // max(0, x) keeps a number in a range, max(scores) and max(list, key=…) choose
+        const clamps = /^(max|min)$/.test(name) && args(n).filter((a) => a.t !== "keyword_argument").length > 1;
+        if (/^(sort|sorted|toSorted|argsort|argmax|nlargest|max|min|sort_values|orderBy|sortBy)$/.test(name) && !clamps && !uses.has(n)) {
           const of = (fn.f.object ? from(fn.f.object) : 0) || args(n).map((a) => from(a.t === "keyword_argument" ? a.f.value : a)).find(Boolean) || 0;
           if (of) decided(n, of, "high", { fr: "la sortie du modèle sert à classer", en: "the output of the model is used to rank" });
         }
