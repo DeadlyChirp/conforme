@@ -1,0 +1,1474 @@
+[
+ {
+  "id": "AIA-2-1",
+  "instrument": "EU AI Act",
+  "article": "2",
+  "paragraph": "1",
+  "title_fr": "Champ d'application",
+  "title_en": "Scope",
+  "extract_fr": "aux déployeurs de systèmes d’IA qui ont leur lieu d’établissement ou sont situés dans l’Union […] aux fournisseurs et aux déployeurs de systèmes d’IA qui ont leur lieu d’établissement ou sont situés dans un pays tiers, lorsque les sorties produites par le système d’IA sont utilisées dans l’Union",
+  "paraphrase_fr": "Le règlement vise fournisseurs et déployeurs dans l’Union, et hors Union si les sorties du système y sont utilisées.",
+  "paraphrase_en": "Applies to providers and deployers in the Union, and outside it when the system's output is used in the Union.",
+  "applies_to": [
+   "provider",
+   "deployer"
+  ],
+  "condition": "Always: first test of whether the AI Act is in play at all.",
+  "applies_from": "2025-02-02",
+  "source_url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:02024R1689-20260727",
+  "read_on": "2026-12-22",
+  "status": "read"
+ },
+ {
+  "id": "AIA-3-1",
+  "instrument": "EU AI Act",
+  "article": "3",
+  "paragraph": "1",
+  "title_fr": "Définition : système d'IA",
+  "title_en": "Definition: AI system",
+  "extract_fr": "un système automatisé qui est conçu pour fonctionner à différents niveaux d’autonomie et peut faire preuve d’une capacité d’adaptation après son déploiement, et qui, pour des objectifs explicites ou implicites, déduit, à partir des entrées qu’il reçoit, la manière de générer des sorties telles que des prédictions, du contenu, des recommandations ou des décisions",
+  "paraphrase_fr": "Un système d’IA déduit des entrées comment produire des prédictions, contenus, recommandations ou décisions, avec un certain degré d’autonomie.",
+  "paraphrase_en": "An AI system infers from inputs how to generate predictions, content, recommendations or decisions, with some autonomy.",
+  "applies_to": [
+   "any"
+  ],
+  "condition": "A call to a language model or classifier generally fits; a fixed rule does not.",
+  "applies_from": "2025-02-02",
+  "source_url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:02024R1689-20260727",
+  "read_on": "2026-12-22",
+  "status": "read"
+ },
+ {
+  "id": "AIA-3-3",
+  "instrument": "EU AI Act",
+  "article": "3",
+  "paragraph": "3",
+  "title_fr": "Définition : fournisseur",
+  "title_en": "Definition: provider",
+  "extract_fr": "qui développe ou fait développer un système d’IA ou un modèle d’IA à usage général et le met sur le marché ou met le système d’IA en service sous son propre nom ou sa propre marque, à titre onéreux ou gratuit",
+  "paraphrase_fr": "Est fournisseur celui qui développe (ou fait développer) le système et le met sur le marché ou en service sous son nom, même gratuitement.",
+  "paraphrase_en": "A provider develops (or has developed) the system and places it on the market or into service under its own name, even for free.",
+  "applies_to": [
+   "provider"
+  ],
+  "condition": "Matters when the repository is published or offered as a product, free or paid.",
+  "applies_from": "2025-02-02",
+  "source_url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:02024R1689-20260727",
+  "read_on": "2026-12-22",
+  "status": "read"
+ },
+ {
+  "id": "AIA-3-4",
+  "instrument": "EU AI Act",
+  "article": "3",
+  "paragraph": "4",
+  "title_fr": "Définition : déployeur",
+  "title_en": "Definition: deployer",
+  "extract_fr": "utilisant sous sa propre autorité un système d’IA sauf lorsque ce système est utilisé dans le cadre d’une activité personnelle à caractère non professionnel",
+  "paraphrase_fr": "Est déployeur celui qui utilise un système d’IA sous sa propre autorité, hors usage personnel non professionnel.",
+  "paraphrase_en": "A deployer uses an AI system under its own authority, except for personal non-professional use.",
+  "applies_to": [
+   "deployer"
+  ],
+  "condition": "Matters when the organisation runs the code in its own activity.",
+  "applies_from": "2025-02-02",
+  "source_url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:02024R1689-20260727",
+  "read_on": "2026-12-22",
+  "status": "read"
+ },
+ {
+  "id": "AIA-3-39",
+  "instrument": "EU AI Act",
+  "article": "3",
+  "paragraph": "39",
+  "title_fr": "Définition : système de reconnaissance des émotions",
+  "title_en": "Definition: emotion recognition system",
+  "extract_fr": "un système d’IA permettant la reconnaissance ou la déduction des émotions ou des intentions de personnes physiques sur la base de leurs données biométriques",
+  "paraphrase_fr": "Système d’IA qui reconnaît ou déduit émotions ou intentions de personnes à partir de leurs données biométriques.",
+  "paraphrase_en": "AI system that recognises or infers people's emotions or intentions from their biometric data.",
+  "applies_to": [
+   "any"
+  ],
+  "condition": "Matters when code reads faces, voice or gait to infer feelings; text-only sentiment is not obviously covered (question for counsel).",
+  "applies_from": "2025-02-02",
+  "source_url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:02024R1689-20260727",
+  "read_on": "2026-12-22",
+  "status": "read"
+ },
+ {
+  "id": "AIA-3-56",
+  "instrument": "EU AI Act",
+  "article": "3",
+  "paragraph": "56",
+  "title_fr": "Définition : maîtrise de l'IA",
+  "title_en": "Definition: AI literacy",
+  "extract_fr": "les compétences, les connaissances et la compréhension qui permettent aux fournisseurs, aux déployeurs et aux personnes concernées, compte tenu de leurs droits et obligations respectifs dans le contexte du présent règlement, de procéder à un déploiement des systèmes d’IA en toute connaissance de cause",
+  "paraphrase_fr": "La maîtrise de l’IA désigne les compétences et connaissances pour déployer l’IA en connaissance de cause et en mesurer risques et préjudices.",
+  "paraphrase_en": "AI literacy means the skills and knowledge to deploy AI knowingly and understand its risks and potential harm.",
+  "applies_to": [
+   "any"
+  ],
+  "condition": "Supports reading Article 4.",
+  "applies_from": "2025-02-02",
+  "source_url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:02024R1689-20260727",
+  "read_on": "2026-12-22",
+  "status": "read"
+ },
+ {
+  "id": "AIA-4-1",
+  "instrument": "EU AI Act",
+  "article": "4",
+  "paragraph": "1",
+  "title_fr": "Maîtrise de l'IA (article remplacé en 2026)",
+  "title_en": "AI literacy (article replaced in 2026)",
+  "extract_fr": "Les fournisseurs et les déployeurs de systèmes d'IA prennent des mesures pour favoriser le développement de la maîtrise de l'IA par leur personnel […] Cette obligation ne contraint pas les fournisseurs ou les déployeurs à garantir un niveau spécifique de maîtrise de l'IA par un individu.",
+  "paraphrase_fr": "Fournisseurs et déployeurs prennent des mesures pour favoriser la maîtrise de l’IA de leur personnel, sans garantir un niveau précis.",
+  "paraphrase_en": "Providers and deployers take measures to foster staff AI literacy, without guaranteeing a specific level.",
+  "applies_to": [
+   "provider",
+   "deployer"
+  ],
+  "condition": "Any organisation using AI in its activity; wording as replaced by Regulation (EU) 2026/1744 (in force 2026-07-27).",
+  "applies_from": "2025-02-02",
+  "source_url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:02024R1689-20260727",
+  "read_on": "2026-12-22",
+  "status": "read"
+ },
+ {
+  "id": "AIA-5-1-f",
+  "instrument": "EU AI Act",
+  "article": "5",
+  "paragraph": "1(f)",
+  "title_fr": "Interdiction : inférence des émotions au travail et à l'école",
+  "title_en": "Prohibition: emotion inference at work and in education",
+  "extract_fr": "l’utilisation de systèmes d’IA pour inférer les émotions d’une personne physique sur le lieu de travail et dans les établissements d’enseignement, sauf lorsque l’utilisation du système d’IA est destinée à être mise en place ou mise sur le marché pour des raisons médicales ou de sécurité",
+  "paraphrase_fr": "Interdit : inférer les émotions de personnes au travail ou à l’école, sauf raisons médicales ou de sécurité.",
+  "paraphrase_en": "Prohibited: inferring people's emotions at work or in education, except for medical or safety reasons.",
+  "applies_to": [
+   "provider",
+   "deployer"
+  ],
+  "condition": "If the declared purpose is to recognise or infer emotions of employees, candidates at work or students.",
+  "applies_from": "2025-02-02",
+  "source_url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:02024R1689-20260727",
+  "read_on": "2026-12-22",
+  "status": "read"
+ },
+ {
+  "id": "AIA-5-1-b-bis",
+  "instrument": "EU AI Act",
+  "article": "5",
+  "paragraph": "1(b bis)",
+  "title_fr": "Interdiction (2026) : images intimes sans consentement",
+  "title_en": "Prohibition (2026): non-consensual intimate imagery",
+  "extract_fr": "un système d'IA qui génère ou manipule des images, des vidéos, des contenus audio ou tout autre matériel similaire réalistes représentant les parties intimes d'une personne identifiable, ou une personne identifiable se livrant à des activités sexuellement explicites, sans le consentement libre, spécifique, éclairé, univoque et explicite de cette personne",
+  "paraphrase_fr": "Interdit : générer ou manipuler des contenus réalistes intimes ou sexuellement explicites d’une personne identifiable sans son consentement explicite.",
+  "paraphrase_en": "Prohibited: generating or manipulating realistic intimate or sexually explicit content of an identifiable person without explicit consent.",
+  "applies_to": [
+   "provider",
+   "deployer"
+  ],
+  "condition": "If the code generates or edits realistic images, video or audio of real people.",
+  "applies_from": "2026-12-02",
+  "source_url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:02024R1689-20260727",
+  "read_on": "2026-12-22",
+  "status": "read"
+ },
+ {
+  "id": "AIA-5-1-b-ter",
+  "instrument": "EU AI Act",
+  "article": "5",
+  "paragraph": "1(b ter)",
+  "title_fr": "Interdiction (2026) : matériel pédopornographique généré",
+  "title_en": "Prohibition (2026): generated child sexual abuse material",
+  "extract_fr": "la mise sur le marché, la mise en service ou l'utilisation d'un système d'IA qui génère ou manipule tout matériel ou spectacle au sens de l'article 2, points c) et e), de la directive 2011/93/UE, sauf lorsqu'une défense «sans droit» s'applique en vertu du droit national",
+  "paraphrase_fr": "Interdit : générer ou manipuler le matériel ou spectacles visés à l’article 2, c) et e), de la directive 2011/93/UE.",
+  "paraphrase_en": "Prohibited: generating or manipulating material or shows covered by Article 2(c) and (e) of Directive 2011/93/EU.",
+  "applies_to": [
+   "provider",
+   "deployer"
+  ],
+  "condition": "If the code is an image or video generator without reliable safeguards.",
+  "applies_from": "2026-12-02",
+  "source_url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:02024R1689-20260727",
+  "read_on": "2026-12-22",
+  "status": "read"
+ },
+ {
+  "id": "AIA-5-1-bis",
+  "instrument": "EU AI Act",
+  "article": "5",
+  "paragraph": "1 bis",
+  "title_fr": "Conditions des interdictions b bis et b ter (2026)",
+  "title_en": "Conditions for prohibitions b bis and b ter (2026)",
+  "extract_fr": "l'utilisation d'un système d'IA qui génère ou manipule le matériel ou les spectacles visés au paragraphe 1, premier alinéa, points b bis) et b ter), n'est interdite que lorsque le déployeur utilise le système dans le but de générer ou de manipuler ce matériel ou ces spectacles",
+  "paraphrase_fr": "Pour les déployeurs, l’interdiction ne joue que si le système est utilisé dans le but de produire ces contenus ; pour les fournisseurs, si c’est la destination ou un résultat prévisible sans garde-fous raisonnables.",
+  "paraphrase_en": "For deployers the ban applies only if the system is used to produce such content; for providers, if it is the purpose or a foreseeable result without reasonable safeguards.",
+  "applies_to": [
+   "provider",
+   "deployer"
+  ],
+  "condition": "Read together with 5(1)(b bis) and (b ter).",
+  "applies_from": "2026-12-02",
+  "source_url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:02024R1689-20260727",
+  "read_on": "2026-12-22",
+  "status": "read"
+ },
+ {
+  "id": "AIA-5-1-ter",
+  "instrument": "EU AI Act",
+  "article": "5",
+  "paragraph": "1 ter",
+  "title_fr": "Manipulation sans effet sur le caractère intime (2026)",
+  "title_en": "Manipulation that does not change intimate nature (2026)",
+  "extract_fr": "un système d'IA qui manipule du matériel d'une manière qui n'accroît pas la visibilité des parties intimes représentées ni ne modifie la nature des activités sexuellement explicites représentées ne constitue pas une manipulation",
+  "paraphrase_fr": "Une retouche qui n’accroît pas la visibilité des parties intimes ni ne change la nature des activités représentées n’est pas une « manipulation » au sens de b bis.",
+  "paraphrase_en": "An edit that neither increases visibility of intimate parts nor changes the nature of the depicted acts is not a 'manipulation' under b bis.",
+  "applies_to": [
+   "provider",
+   "deployer"
+  ],
+  "condition": "Edge case for 5(1)(b bis).",
+  "applies_from": "2026-12-02",
+  "source_url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:02024R1689-20260727",
+  "read_on": "2026-12-22",
+  "status": "read"
+ },
+ {
+  "id": "AIA-6-2",
+  "instrument": "EU AI Act",
+  "article": "6",
+  "paragraph": "2",
+  "title_fr": "Systèmes de l'annexe III = haut risque",
+  "title_en": "Annex III systems are high-risk",
+  "extract_fr": "Outre les systèmes d’IA à haut risque visés au paragraphe 1, les systèmes d’IA visés à l’annexe III sont considérés comme étant à haut risque.",
+  "paraphrase_fr": "Les systèmes d’IA relevant d’un cas d’usage de l’annexe III sont réputés à haut risque.",
+  "paraphrase_en": "AI systems falling under an Annex III use case are considered high-risk.",
+  "applies_to": [
+   "provider",
+   "deployer"
+  ],
+  "condition": "If the declared purpose matches an Annex III use case; subject to 6(3).",
+  "applies_from": "2027-12-02",
+  "source_url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:02024R1689-20260727",
+  "read_on": "2026-12-22",
+  "status": "read"
+ },
+ {
+  "id": "AIA-6-3",
+  "instrument": "EU AI Act",
+  "article": "6",
+  "paragraph": "3",
+  "title_fr": "Dérogation : pas de haut risque",
+  "title_en": "Derogation: not high-risk",
+  "extract_fr": "un système d’IA visé à l’annexe III n’est pas considéré comme étant à haut risque lorsqu’il ne présente pas de risque important de préjudice pour la santé, la sécurité ou les droits fondamentaux des personnes physiques, y compris en n’ayant pas d’incidence significative sur le résultat de la prise de décision",
+  "paraphrase_fr": "Un système de l’annexe III n’est pas à haut risque s’il ne présente pas de risque important, par exemple tâche procédurale étroite, amélioration d’un travail humain, détection d’écarts ou tâche préparatoire.",
+  "paraphrase_en": "An Annex III system is not high-risk if it poses no significant risk, e.g. narrow procedural task, improving prior human work, detecting deviations, or preparatory task.",
+  "applies_to": [
+   "provider"
+  ],
+  "condition": "If the provider claims the exemption; it must be documented (6(4)).",
+  "applies_from": "2027-12-02",
+  "source_url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:02024R1689-20260727",
+  "read_on": "2026-12-22",
+  "status": "read"
+ },
+ {
+  "id": "AIA-6-3-profiling",
+  "instrument": "EU AI Act",
+  "article": "6",
+  "paragraph": "3 (3e alinéa)",
+  "title_fr": "Exception à la dérogation : profilage",
+  "title_en": "Exception to the derogation: profiling",
+  "extract_fr": "Nonobstant le premier alinéa, un système d’IA visé à l’annexe III est toujours considéré comme étant à haut risque lorsqu’il effectue un profilage de personnes physiques.",
+  "paraphrase_fr": "La dérogation ne joue jamais si le système profile des personnes physiques.",
+  "paraphrase_en": "The derogation never applies if the system profiles natural persons.",
+  "applies_to": [
+   "provider",
+   "deployer"
+  ],
+  "condition": "If an Annex III system scores or profiles people (e.g. ranking candidates).",
+  "applies_from": "2027-12-02",
+  "source_url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:02024R1689-20260727",
+  "read_on": "2026-12-22",
+  "status": "read"
+ },
+ {
+  "id": "AIA-6-4",
+  "instrument": "EU AI Act",
+  "article": "6",
+  "paragraph": "4",
+  "title_fr": "Documenter l'évaluation de non-haut-risque",
+  "title_en": "Document the not-high-risk assessment",
+  "extract_fr": "Un fournisseur qui considère qu’un système d’IA visé à l’annexe III n’est pas à haut risque documente son évaluation avant que ce système ne soit mis sur le marché ou mis en service. Ce fournisseur est soumis à l’obligation d’enregistrement visée à l’article 49, paragraphe 2.",
+  "paraphrase_fr": "Le fournisseur qui écarte le haut risque documente son évaluation avant mise sur le marché et s’enregistre (art. 49(2)).",
+  "paraphrase_en": "A provider who concludes a system is not high-risk documents the assessment before placing it on the market and registers it (Art. 49(2)).",
+  "applies_to": [
+   "provider"
+  ],
+  "condition": "If a provider relies on 6(3).",
+  "applies_from": "2027-12-02",
+  "source_url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:02024R1689-20260727",
+  "read_on": "2026-12-22",
+  "status": "read"
+ },
+ {
+  "id": "AIA-12-1",
+  "instrument": "EU AI Act",
+  "article": "12",
+  "paragraph": "1",
+  "title_fr": "Enregistrement automatique des événements",
+  "title_en": "Automatic event logging",
+  "extract_fr": "Les systèmes d’IA à haut risque permettent, techniquement, l’enregistrement automatique des événements (journaux) tout au long de la durée de vie du système.",
+  "paraphrase_fr": "Un système à haut risque doit permettre techniquement l’enregistrement automatique d’événements sur toute sa durée de vie.",
+  "paraphrase_en": "A high-risk system must technically allow automatic event logging over its lifetime.",
+  "applies_to": [
+   "provider"
+  ],
+  "condition": "If the system is high-risk (Annex III use).",
+  "applies_from": "2027-12-02",
+  "source_url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:02024R1689-20260727",
+  "read_on": "2026-12-22",
+  "status": "read"
+ },
+ {
+  "id": "AIA-13-1",
+  "instrument": "EU AI Act",
+  "article": "13",
+  "paragraph": "1",
+  "title_fr": "Transparence envers les déployeurs",
+  "title_en": "Transparency towards deployers",
+  "extract_fr": "le fonctionnement de ces systèmes est suffisamment transparent pour permettre aux déployeurs d’interpréter les sorties d’un système et de les utiliser de manière appropriée",
+  "paraphrase_fr": "Un système à haut risque doit être assez transparent pour que les déployeurs interprètent et utilisent ses sorties ; il est livré avec une notice d’utilisation.",
+  "paraphrase_en": "A high-risk system must be transparent enough for deployers to interpret and use its outputs; it ships with instructions for use.",
+  "applies_to": [
+   "provider"
+  ],
+  "condition": "If the system is high-risk.",
+  "applies_from": "2027-12-02",
+  "source_url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:02024R1689-20260727",
+  "read_on": "2026-12-22",
+  "status": "read"
+ },
+ {
+  "id": "AIA-14-1",
+  "instrument": "EU AI Act",
+  "article": "14",
+  "paragraph": "1",
+  "title_fr": "Contrôle humain",
+  "title_en": "Human oversight",
+  "extract_fr": "La conception et le développement des systèmes d’IA à haut risque permettent, notamment au moyen d’interfaces homme-machine appropriées, un contrôle effectif par des personnes physiques pendant leur période d’utilisation.",
+  "paraphrase_fr": "Un système à haut risque doit être conçu pour permettre un contrôle effectif par des personnes physiques.",
+  "paraphrase_en": "A high-risk system must be designed to allow effective oversight by natural persons.",
+  "applies_to": [
+   "provider"
+  ],
+  "condition": "If the system is high-risk; a score used directly as a decision is a question for counsel.",
+  "applies_from": "2027-12-02",
+  "source_url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:02024R1689-20260727",
+  "read_on": "2026-12-22",
+  "status": "read"
+ },
+ {
+  "id": "AIA-19-1",
+  "instrument": "EU AI Act",
+  "article": "19",
+  "paragraph": "1",
+  "title_fr": "Journaux : conservation par le fournisseur",
+  "title_en": "Logs: retention by the provider",
+  "extract_fr": "les journaux sont conservés pendant une période adaptée à la destination du système d’IA à haut risque, d’au moins six mois, sauf disposition contraire dans le droit de l’Union ou le droit national applicable, en particulier dans le droit de l’Union sur la protection des données à caractère personnel",
+  "paraphrase_fr": "Le fournisseur conserve les journaux sous son contrôle au moins six mois, sauf autre règle (notamment protection des données).",
+  "paraphrase_en": "The provider keeps logs under its control at least six months unless other law (notably data protection) says otherwise.",
+  "applies_to": [
+   "provider"
+  ],
+  "condition": "If the system is high-risk; tension with GDPR storage limitation to be reviewed.",
+  "applies_from": "2027-12-02",
+  "source_url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:02024R1689-20260727",
+  "read_on": "2026-12-22",
+  "status": "read"
+ },
+ {
+  "id": "AIA-26-1",
+  "instrument": "EU AI Act",
+  "article": "26",
+  "paragraph": "1",
+  "title_fr": "Déployeur : utiliser selon la notice",
+  "title_en": "Deployer: use according to instructions",
+  "extract_fr": "Les déployeurs de systèmes d’IA à haut risque prennent des mesures techniques et organisationnelles appropriées afin de garantir qu’ils utilisent ces systèmes conformément aux notices d’utilisation accompagnant les systèmes",
+  "paraphrase_fr": "Le déployeur prend des mesures pour utiliser le système conformément à sa notice d’utilisation.",
+  "paraphrase_en": "The deployer takes measures to use the system according to its instructions for use.",
+  "applies_to": [
+   "deployer"
+  ],
+  "condition": "If the organisation uses a high-risk system.",
+  "applies_from": "2027-12-02",
+  "source_url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:02024R1689-20260727",
+  "read_on": "2026-12-22",
+  "status": "read"
+ },
+ {
+  "id": "AIA-26-2",
+  "instrument": "EU AI Act",
+  "article": "26",
+  "paragraph": "2",
+  "title_fr": "Déployeur : contrôle humain confié",
+  "title_en": "Deployer: assign human oversight",
+  "extract_fr": "Les déployeurs confient le contrôle humain à des personnes physiques qui disposent des compétences, de la formation et de l’autorité nécessaires ainsi que du soutien nécessaire.",
+  "paraphrase_fr": "Le déployeur confie le contrôle humain à des personnes compétentes, formées, habilitées et soutenues.",
+  "paraphrase_en": "The deployer assigns human oversight to people with the necessary competence, training, authority and support.",
+  "applies_to": [
+   "deployer"
+  ],
+  "condition": "If the organisation uses a high-risk system.",
+  "applies_from": "2027-12-02",
+  "source_url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:02024R1689-20260727",
+  "read_on": "2026-12-22",
+  "status": "read"
+ },
+ {
+  "id": "AIA-26-5",
+  "instrument": "EU AI Act",
+  "article": "26",
+  "paragraph": "5",
+  "title_fr": "Déployeur : surveillance et suspension",
+  "title_en": "Deployer: monitoring and suspension",
+  "extract_fr": "Les déployeurs surveillent le fonctionnement du système d’IA à haut risque sur la base de la notice d’utilisation et, le cas échéant, informent les fournisseurs conformément à l’article 72.",
+  "paraphrase_fr": "Le déployeur surveille le fonctionnement ; s’il voit un risque, il informe le fournisseur et l’autorité de surveillance du marché et suspend l’utilisation ; incident grave : information immédiate.",
+  "paraphrase_en": "The deployer monitors operation; on a risk it informs the provider and market surveillance authority and suspends use; serious incident: immediate notice.",
+  "applies_to": [
+   "deployer"
+  ],
+  "condition": "If the organisation uses a high-risk system.",
+  "applies_from": "2027-12-02",
+  "source_url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:02024R1689-20260727",
+  "read_on": "2026-12-22",
+  "status": "read"
+ },
+ {
+  "id": "AIA-26-6",
+  "instrument": "EU AI Act",
+  "article": "26",
+  "paragraph": "6",
+  "title_fr": "Déployeur : conservation des journaux",
+  "title_en": "Deployer: log retention",
+  "extract_fr": "Les déployeurs de systèmes d’IA à haut risque assurent la tenue des journaux générés automatiquement par ce système d’IA à haut risque dans la mesure où ces journaux se trouvent sous leur contrôle, pendant une période adaptée à la destination du système d’IA à haut risque, d’au moins six mois",
+  "paraphrase_fr": "Le déployeur conserve les journaux sous son contrôle au moins six mois, sauf autre règle de l’Union ou nationale (notamment protection des données).",
+  "paraphrase_en": "The deployer keeps logs under its control at least six months unless other Union or national law says otherwise.",
+  "applies_to": [
+   "deployer"
+  ],
+  "condition": "If the organisation uses a high-risk system and controls its logs.",
+  "applies_from": "2027-12-02",
+  "source_url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:02024R1689-20260727",
+  "read_on": "2026-12-22",
+  "status": "read"
+ },
+ {
+  "id": "AIA-26-7",
+  "instrument": "EU AI Act",
+  "article": "26",
+  "paragraph": "7",
+  "title_fr": "Employeur : informer les travailleurs",
+  "title_en": "Employer: inform workers",
+  "extract_fr": "Avant de mettre en service ou d’utiliser un système d’IA à haut risque sur le lieu de travail, les déployeurs qui sont des employeurs informent les représentants des travailleurs et les travailleurs concernés qu’ils seront soumis à l’utilisation du système d’IA à haut risque.",
+  "paraphrase_fr": "L’employeur informe représentants et travailleurs avant d’utiliser un système à haut risque sur le lieu de travail.",
+  "paraphrase_en": "An employer informs workers' representatives and the workers concerned before using a high-risk system in the workplace.",
+  "applies_to": [
+   "deployer"
+  ],
+  "condition": "If the system is used on employees (Annex III point 4).",
+  "applies_from": "2027-12-02",
+  "source_url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:02024R1689-20260727",
+  "read_on": "2026-12-22",
+  "status": "read"
+ },
+ {
+  "id": "AIA-26-9",
+  "instrument": "EU AI Act",
+  "article": "26",
+  "paragraph": "9",
+  "title_fr": "Déployeur : lien avec l'AIPD",
+  "title_en": "Deployer: link to the DPIA",
+  "extract_fr": "Le cas échéant, les déployeurs de systèmes d’IA à haut risque utilisent les informations fournies en application de l’article 13 du présent règlement pour se conformer à leur obligation de procéder à une analyse d’impact relative à la protection des données",
+  "paraphrase_fr": "Le déployeur réutilise les informations de l’art. 13 pour son analyse d’impact RGPD (art. 35).",
+  "paraphrase_en": "The deployer reuses Article 13 information for its GDPR impact assessment (Art. 35).",
+  "applies_to": [
+   "deployer",
+   "controller"
+  ],
+  "condition": "If a high-risk system processes personal data.",
+  "applies_from": "2027-12-02",
+  "source_url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:02024R1689-20260727",
+  "read_on": "2026-12-22",
+  "status": "read"
+ },
+ {
+  "id": "AIA-26-11",
+  "instrument": "EU AI Act",
+  "article": "26",
+  "paragraph": "11",
+  "title_fr": "Déployeur : informer les personnes concernées",
+  "title_en": "Deployer: inform affected persons",
+  "extract_fr": "les déployeurs de systèmes d’IA à haut risque visés à l’annexe III, qui prennent des décisions ou facilitent les prises de décision concernant des personnes physiques, informent lesdites personnes physiques qu’elles sont soumises à l’utilisation du système d’IA à haut risque",
+  "paraphrase_fr": "Le déployeur informe les personnes qui font l’objet de décisions prises ou facilitées par un système de l’annexe III.",
+  "paraphrase_en": "The deployer informs people subject to decisions made or assisted by an Annex III system.",
+  "applies_to": [
+   "deployer"
+  ],
+  "condition": "If an Annex III system makes or assists decisions about people.",
+  "applies_from": "2027-12-02",
+  "source_url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:02024R1689-20260727",
+  "read_on": "2026-12-22",
+  "status": "read"
+ },
+ {
+  "id": "AIA-27-1",
+  "instrument": "EU AI Act",
+  "article": "27",
+  "paragraph": "1",
+  "title_fr": "Analyse d'impact sur les droits fondamentaux",
+  "title_en": "Fundamental rights impact assessment",
+  "extract_fr": "les déployeurs qui sont des organismes de droit public ou des entités privées fournissant des services publics et les déployeurs de systèmes d’IA à haut risque visés à l’annexe III, points 5), b) et c), effectuent une analyse de l’impact sur les droits fondamentaux que l’utilisation de ce système peut produire",
+  "paraphrase_fr": "Avant le déploiement : analyse d’impact sur les droits fondamentaux pour les organismes publics, entités privées de service public, et déployeurs de scoring de crédit ou d’assurance vie/santé.",
+  "paraphrase_en": "Before deployment: fundamental rights impact assessment for public bodies, private entities providing public services, and deployers of credit-scoring or life/health insurance systems.",
+  "applies_to": [
+   "deployer"
+  ],
+  "condition": "If deployer is a public body or the use is Annex III 5(b) or 5(c); not for Annex III point 2.",
+  "applies_from": "2027-12-02",
+  "source_url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:02024R1689-20260727",
+  "read_on": "2026-12-22",
+  "status": "read"
+ },
+ {
+  "id": "AIA-49",
+  "instrument": "EU AI Act",
+  "article": "49",
+  "paragraph": "1",
+  "title_fr": "Enregistrement dans la base de données de l'UE",
+  "title_en": "Registration in the EU database",
+  "extract_fr": "Avant de mettre sur le marché ou de mettre en service un système d’IA à haut risque énuméré à l’annexe III […] le fournisseur ou, selon le cas, le mandataire s’enregistre dans la base de données de l’UE visée à l’article 71 et y enregistre aussi son système.",
+  "paraphrase_fr": "Le fournisseur s’enregistre et enregistre son système Annexe III dans la base de l’UE avant mise sur le marché (aussi s’il écarte le haut risque, 49(2) ; déployeurs publics, 49(3)).",
+  "paraphrase_en": "The provider registers itself and its Annex III system in the EU database before placing it on the market (also when it rules out high-risk, 49(2); public deployers, 49(3)).",
+  "applies_to": [
+   "provider",
+   "deployer"
+  ],
+  "condition": "If an Annex III system is placed on the market. Date question: see markdown note.",
+  "applies_from": "2026-08-02",
+  "source_url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:02024R1689-20260727",
+  "read_on": "2026-12-22",
+  "status": "read"
+ },
+ {
+  "id": "AIA-50-1",
+  "instrument": "EU AI Act",
+  "article": "50",
+  "paragraph": "1",
+  "title_fr": "Transparence : interaction avec une IA",
+  "title_en": "Transparency: interacting with an AI",
+  "extract_fr": "Les fournisseurs veillent à ce que les systèmes d’IA destinés à interagir directement avec des personnes physiques soient conçus et développés de manière que les personnes physiques concernées soient informées qu’elles interagissent avec un système d’IA, sauf si cela ressort clairement",
+  "paraphrase_fr": "Le fournisseur conçoit le système pour que la personne sache qu’elle parle à une IA, sauf si c’est évident.",
+  "paraphrase_en": "The provider designs the system so people know they are talking to an AI, unless obvious.",
+  "applies_to": [
+   "provider"
+  ],
+  "condition": "If the code is a chatbot or voice agent talking to people.",
+  "applies_from": "2026-08-02",
+  "source_url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:02024R1689-20260727",
+  "read_on": "2026-12-22",
+  "status": "read"
+ },
+ {
+  "id": "AIA-50-2",
+  "instrument": "EU AI Act",
+  "article": "50",
+  "paragraph": "2",
+  "title_fr": "Transparence : marquage des contenus synthétiques",
+  "title_en": "Transparency: marking synthetic content",
+  "extract_fr": "Les fournisseurs de systèmes d’IA, y compris de systèmes d’IA à usage général, qui génèrent des contenus de synthèse de type audio, image, vidéo ou texte, veillent à ce que les sorties des systèmes d’IA soient marquées dans un format lisible par machine et identifiables comme ayant été générées ou manipulées par une IA.",
+  "paraphrase_fr": "Le fournisseur marque les sorties synthétiques (audio, image, vidéo, texte) dans un format lisible par machine ; délai de grâce jusqu’au 2 décembre 2026 pour les systèmes déjà sur le marché (art. 111(4)).",
+  "paraphrase_en": "The provider marks synthetic outputs (audio, image, video, text) in a machine-readable format; grace until 2026-12-02 for systems already on the market (Art. 111(4)).",
+  "applies_to": [
+   "provider"
+  ],
+  "condition": "If the code generates text, images, audio or video as a product feature; exempt for standard formatting assistance.",
+  "applies_from": "2026-08-02",
+  "source_url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:02024R1689-20260727",
+  "read_on": "2026-12-22",
+  "status": "read"
+ },
+ {
+  "id": "AIA-50-3",
+  "instrument": "EU AI Act",
+  "article": "50",
+  "paragraph": "3",
+  "title_fr": "Transparence : reconnaissance des émotions / catégorisation biométrique",
+  "title_en": "Transparency: emotion recognition / biometric categorisation",
+  "extract_fr": "Les déployeurs d’un système de reconnaissance des émotions ou d’un système de catégorisation biométrique informent les personnes physiques qui y sont exposées du fonctionnement du système et traitent les données à caractère personnel conformément au règlement (UE) 2016/679",
+  "paraphrase_fr": "Le déployeur informe les personnes exposées du fonctionnement du système et respecte le RGPD.",
+  "paraphrase_en": "The deployer informs exposed people about how the system works and complies with the GDPR.",
+  "applies_to": [
+   "deployer"
+  ],
+  "condition": "If emotion recognition or biometric categorisation is used outside the Article 5 bans.",
+  "applies_from": "2026-08-02",
+  "source_url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:02024R1689-20260727",
+  "read_on": "2026-12-22",
+  "status": "read"
+ },
+ {
+  "id": "AIA-50-4",
+  "instrument": "EU AI Act",
+  "article": "50",
+  "paragraph": "4",
+  "title_fr": "Transparence : hypertrucages et textes d'intérêt public",
+  "title_en": "Transparency: deep fakes and public-interest text",
+  "extract_fr": "Les déployeurs d’un système d’IA qui génère ou manipule des images ou des contenus audio ou vidéo constituant un hypertrucage indiquent que les contenus ont été générés ou manipulés par une IA.",
+  "paraphrase_fr": "Le déployeur indique que les hypertrucages et les textes publiés pour informer le public sur des sujets d’intérêt public sont générés par IA (sauf relecture éditoriale humaine pour le texte).",
+  "paraphrase_en": "The deployer discloses deep fakes and AI text published to inform the public on matters of public interest (except text under human editorial review).",
+  "applies_to": [
+   "deployer"
+  ],
+  "condition": "If generated media or public-interest text is published.",
+  "applies_from": "2026-08-02",
+  "source_url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:02024R1689-20260727",
+  "read_on": "2026-12-22",
+  "status": "read"
+ },
+ {
+  "id": "AIA-50-5",
+  "instrument": "EU AI Act",
+  "article": "50",
+  "paragraph": "5",
+  "title_fr": "Transparence : forme et moment de l'information",
+  "title_en": "Transparency: form and timing of the information",
+  "extract_fr": "Les informations visées aux paragraphes 1 à 4 sont fournies aux personnes physiques concernées de manière claire et reconnaissable au plus tard au moment de la première interaction ou de la première exposition.",
+  "paraphrase_fr": "L’information est claire, reconnaissable, donnée au plus tard à la première interaction ou exposition, et accessible.",
+  "paraphrase_en": "The information is clear, recognisable, given at the latest at first interaction or exposure, and accessible.",
+  "applies_to": [
+   "provider",
+   "deployer"
+  ],
+  "condition": "Whenever 50(1) to 50(4) applies.",
+  "applies_from": "2026-08-02",
+  "source_url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:02024R1689-20260727",
+  "read_on": "2026-12-22",
+  "status": "read"
+ },
+ {
+  "id": "AIA-53-1",
+  "instrument": "EU AI Act",
+  "article": "53",
+  "paragraph": "1",
+  "title_fr": "Fournisseurs de modèles à usage général",
+  "title_en": "General-purpose AI model providers",
+  "extract_fr": "Les fournisseurs de modèles d’IA à usage général: a) élaborent et tiennent à jour la documentation technique du modèle",
+  "paraphrase_fr": "Le fournisseur d’un modèle à usage général tient une documentation technique, informe les intégrateurs, a une politique droit d’auteur et publie un résumé des données d’entraînement.",
+  "paraphrase_en": "A general-purpose model provider keeps technical documentation, informs integrators, has a copyright policy and publishes a training-data summary.",
+  "applies_to": [
+   "provider"
+  ],
+  "condition": "If the repository trains or distributes a general-purpose model, not if it only calls one.",
+  "applies_from": "2025-08-02",
+  "source_url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:02024R1689-20260727",
+  "read_on": "2026-12-22",
+  "status": "read"
+ },
+ {
+  "id": "AIA-86-1",
+  "instrument": "EU AI Act",
+  "article": "86",
+  "paragraph": "1",
+  "title_fr": "Droit à l'explication",
+  "title_en": "Right to explanation",
+  "extract_fr": "Toute personne concernée faisant l’objet d’une décision prise par un déployeur sur la base des sorties d’un système d’IA à haut risque mentionné à l’annexe III, à l’exception des systèmes énumérés au point 2 de ladite annexe, et qui produit des effets juridiques ou affecte significativement cette personne",
+  "paraphrase_fr": "La personne visée par une décision fondée sur un système de l’annexe III (hors point 2) peut obtenir du déployeur des explications sur le rôle du système et les principaux éléments de la décision.",
+  "paraphrase_en": "A person subject to a decision based on an Annex III system (except point 2) may obtain from the deployer an explanation of the system's role and the main elements of the decision.",
+  "applies_to": [
+   "deployer"
+  ],
+  "condition": "If an Annex III system's output underpins a decision with legal or similar effect. Date question: see markdown note.",
+  "applies_from": "2026-08-02",
+  "source_url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:02024R1689-20260727",
+  "read_on": "2026-12-22",
+  "status": "read"
+ },
+ {
+  "id": "AIA-99-3",
+  "instrument": "EU AI Act",
+  "article": "99",
+  "paragraph": "3",
+  "title_fr": "Amendes : pratiques interdites",
+  "title_en": "Fines: prohibited practices",
+  "extract_fr": "Le non-respect de l’interdiction des pratiques en matière d’IA visées à l’article 5 fait l’objet d’amendes administratives pouvant aller jusqu’à 35 000 000 EUR ou, si l’auteur de l’infraction est une entreprise, jusqu’à 7 % de son chiffre d’affaires annuel mondial total",
+  "paraphrase_fr": "Violation de l’art. 5 : jusqu’à 35 M EUR ou 7 % du chiffre d’affaires mondial, le montant le plus élevé.",
+  "paraphrase_en": "Breach of Article 5: up to EUR 35 million or 7% of worldwide turnover, whichever is higher.",
+  "applies_to": [
+   "any"
+  ],
+  "condition": "Context line for prohibited practices; SMEs: the lower amount applies (99(6)).",
+  "applies_from": "2025-08-02",
+  "source_url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:02024R1689-20260727",
+  "read_on": "2026-12-22",
+  "status": "read"
+ },
+ {
+  "id": "AIA-99-4",
+  "instrument": "EU AI Act",
+  "article": "99",
+  "paragraph": "4",
+  "title_fr": "Amendes : autres obligations des opérateurs",
+  "title_en": "Fines: other operator obligations",
+  "extract_fr": "La non-conformité avec l’une quelconque des dispositions suivantes relatives aux opérateurs ou aux organismes notifiés, autres que celles énoncées à l’article 5, fait l’objet d’une amende administrative pouvant aller jusqu’à 15 000 000 EUR ou, si l’auteur de l’infraction est une entreprise, jusqu’à 3 % de son chiffre d’affaires annuel mondial total",
+  "paraphrase_fr": "Autres obligations (fournisseurs, déployeurs, transparence art. 50…) : jusqu’à 15 M EUR ou 3 %.",
+  "paraphrase_en": "Other obligations (providers, deployers, Article 50 transparency…): up to EUR 15 million or 3%.",
+  "applies_to": [
+   "provider",
+   "deployer"
+  ],
+  "condition": "Context line; the 2026 amendment adds item (d bis) on Article 25(2) and (4) and a lower-of rule for small mid-caps (99(6 bis)).",
+  "applies_from": "2025-08-02",
+  "source_url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:02024R1689-20260727",
+  "read_on": "2026-12-22",
+  "status": "read"
+ },
+ {
+  "id": "AIA-99-5",
+  "instrument": "EU AI Act",
+  "article": "99",
+  "paragraph": "5",
+  "title_fr": "Amendes : informations inexactes",
+  "title_en": "Fines: misleading information",
+  "extract_fr": "La fourniture d’informations inexactes, incomplètes ou trompeuses aux organismes notifiés ou aux autorités nationales compétentes en réponse à une demande fait l’objet d’une amende administrative pouvant aller jusqu’à 7 500 000 EUR ou, si l’auteur de l’infraction est une entreprise, jusqu’à 1 % de son chiffre d’affaires annuel mondial total",
+  "paraphrase_fr": "Informations inexactes ou trompeuses fournies aux autorités : jusqu’à 7,5 M EUR ou 1 %.",
+  "paraphrase_en": "Inaccurate or misleading information given to authorities: up to EUR 7.5 million or 1%.",
+  "applies_to": [
+   "any"
+  ],
+  "condition": "Context line.",
+  "applies_from": "2025-08-02",
+  "source_url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:02024R1689-20260727",
+  "read_on": "2026-12-22",
+  "status": "read"
+ },
+ {
+  "id": "AIA-111-2",
+  "instrument": "EU AI Act",
+  "article": "111",
+  "paragraph": "2",
+  "title_fr": "Transition : systèmes à haut risque déjà sur le marché",
+  "title_en": "Transition: high-risk systems already on the market",
+  "extract_fr": "le présent règlement s'applique aux opérateurs de systèmes d'IA à haut risque […] qui ont été mis sur le marché ou mis en service avant la date d'application du chapitre III visée à l'article 113, uniquement si, à compter de cette date, ces systèmes subissent d'importantes modifications de leurs conceptions.",
+  "paraphrase_fr": "Un système à haut risque déjà sur le marché n’est concerné qu’après une modification importante de sa conception ; pour les autorités publiques, mise en conformité au plus tard le 2 août 2030.",
+  "paraphrase_en": "A high-risk system already on the market is caught only after a significant design change; for public authorities, compliance by 2030-08-02 at the latest.",
+  "applies_to": [
+   "provider",
+   "deployer"
+  ],
+  "condition": "If the system was placed on the market before the Chapter III date.",
+  "applies_from": "2026-07-27",
+  "source_url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:02024R1689-20260727",
+  "read_on": "2026-12-22",
+  "status": "read"
+ },
+ {
+  "id": "AIA-111-4",
+  "instrument": "EU AI Act",
+  "article": "111",
+  "paragraph": "4",
+  "title_fr": "Transition : marquage art. 50(2) (délai de grâce)",
+  "title_en": "Transition: Article 50(2) marking (grace period)",
+  "extract_fr": "Les fournisseurs de systèmes d'IA, y compris les systèmes d'IA à usage général, qui génèrent des contenus de synthèse de type audio, image, vidéo ou texte, qui ont été mis sur le marché avant le 2 août 2026 prennent les mesures nécessaires pour se conformer à l'article 50, paragraphe 2, d'ici au 2 décembre 2026.",
+  "paraphrase_fr": "Les systèmes génératifs mis sur le marché avant le 2 août 2026 doivent se conformer à l’art. 50(2) au 2 décembre 2026.",
+  "paraphrase_en": "Generative systems placed on the market before 2026-08-02 must comply with Article 50(2) by 2026-12-02.",
+  "applies_to": [
+   "provider"
+  ],
+  "condition": "Grace has ended as of 2026-12-02; systems first placed after 2026-08-02 had no grace.",
+  "applies_from": "2026-12-02",
+  "source_url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:02024R1689-20260727",
+  "read_on": "2026-12-22",
+  "status": "read"
+ },
+ {
+  "id": "AIA-113-main",
+  "instrument": "EU AI Act",
+  "article": "113",
+  "paragraph": "chapeau",
+  "title_fr": "Application générale",
+  "title_en": "General application",
+  "extract_fr": "Il est applicable à partir du 2 août 2026.",
+  "paraphrase_fr": "Règle générale : le règlement s’applique à partir du 2 août 2026, sauf les exceptions des points a) à d).",
+  "paraphrase_en": "General rule: the Regulation applies from 2026-08-02 except points (a) to (d).",
+  "applies_to": [
+   "any"
+  ],
+  "condition": "Default date for any article not carved out (e.g. Articles 49, 50, 86, 111).",
+  "applies_from": "2026-08-02",
+  "source_url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:02024R1689-20260727",
+  "read_on": "2026-12-22",
+  "status": "read"
+ },
+ {
+  "id": "AIA-113-a",
+  "instrument": "EU AI Act",
+  "article": "113",
+  "paragraph": "a",
+  "title_fr": "Dates : chapitres I et II (et ajouts à l'article 5)",
+  "title_en": "Dates: Chapters I and II (and Article 5 additions)",
+  "extract_fr": "les chapitres I et II s'appliquent à partir du 2 février 2025, à l'exception de l'article 5, paragraphe 1, premier alinéa, points b bis) et b ter), et de l'article 5, paragraphes 1 bis et 1 ter, qui s'appliquent à partir du 2 décembre 2026",
+  "paraphrase_fr": "Définitions, maîtrise de l’IA et interdictions : 2 février 2025 ; nouvelles interdictions b bis, b ter, 1 bis, 1 ter : 2 décembre 2026.",
+  "paraphrase_en": "Definitions, AI literacy and prohibitions: 2025-02-02; new bans b bis, b ter, 1 bis, 1 ter: 2026-12-02.",
+  "applies_to": [
+   "any"
+  ],
+  "condition": "Date source for Articles 2 to 5.",
+  "applies_from": "2025-02-02",
+  "source_url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:02024R1689-20260727",
+  "read_on": "2026-12-22",
+  "status": "read"
+ },
+ {
+  "id": "AIA-113-b",
+  "instrument": "EU AI Act",
+  "article": "113",
+  "paragraph": "b",
+  "title_fr": "Dates : GPAI, sanctions, gouvernance",
+  "title_en": "Dates: GPAI, penalties, governance",
+  "extract_fr": "le chapitre III, section 4, le chapitre V, le chapitre VII, le chapitre XII et l’article 78 s’appliquent à partir du 2 août 2025, à l’exception de l’article 101",
+  "paraphrase_fr": "Organismes notifiés (ch. III s. 4), modèles à usage général (ch. V), gouvernance (ch. VII), sanctions (ch. XII) : 2 août 2025, sauf l’art. 101.",
+  "paraphrase_en": "Notified bodies (Ch. III s.4), GPAI (Ch. V), governance (Ch. VII), penalties (Ch. XII): 2025-08-02, except Article 101.",
+  "applies_to": [
+   "any"
+  ],
+  "condition": "Date source for Articles 53 and 99.",
+  "applies_from": "2025-08-02",
+  "source_url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:02024R1689-20260727",
+  "read_on": "2026-12-22",
+  "status": "read"
+ },
+ {
+  "id": "AIA-113-c",
+  "instrument": "EU AI Act",
+  "article": "113",
+  "paragraph": "c",
+  "title_fr": "Dates : haut risque (chapitre III sections 1 à 3)",
+  "title_en": "Dates: high-risk (Chapter III sections 1 to 3)",
+  "extract_fr": "i) du 2 décembre 2027 en ce qui concerne les systèmes d'IA […] à haut risque en vertu de l'article 6, paragraphe 2, et de l'annexe III; et ii) du 2 août 2028 en ce qui concerne les systèmes d'IA […] à haut risque en vertu de l'article 6, paragraphe 1, et de l'annexe I",
+  "paraphrase_fr": "Classification et obligations haut risque : 2 décembre 2027 (annexe III) ; 2 août 2028 (annexe I, produits).",
+  "paraphrase_en": "High-risk classification and obligations: 2027-12-02 (Annex III); 2028-08-02 (Annex I products).",
+  "applies_to": [
+   "any"
+  ],
+  "condition": "Date source for Articles 6, 12, 13, 14, 19, 26, 27 and Annex III.",
+  "applies_from": "2027-12-02",
+  "source_url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:02024R1689-20260727",
+  "read_on": "2026-12-22",
+  "status": "read"
+ },
+ {
+  "id": "AIA-113-d",
+  "instrument": "EU AI Act",
+  "article": "113",
+  "paragraph": "d",
+  "title_fr": "Dates : articles 102 à 110",
+  "title_en": "Dates: Articles 102 to 110",
+  "extract_fr": "les articles 102 à 110 sont applicables à partir du 27 juillet 2026.",
+  "paraphrase_fr": "Articles 102 à 110 (modifications d’autres actes) : 27 juillet 2026.",
+  "paraphrase_en": "Articles 102 to 110 (amendments to other acts): 2026-07-27.",
+  "applies_to": [
+   "any"
+  ],
+  "condition": "Not used by the rule engine; recorded so the date table is complete.",
+  "applies_from": "2026-07-27",
+  "source_url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:02024R1689-20260727",
+  "read_on": "2026-12-22",
+  "status": "read"
+ },
+ {
+  "id": "AIA-A3-1-a",
+  "instrument": "EU AI Act",
+  "article": "Annexe III",
+  "paragraph": "1(a)",
+  "title_fr": "Annexe III 1(a) : identification biométrique à distance",
+  "title_en": "Annex III 1(a): remote biometric identification",
+  "extract_fr": "systèmes d'identification biométrique à distance. Cela n'inclut pas les systèmes d'IA destinés à être utilisés à des fins de vérification biométrique dont la seule finalité est de confirmer qu'une personne physique spécifique est la personne qu'elle prétend être",
+  "paraphrase_fr": "Identification biométrique à distance (hors simple vérification 1:1) : haut risque, si le droit l’autorise.",
+  "paraphrase_en": "Remote biometric identification (excluding plain 1:1 verification) is high-risk where law allows it.",
+  "applies_to": [
+   "provider",
+   "deployer"
+  ],
+  "condition": "If code matches faces or voices against a database of people.",
+  "applies_from": "2027-12-02",
+  "source_url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:02024R1689-20260727",
+  "read_on": "2026-12-22",
+  "status": "read"
+ },
+ {
+  "id": "AIA-A3-1-b",
+  "instrument": "EU AI Act",
+  "article": "Annexe III",
+  "paragraph": "1(b)",
+  "title_fr": "Annexe III 1(b) : catégorisation biométrique",
+  "title_en": "Annex III 1(b): biometric categorisation",
+  "extract_fr": "systèmes d'IA destinés à être utilisés à des fins de catégorisation biométrique, en fonction d'attributs ou de caractéristiques sensibles ou protégés, sur la base de la déduction de ces attributs ou de ces caractéristiques",
+  "paraphrase_fr": "Catégorisation biométrique selon des attributs sensibles ou protégés déduits : haut risque (certains cas sont interdits, art. 5(1)(g)).",
+  "paraphrase_en": "Biometric categorisation by inferred sensitive or protected attributes is high-risk (some cases banned, Art. 5(1)(g)).",
+  "applies_to": [
+   "provider",
+   "deployer"
+  ],
+  "condition": "If code infers age, gender, ethnicity or similar from biometrics.",
+  "applies_from": "2027-12-02",
+  "source_url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:02024R1689-20260727",
+  "read_on": "2026-12-22",
+  "status": "read"
+ },
+ {
+  "id": "AIA-A3-1-c",
+  "instrument": "EU AI Act",
+  "article": "Annexe III",
+  "paragraph": "1(c)",
+  "title_fr": "Annexe III 1(c) : reconnaissance des émotions",
+  "title_en": "Annex III 1(c): emotion recognition",
+  "extract_fr": "systèmes d'IA destinés à être utilisés pour la reconnaissance des émotions.",
+  "paraphrase_fr": "Reconnaissance des émotions : haut risque, hors lieu de travail et école où elle est interdite (art. 5(1)(f)).",
+  "paraphrase_en": "Emotion recognition is high-risk, outside work and education where it is banned (Art. 5(1)(f)).",
+  "applies_to": [
+   "provider",
+   "deployer"
+  ],
+  "condition": "If emotions are inferred in a context other than work or school.",
+  "applies_from": "2027-12-02",
+  "source_url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:02024R1689-20260727",
+  "read_on": "2026-12-22",
+  "status": "read"
+ },
+ {
+  "id": "AIA-A3-3-b",
+  "instrument": "EU AI Act",
+  "article": "Annexe III",
+  "paragraph": "3(b)",
+  "title_fr": "Annexe III 3(b) : évaluation des acquis d'apprentissage",
+  "title_en": "Annex III 3(b): assessing learning outcomes",
+  "extract_fr": "systèmes d'IA destinés à être utilisés pour évaluer les acquis d'apprentissage, y compris lorsque ceux-ci sont utilisés pour orienter le processus d'apprentissage de personnes physiques dans les établissements d'enseignement et de formation professionnelle, à tous les niveaux",
+  "paraphrase_fr": "Noter ou évaluer les acquis des élèves ou stagiaires : haut risque. Le point 3 couvre aussi l’admission (a), le niveau d’enseignement (c) et la surveillance d’examens (d).",
+  "paraphrase_en": "Grading or assessing learners' outcomes is high-risk. Point 3 also covers admission (a), education level (c) and exam proctoring (d).",
+  "applies_to": [
+   "provider",
+   "deployer"
+  ],
+  "condition": "If the declared purpose is grading papers or assessing learners (point 3).",
+  "applies_from": "2027-12-02",
+  "source_url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:02024R1689-20260727",
+  "read_on": "2026-12-22",
+  "status": "read"
+ },
+ {
+  "id": "AIA-A3-4-a",
+  "instrument": "EU AI Act",
+  "article": "Annexe III",
+  "paragraph": "4(a)",
+  "title_fr": "Annexe III 4(a) : recrutement et sélection",
+  "title_en": "Annex III 4(a): recruitment and selection",
+  "extract_fr": "systèmes d'IA destinés à être utilisés pour le recrutement ou la sélection de personnes physiques, en particulier pour publier des offres d'emploi ciblées, analyser et filtrer les candidatures et évaluer les candidats",
+  "paraphrase_fr": "Recruter, filtrer des candidatures, évaluer des candidats : haut risque.",
+  "paraphrase_en": "Recruiting, filtering applications, evaluating candidates: high-risk.",
+  "applies_to": [
+   "provider",
+   "deployer"
+  ],
+  "condition": "If the declared purpose is sorting CVs or ranking candidates.",
+  "applies_from": "2027-12-02",
+  "source_url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:02024R1689-20260727",
+  "read_on": "2026-12-22",
+  "status": "read"
+ },
+ {
+  "id": "AIA-A3-4-b",
+  "instrument": "EU AI Act",
+  "article": "Annexe III",
+  "paragraph": "4(b)",
+  "title_fr": "Annexe III 4(b) : gestion de la relation de travail",
+  "title_en": "Annex III 4(b): managing work relationships",
+  "extract_fr": "systèmes d'IA destinés à être utilisés pour prendre des décisions influant sur les conditions des relations professionnelles, la promotion ou le licenciement […] pour attribuer des tâches sur la base du comportement individuel, de traits de personnalité ou de caractéristiques personnelles ou pour suivre et évaluer les performances et le comportement de personnes",
+  "paraphrase_fr": "Décisions sur conditions de travail, promotion, licenciement, attribution de tâches, suivi des performances : haut risque.",
+  "paraphrase_en": "Decisions on working conditions, promotion, dismissal, task allocation, performance monitoring: high-risk.",
+  "applies_to": [
+   "provider",
+   "deployer"
+  ],
+  "condition": "If the code scores or monitors employees.",
+  "applies_from": "2027-12-02",
+  "source_url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:02024R1689-20260727",
+  "read_on": "2026-12-22",
+  "status": "read"
+ },
+ {
+  "id": "AIA-A3-5-b",
+  "instrument": "EU AI Act",
+  "article": "Annexe III",
+  "paragraph": "5(b)",
+  "title_fr": "Annexe III 5(b) : solvabilité et note de crédit",
+  "title_en": "Annex III 5(b): creditworthiness and credit score",
+  "extract_fr": "systèmes d'IA destinés à être utilisés pour évaluer la solvabilité des personnes physiques ou pour établir leur note de crédit, à l'exception des systèmes d'IA utilisés à des fins de détection de fraudes financières",
+  "paraphrase_fr": "Évaluer la solvabilité ou établir une note de crédit de personnes : haut risque, hors détection de fraude.",
+  "paraphrase_en": "Assessing creditworthiness or credit scores of individuals is high-risk, except fraud detection.",
+  "applies_to": [
+   "provider",
+   "deployer"
+  ],
+  "condition": "If the declared purpose is credit scoring of natural persons.",
+  "applies_from": "2027-12-02",
+  "source_url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:02024R1689-20260727",
+  "read_on": "2026-12-22",
+  "status": "read"
+ },
+ {
+  "id": "AIA-A3-5-c",
+  "instrument": "EU AI Act",
+  "article": "Annexe III",
+  "paragraph": "5(c)",
+  "title_fr": "Annexe III 5(c) : assurance-vie et santé",
+  "title_en": "Annex III 5(c): life and health insurance",
+  "extract_fr": "systèmes d'IA destinés à être utilisés pour l'évaluation des risques et la tarification en ce qui concerne les personnes physiques en matière d'assurance-vie et d'assurance maladie",
+  "paraphrase_fr": "Évaluation des risques et tarification d’assurance-vie ou maladie : haut risque.",
+  "paraphrase_en": "Risk assessment and pricing for life and health insurance: high-risk.",
+  "applies_to": [
+   "provider",
+   "deployer"
+  ],
+  "condition": "If the declared purpose is life or health insurance pricing.",
+  "applies_from": "2027-12-02",
+  "source_url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:02024R1689-20260727",
+  "read_on": "2026-12-22",
+  "status": "read"
+ },
+ {
+  "id": "GDPR-5-1-b",
+  "instrument": "GDPR",
+  "article": "5",
+  "paragraph": "1(b)",
+  "title_fr": "Limitation des finalités",
+  "title_en": "Purpose limitation",
+  "extract_fr": "collectées pour des finalités déterminées, explicites et légitimes, et ne pas être traitées ultérieurement d'une manière incompatible avec ces finalités",
+  "paraphrase_fr": "Les données sont collectées pour des finalités précises et ne sont pas réutilisées d’une manière incompatible.",
+  "paraphrase_en": "Data is collected for specific purposes and not reused in an incompatible way.",
+  "applies_to": [
+   "controller"
+  ],
+  "condition": "If data collected for one purpose is sent to a model for another.",
+  "applies_from": "2018-05-25",
+  "source_url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj/fra",
+  "read_on": "2026-12-22",
+  "status": "read"
+ },
+ {
+  "id": "GDPR-5-1-c",
+  "instrument": "GDPR",
+  "article": "5",
+  "paragraph": "1(c)",
+  "title_fr": "Minimisation des données",
+  "title_en": "Data minimisation",
+  "extract_fr": "adéquates, pertinentes et limitées à ce qui est nécessaire au regard des finalités pour lesquelles elles sont traitées (minimisation des données)",
+  "paraphrase_fr": "Seules les données nécessaires à la finalité sont traitées.",
+  "paraphrase_en": "Only data necessary for the purpose is processed.",
+  "applies_to": [
+   "controller"
+  ],
+  "condition": "If whole documents or profiles are sent to a vendor API.",
+  "applies_from": "2018-05-25",
+  "source_url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj/fra",
+  "read_on": "2026-12-22",
+  "status": "read"
+ },
+ {
+  "id": "GDPR-5-1-e",
+  "instrument": "GDPR",
+  "article": "5",
+  "paragraph": "1(e)",
+  "title_fr": "Limitation de la conservation",
+  "title_en": "Storage limitation",
+  "extract_fr": "conservées sous une forme permettant l'identification des personnes concernées pendant une durée n'excédant pas celle nécessaire au regard des finalités pour lesquelles elles sont traitées",
+  "paraphrase_fr": "Les données identifiantes ne sont pas gardées plus longtemps que nécessaire.",
+  "paraphrase_en": "Identifiable data is not kept longer than necessary.",
+  "applies_to": [
+   "controller"
+  ],
+  "condition": "If prompts, outputs or logs containing personal data are stored.",
+  "applies_from": "2018-05-25",
+  "source_url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj/fra",
+  "read_on": "2026-12-22",
+  "status": "read"
+ },
+ {
+  "id": "GDPR-5-2",
+  "instrument": "GDPR",
+  "article": "5",
+  "paragraph": "2",
+  "title_fr": "Responsabilité",
+  "title_en": "Accountability",
+  "extract_fr": "Le responsable du traitement est responsable du respect du paragraphe 1 et est en mesure de démontrer que celui-ci est respecté (responsabilité).",
+  "paraphrase_fr": "Le responsable du traitement doit pouvoir démontrer le respect des principes.",
+  "paraphrase_en": "The controller must be able to demonstrate compliance with the principles.",
+  "applies_to": [
+   "controller"
+  ],
+  "condition": "Always, for any processing of personal data.",
+  "applies_from": "2018-05-25",
+  "source_url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj/fra",
+  "read_on": "2026-12-22",
+  "status": "read"
+ },
+ {
+  "id": "GDPR-6-1",
+  "instrument": "GDPR",
+  "article": "6",
+  "paragraph": "1",
+  "title_fr": "Licéité du traitement",
+  "title_en": "Lawfulness of processing",
+  "extract_fr": "Le traitement n'est licite que si, et dans la mesure où, au moins une des conditions suivantes est remplie:",
+  "paraphrase_fr": "Il faut une base légale parmi six : consentement, contrat, obligation légale, intérêts vitaux, mission d’intérêt public, intérêts légitimes.",
+  "paraphrase_en": "One of six legal bases is needed: consent, contract, legal obligation, vital interests, public task, legitimate interests.",
+  "applies_to": [
+   "controller"
+  ],
+  "condition": "If personal data goes into an AI call.",
+  "applies_from": "2018-05-25",
+  "source_url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj/fra",
+  "read_on": "2026-12-22",
+  "status": "read"
+ },
+ {
+  "id": "GDPR-9-1",
+  "instrument": "GDPR",
+  "article": "9",
+  "paragraph": "1",
+  "title_fr": "Catégories particulières : interdiction de principe",
+  "title_en": "Special categories: general prohibition",
+  "extract_fr": "Le traitement des données à caractère personnel qui révèle l'origine raciale ou ethnique, les opinions politiques, les convictions religieuses ou philosophiques ou l'appartenance syndicale, ainsi que le traitement des données génétiques, des données biométriques aux fins d'identifier une personne physique de manière unique, des données concernant la santé […] sont interdits.",
+  "paraphrase_fr": "Le traitement de données sensibles (origine, opinions, santé, biométrie d’identification, etc.) est interdit sauf exception du paragraphe 2.",
+  "paraphrase_en": "Processing sensitive data (origin, opinions, health, identifying biometrics, etc.) is prohibited unless a paragraph 2 exception applies.",
+  "applies_to": [
+   "controller"
+  ],
+  "condition": "If code handles faces, health, or inferred sensitive traits.",
+  "applies_from": "2018-05-25",
+  "source_url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj/fra",
+  "read_on": "2026-12-22",
+  "status": "read"
+ },
+ {
+  "id": "GDPR-9-2",
+  "instrument": "GDPR",
+  "article": "9",
+  "paragraph": "2",
+  "title_fr": "Catégories particulières : exceptions",
+  "title_en": "Special categories: exceptions",
+  "extract_fr": "Le paragraphe 1 ne s'applique pas si l'une des conditions suivantes est remplie:",
+  "paraphrase_fr": "Dix exceptions, dont le consentement explicite, le droit du travail, les intérêts vitaux, les données manifestement rendues publiques, l’intérêt public important, la santé.",
+  "paraphrase_en": "Ten exceptions, including explicit consent, employment law, vital interests, manifestly public data, substantial public interest, health.",
+  "applies_to": [
+   "controller"
+  ],
+  "condition": "If Article 9(1) data is processed.",
+  "applies_from": "2018-05-25",
+  "source_url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj/fra",
+  "read_on": "2026-12-22",
+  "status": "read"
+ },
+ {
+  "id": "GDPR-13-2-f",
+  "instrument": "GDPR",
+  "article": "13",
+  "paragraph": "2(f)",
+  "title_fr": "Information : décision automatisée",
+  "title_en": "Information: automated decision-making",
+  "extract_fr": "l'existence d'une prise de décision automatisée, y compris un profilage, visée à l'article 22, paragraphes 1 et 4, et, au moins en pareils cas, des informations utiles concernant la logique sous-jacente, ainsi que l'importance et les conséquences prévues de ce traitement pour la personne concernée.",
+  "paraphrase_fr": "La personne est informée de toute décision automatisée (art. 22), de la logique sous-jacente et de ses conséquences.",
+  "paraphrase_en": "The person is told of any automated decision (Art. 22), the underlying logic and its consequences.",
+  "applies_to": [
+   "controller"
+  ],
+  "condition": "If an AI output feeds a decision with legal or similar effect.",
+  "applies_from": "2018-05-25",
+  "source_url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj/fra",
+  "read_on": "2026-12-22",
+  "status": "read"
+ },
+ {
+  "id": "GDPR-15-1-h",
+  "instrument": "GDPR",
+  "article": "15",
+  "paragraph": "1(h)",
+  "title_fr": "Accès : décision automatisée",
+  "title_en": "Access: automated decision-making",
+  "extract_fr": "l'existence d'une prise de décision automatisée, y compris un profilage, visée à l'article 22, paragraphes 1 et 4, et, au moins en pareils cas, des informations utiles concernant la logique sous-jacente, ainsi que l'importance et les conséquences prévues de ce traitement pour la personne concernée.",
+  "paraphrase_fr": "Sur demande d’accès, la personne obtient les mêmes informations sur la décision automatisée.",
+  "paraphrase_en": "On an access request the person gets the same information about the automated decision.",
+  "applies_to": [
+   "controller"
+  ],
+  "condition": "If an AI output feeds a decision with legal or similar effect.",
+  "applies_from": "2018-05-25",
+  "source_url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj/fra",
+  "read_on": "2026-12-22",
+  "status": "read"
+ },
+ {
+  "id": "GDPR-22-1",
+  "instrument": "GDPR",
+  "article": "22",
+  "paragraph": "1",
+  "title_fr": "Décision individuelle automatisée",
+  "title_en": "Automated individual decision-making",
+  "extract_fr": "La personne concernée a le droit de ne pas faire l'objet d'une décision fondée exclusivement sur un traitement automatisé, y compris le profilage, produisant des effets juridiques la concernant ou l'affectant de manière significative de façon similaire.",
+  "paraphrase_fr": "Droit de ne pas faire l’objet d’une décision fondée exclusivement sur un traitement automatisé à effet juridique ou significatif.",
+  "paraphrase_en": "Right not to be subject to a decision based solely on automated processing with legal or similarly significant effect.",
+  "applies_to": [
+   "controller"
+  ],
+  "condition": "If a score or label is used as the decision without meaningful human review.",
+  "applies_from": "2018-05-25",
+  "source_url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj/fra",
+  "read_on": "2026-12-22",
+  "status": "read"
+ },
+ {
+  "id": "GDPR-22-2",
+  "instrument": "GDPR",
+  "article": "22",
+  "paragraph": "2",
+  "title_fr": "Décision automatisée : exceptions",
+  "title_en": "Automated decisions: exceptions",
+  "extract_fr": "Le paragraphe 1 ne s'applique pas lorsque la décision: a) est nécessaire à la conclusion ou à l'exécution d'un contrat",
+  "paraphrase_fr": "Exceptions : nécessité contractuelle, autorisation par le droit de l’Union ou d’un État membre, consentement explicite.",
+  "paraphrase_en": "Exceptions: contractual necessity, authorisation by Union or Member State law, explicit consent.",
+  "applies_to": [
+   "controller"
+  ],
+  "condition": "If the controller relies on an exception to 22(1).",
+  "applies_from": "2018-05-25",
+  "source_url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj/fra",
+  "read_on": "2026-12-22",
+  "status": "read"
+ },
+ {
+  "id": "GDPR-22-3",
+  "instrument": "GDPR",
+  "article": "22",
+  "paragraph": "3",
+  "title_fr": "Décision automatisée : garanties",
+  "title_en": "Automated decisions: safeguards",
+  "extract_fr": "le responsable du traitement met en œuvre des mesures appropriées pour la sauvegarde des droits et libertés et des intérêts légitimes de la personne concernée, au moins du droit de la personne concernée d'obtenir une intervention humaine de la part du responsable du traitement, d'exprimer son point de vue et de contester la décision.",
+  "paraphrase_fr": "Pour les exceptions contrat et consentement : intervention humaine, expression du point de vue, contestation.",
+  "paraphrase_en": "For the contract and consent exceptions: human intervention, expressing a view, contesting the decision.",
+  "applies_to": [
+   "controller"
+  ],
+  "condition": "If an exception under 22(2)(a) or (c) is used.",
+  "applies_from": "2018-05-25",
+  "source_url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj/fra",
+  "read_on": "2026-12-22",
+  "status": "read"
+ },
+ {
+  "id": "GDPR-25-1",
+  "instrument": "GDPR",
+  "article": "25",
+  "paragraph": "1",
+  "title_fr": "Protection des données dès la conception",
+  "title_en": "Data protection by design",
+  "extract_fr": "le responsable du traitement met en œuvre, tant au moment de la détermination des moyens du traitement qu'au moment du traitement lui-même, des mesures techniques et organisationnelles appropriées, telles que la pseudonymisation, qui sont destinées à mettre en œuvre les principes relatifs à la protection des données",
+  "paraphrase_fr": "Mesures techniques et organisationnelles (ex. pseudonymisation) dès la conception pour appliquer les principes.",
+  "paraphrase_en": "Technical and organisational measures (e.g. pseudonymisation) from design to apply the principles.",
+  "applies_to": [
+   "controller"
+  ],
+  "condition": "If new processing is designed around an AI call.",
+  "applies_from": "2018-05-25",
+  "source_url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj/fra",
+  "read_on": "2026-12-22",
+  "status": "read"
+ },
+ {
+  "id": "GDPR-28-1",
+  "instrument": "GDPR",
+  "article": "28",
+  "paragraph": "1",
+  "title_fr": "Sous-traitant : garanties suffisantes",
+  "title_en": "Processor: sufficient guarantees",
+  "extract_fr": "celui-ci fait uniquement appel à des sous-traitants qui présentent des garanties suffisantes quant à la mise en œuvre de mesures techniques et organisationnelles appropriées",
+  "paraphrase_fr": "Le responsable du traitement ne recourt qu’à des sous-traitants offrant des garanties suffisantes.",
+  "paraphrase_en": "The controller only uses processors offering sufficient guarantees.",
+  "applies_to": [
+   "controller",
+   "processor"
+  ],
+  "condition": "If a vendor API receives personal data on the controller's behalf.",
+  "applies_from": "2018-05-25",
+  "source_url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj/fra",
+  "read_on": "2026-12-22",
+  "status": "read"
+ },
+ {
+  "id": "GDPR-28-3",
+  "instrument": "GDPR",
+  "article": "28",
+  "paragraph": "3",
+  "title_fr": "Sous-traitant : contrat",
+  "title_en": "Processor: contract",
+  "extract_fr": "Le traitement par un sous-traitant est régi par un contrat ou un autre acte juridique au titre du droit de l'Union ou du droit d'un État membre, qui lie le sous-traitant à l'égard du responsable du traitement",
+  "paraphrase_fr": "Un contrat (accord de traitement) fixe objet, durée, nature, finalité, données, catégories de personnes et instructions documentées.",
+  "paraphrase_en": "A contract (DPA) sets subject, duration, nature, purpose, data, categories of people and documented instructions.",
+  "applies_to": [
+   "controller",
+   "processor"
+  ],
+  "condition": "If a vendor API receives personal data: is a DPA in place?",
+  "applies_from": "2018-05-25",
+  "source_url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj/fra",
+  "read_on": "2026-12-22",
+  "status": "read"
+ },
+ {
+  "id": "GDPR-30-1",
+  "instrument": "GDPR",
+  "article": "30",
+  "paragraph": "1",
+  "title_fr": "Registre des activités de traitement",
+  "title_en": "Record of processing activities",
+  "extract_fr": "Chaque responsable du traitement et, le cas échéant, le représentant du responsable du traitement tiennent un registre des activités de traitement effectuées sous leur responsabilité.",
+  "paraphrase_fr": "Le responsable du traitement tient un registre : finalités, catégories de données et de personnes, destinataires, transferts, délais d’effacement, sécurité.",
+  "paraphrase_en": "The controller keeps a record: purposes, data and people categories, recipients, transfers, erasure periods, security.",
+  "applies_to": [
+   "controller"
+  ],
+  "condition": "Each AI use with personal data becomes a record entry (small-organisation derogation in 30(5) not read here).",
+  "applies_from": "2018-05-25",
+  "source_url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj/fra",
+  "read_on": "2026-12-22",
+  "status": "read"
+ },
+ {
+  "id": "GDPR-32-1",
+  "instrument": "GDPR",
+  "article": "32",
+  "paragraph": "1",
+  "title_fr": "Sécurité du traitement",
+  "title_en": "Security of processing",
+  "extract_fr": "le responsable du traitement et le sous-traitant mettent en œuvre les mesures techniques et organisationnelles appropriées afin de garantir un niveau de sécurité adapté au risque",
+  "paraphrase_fr": "Mesures de sécurité adaptées au risque : pseudonymisation, chiffrement, résilience, tests réguliers.",
+  "paraphrase_en": "Security measures proportionate to risk: pseudonymisation, encryption, resilience, regular testing.",
+  "applies_to": [
+   "controller",
+   "processor"
+  ],
+  "condition": "If personal data is logged, stored or sent to a vendor.",
+  "applies_from": "2018-05-25",
+  "source_url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj/fra",
+  "read_on": "2026-12-22",
+  "status": "read"
+ },
+ {
+  "id": "GDPR-35-1",
+  "instrument": "GDPR",
+  "article": "35",
+  "paragraph": "1",
+  "title_fr": "Analyse d'impact (AIPD)",
+  "title_en": "Data protection impact assessment",
+  "extract_fr": "Lorsqu'un type de traitement, en particulier par le recours à de nouvelles technologies, et compte tenu de la nature, de la portée, du contexte et des finalités du traitement, est susceptible d'engendrer un risque élevé pour les droits et libertés des personnes physiques, le responsable du traitement effectue, avant le traitement, une analyse de l'impact",
+  "paraphrase_fr": "Si le traitement (surtout avec de nouvelles technologies) est susceptible d’engendrer un risque élevé, une AIPD est faite avant le traitement.",
+  "paraphrase_en": "If processing (especially with new technology) is likely to cause high risk, a DPIA is done before processing.",
+  "applies_to": [
+   "controller"
+  ],
+  "condition": "If AI scores people or processes sensitive data at scale.",
+  "applies_from": "2018-05-25",
+  "source_url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj/fra",
+  "read_on": "2026-12-22",
+  "status": "read"
+ },
+ {
+  "id": "GDPR-35-3",
+  "instrument": "GDPR",
+  "article": "35",
+  "paragraph": "3",
+  "title_fr": "AIPD : cas où elle est requise",
+  "title_en": "DPIA: when required",
+  "extract_fr": "l'évaluation systématique et approfondie d'aspects personnels concernant des personnes physiques, qui est fondée sur un traitement automatisé, y compris le profilage, et sur la base de laquelle sont prises des décisions produisant des effets juridiques à l'égard d'une personne physique ou l'affectant de manière significative de façon similaire",
+  "paraphrase_fr": "AIPD requise notamment pour l’évaluation systématique fondée sur un traitement automatisé avec décisions significatives, le traitement à grande échelle de données sensibles, la surveillance à grande échelle.",
+  "paraphrase_en": "DPIA required notably for systematic automated evaluation with significant decisions, large-scale sensitive data, large-scale monitoring.",
+  "applies_to": [
+   "controller"
+  ],
+  "condition": "If the purpose is scoring or ranking people (e.g. CV sorting, grading).",
+  "applies_from": "2018-05-25",
+  "source_url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj/fra",
+  "read_on": "2026-12-22",
+  "status": "read"
+ },
+ {
+  "id": "GDPR-44",
+  "instrument": "GDPR",
+  "article": "44",
+  "paragraph": "",
+  "title_fr": "Transferts : principe général",
+  "title_en": "Transfers: general principle",
+  "extract_fr": "Un transfert, vers un pays tiers ou à une organisation internationale, de données à caractère personnel qui font ou sont destinées à faire l'objet d'un traitement après ce transfert ne peut avoir lieu que si, sous réserve des autres dispositions du présent règlement, les conditions définies dans le présent chapitre sont respectées",
+  "paraphrase_fr": "Un transfert hors UE n’est possible que si les conditions du chapitre V sont respectées.",
+  "paraphrase_en": "A transfer outside the EU is allowed only if Chapter V conditions are met.",
+  "applies_to": [
+   "controller",
+   "processor"
+  ],
+  "condition": "If the vendor endpoint or hosting is outside the EEA.",
+  "applies_from": "2018-05-25",
+  "source_url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj/fra",
+  "read_on": "2026-12-22",
+  "status": "read"
+ },
+ {
+  "id": "GDPR-45",
+  "instrument": "GDPR",
+  "article": "45",
+  "paragraph": "1",
+  "title_fr": "Transferts : décision d'adéquation",
+  "title_en": "Transfers: adequacy decision",
+  "extract_fr": "Un transfert de données à caractère personnel vers un pays tiers ou à une organisation internationale peut avoir lieu lorsque la Commission a constaté par voie de décision que le pays tiers, un territoire ou un ou plusieurs secteurs déterminés dans ce pays tiers, ou l'organisation internationale en question assure un niveau de protection adéquat.",
+  "paraphrase_fr": "Transfert libre si la Commission a constaté un niveau de protection adéquat.",
+  "paraphrase_en": "Transfer allowed without specific authorisation if the Commission found adequate protection.",
+  "applies_to": [
+   "controller",
+   "processor"
+  ],
+  "condition": "Check the current adequacy status of the vendor's country or framework before relying on it.",
+  "applies_from": "2018-05-25",
+  "source_url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj/fra",
+  "read_on": "2026-12-22",
+  "status": "read"
+ },
+ {
+  "id": "GDPR-46",
+  "instrument": "GDPR",
+  "article": "46",
+  "paragraph": "1",
+  "title_fr": "Transferts : garanties appropriées",
+  "title_en": "Transfers: appropriate safeguards",
+  "extract_fr": "En l'absence de décision en vertu de l'article 45, paragraphe 3, le responsable du traitement ou le sous-traitant ne peut transférer des données à caractère personnel vers un pays tiers ou à une organisation internationale que s'il a prévu des garanties appropriées",
+  "paraphrase_fr": "Sans adéquation, il faut des garanties appropriées (clauses types, règles d’entreprise contraignantes…) et des droits opposables.",
+  "paraphrase_en": "Without adequacy, appropriate safeguards (standard clauses, BCRs…) and enforceable rights are needed.",
+  "applies_to": [
+   "controller",
+   "processor"
+  ],
+  "condition": "If the vendor country has no adequacy decision.",
+  "applies_from": "2018-05-25",
+  "source_url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj/fra",
+  "read_on": "2026-12-22",
+  "status": "read"
+ }
+]

@@ -1,0 +1,6193 @@
+{
+ "id": "deepface",
+ "name": "serengil/deepface",
+ "commit": "73ca5234be96736e63bc3488303f34605474b465",
+ "base": "https://github.com/serengil/deepface/blob/73ca5234be96736e63bc3488303f34605474b465/",
+ "licence": "MIT",
+ "purpose": "emotion-other",
+ "readOn": "2026-12-22",
+ "filesRead": 273,
+ "filesTotal": 273,
+ "findings": [
+  {
+   "rule": "package-dlib",
+   "kind": "dependency",
+   "vendor": "local",
+   "file": "requirements_additional.txt",
+   "line": 2,
+   "endLine": 2,
+   "excerpt": "dlib>=19.20.0",
+   "confidence": "low",
+   "reason": {
+    "fr": "bibliothèque « dlib » déclarée (Machine qui exécute le code)",
+    "en": "library “dlib” declared (Machine qui exécute le code)"
+   }
+  },
+  {
+   "file": "deepface/modules/datastore.py",
+   "line": 1040,
+   "endLine": 1040,
+   "excerpt": "base_index = faiss.IndexHNSWFlat(embedding_dim_size, max_neighbors_per_node)",
+   "rule": "faiss",
+   "kind": "vector-store",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 1040,
+   "clientLine": 1040,
+   "reason": {
+    "fr": "base de vecteurs (faiss.IndexHNSWFlat)",
+    "en": "vector store (faiss.IndexHNSWFlat)"
+   }
+  },
+  {
+   "file": "deepface/modules/datastore.py",
+   "line": 1041,
+   "endLine": 1041,
+   "excerpt": "index = faiss.IndexIDMap(base_index)",
+   "rule": "faiss",
+   "kind": "vector-store",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 1041,
+   "clientLine": 1041,
+   "reason": {
+    "fr": "base de vecteurs (faiss.IndexIDMap)",
+    "en": "vector store (faiss.IndexIDMap)"
+   }
+  },
+  {
+   "file": "deepface/modules/streaming.py",
+   "line": 156,
+   "endLine": 156,
+   "excerpt": "freeze = num_frames_with_faces > 0 and num_frames_with_faces % frame_threshold == 0",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 497,
+   "confidence": "high",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "deepface/modules/streaming.py",
+   "line": 244,
+   "endLine": 244,
+   "excerpt": "_ = DeepFace.build_model(task=\"facial_recognition\", model_name=model_name)",
+   "rule": "deepface",
+   "kind": "face",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 244,
+   "clientLine": 244,
+   "reason": {
+    "fr": "traitement de visages (deepface.DeepFace.build_model)",
+    "en": "processing of faces (deepface.DeepFace.build_model)"
+   }
+  },
+  {
+   "file": "deepface/modules/streaming.py",
+   "line": 280,
+   "endLine": 289,
+   "excerpt": "DeepFace.find(",
+   "rule": "deepface",
+   "kind": "face",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 280,
+   "clientLine": 280,
+   "reason": {
+    "fr": "traitement de visages (deepface.DeepFace.find)",
+    "en": "processing of faces (deepface.DeepFace.find)"
+   }
+  },
+  {
+   "file": "deepface/modules/streaming.py",
+   "line": 281,
+   "endLine": 281,
+   "excerpt": "img_path=detected_face,",
+   "rule": "data-face",
+   "kind": "data",
+   "topic": "face",
+   "of": 280,
+   "confidence": "medium",
+   "reason": {
+    "fr": "variable dont le nom contient « face »",
+    "en": "variable whose name contains “face”"
+   }
+  },
+  {
+   "file": "deepface/modules/streaming.py",
+   "line": 293,
+   "endLine": 296,
+   "excerpt": "logger.warn(",
+   "rule": "log",
+   "kind": "log",
+   "of": 319,
+   "confidence": "medium",
+   "reason": {
+    "fr": "une entrée ou une sortie du modèle est écrite dans un journal",
+    "en": "an input or an output of the model is written to a log"
+   }
+  },
+  {
+   "file": "deepface/modules/streaming.py",
+   "line": 312,
+   "endLine": 312,
+   "excerpt": "target_path = candidate[\"identity\"]",
+   "rule": "data-candidate",
+   "kind": "data",
+   "topic": "candidate",
+   "of": 319,
+   "confidence": "medium",
+   "reason": {
+    "fr": "variable dont le nom contient « candidate »",
+    "en": "variable whose name contains “candidate”"
+   }
+  },
+  {
+   "file": "deepface/modules/streaming.py",
+   "line": 314,
+   "endLine": 314,
+   "excerpt": "logger.info(f\"Hello, {target_path} (confidence: {confidence}%)\")",
+   "rule": "log",
+   "kind": "log",
+   "of": 280,
+   "confidence": "medium",
+   "reason": {
+    "fr": "une entrée ou une sortie du modèle est écrite dans un journal",
+    "en": "an input or an output of the model is written to a log"
+   }
+  },
+  {
+   "file": "deepface/modules/streaming.py",
+   "line": 319,
+   "endLine": 324,
+   "excerpt": "DeepFace.extract_faces(",
+   "rule": "deepface",
+   "kind": "face",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 319,
+   "clientLine": 319,
+   "reason": {
+    "fr": "traitement de visages (deepface.DeepFace.extract_faces)",
+    "en": "processing of faces (deepface.DeepFace.extract_faces)"
+   }
+  },
+  {
+   "file": "deepface/modules/streaming.py",
+   "line": 379,
+   "endLine": 379,
+   "excerpt": "DeepFace.build_model(task=\"facial_attribute\", model_name=\"Age\")",
+   "rule": "deepface",
+   "kind": "face",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 379,
+   "clientLine": 379,
+   "reason": {
+    "fr": "traitement de visages (deepface.DeepFace.build_model)",
+    "en": "processing of faces (deepface.DeepFace.build_model)"
+   }
+  },
+  {
+   "file": "deepface/modules/streaming.py",
+   "line": 381,
+   "endLine": 381,
+   "excerpt": "DeepFace.build_model(task=\"facial_attribute\", model_name=\"Gender\")",
+   "rule": "deepface",
+   "kind": "face",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 381,
+   "clientLine": 381,
+   "reason": {
+    "fr": "traitement de visages (deepface.DeepFace.build_model)",
+    "en": "processing of faces (deepface.DeepFace.build_model)"
+   }
+  },
+  {
+   "file": "deepface/modules/streaming.py",
+   "line": 383,
+   "endLine": 383,
+   "excerpt": "DeepFace.build_model(task=\"facial_attribute\", model_name=\"Emotion\")",
+   "rule": "deepface",
+   "kind": "face",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 383,
+   "clientLine": 383,
+   "reason": {
+    "fr": "traitement de visages (deepface.DeepFace.build_model)",
+    "en": "processing of faces (deepface.DeepFace.build_model)"
+   }
+  },
+  {
+   "file": "deepface/modules/streaming.py",
+   "line": 497,
+   "endLine": 503,
+   "excerpt": "DeepFace.extract_faces(",
+   "rule": "deepface",
+   "kind": "face",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 497,
+   "clientLine": 497,
+   "reason": {
+    "fr": "traitement de visages (deepface.DeepFace.extract_faces)",
+    "en": "processing of faces (deepface.DeepFace.extract_faces)"
+   }
+  },
+  {
+   "file": "deepface/modules/streaming.py",
+   "line": 515,
+   "endLine": 515,
+   "excerpt": "if face_obj[\"facial_area\"][\"w\"] > threshold",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 497,
+   "confidence": "high",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "deepface/modules/streaming.py",
+   "line": 621,
+   "endLine": 627,
+   "excerpt": "DeepFace.analyze(",
+   "rule": "deepface-analyze",
+   "kind": "emotion",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 621,
+   "clientLine": 621,
+   "reason": {
+    "fr": "analyse d'un visage : âge, genre, émotion ou origine selon les options (deepface.DeepFace.analyze)",
+    "en": "analysis of a face: age, gender, emotion or origin depending on options (deepface.DeepFace.analyze)"
+   }
+  },
+  {
+   "file": "deepface/modules/streaming.py",
+   "line": 622,
+   "endLine": 622,
+   "excerpt": "img_path=detected_face,",
+   "rule": "data-face",
+   "kind": "data",
+   "topic": "face",
+   "of": 621,
+   "confidence": "medium",
+   "reason": {
+    "fr": "variable dont le nom contient « face »",
+    "en": "variable whose name contains “face”"
+   }
+  },
+  {
+   "file": "deepface/modules/streaming.py",
+   "line": 901,
+   "endLine": 901,
+   "excerpt": "logger.error(f\"{str(err)} - {traceback.format_exc()}\")",
+   "rule": "log",
+   "kind": "log",
+   "of": 319,
+   "confidence": "medium",
+   "reason": {
+    "fr": "une entrée ou une sortie du modèle est écrite dans un journal",
+    "en": "an input or an output of the model is written to a log"
+   }
+  },
+  {
+   "file": "experiments/engines/benchmark.py",
+   "line": 77,
+   "endLine": 79,
+   "excerpt": "face_objs = DeepFace.extract_faces(",
+   "rule": "deepface",
+   "kind": "face",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 78,
+   "clientLine": 77,
+   "reason": {
+    "fr": "traitement de visages (deepface.DeepFace.extract_faces)",
+    "en": "processing of faces (deepface.DeepFace.extract_faces)"
+   }
+  },
+  {
+   "file": "experiments/engines/benchmark.py",
+   "line": 99,
+   "endLine": 99,
+   "excerpt": "print(f\"prepared {len(images)} faces\")",
+   "rule": "log",
+   "kind": "log",
+   "of": 77,
+   "confidence": "medium",
+   "reason": {
+    "fr": "une entrée ou une sortie du modèle est écrite dans un journal",
+    "en": "an input or an output of the model is written to a log"
+   }
+  },
+  {
+   "file": "experiments/engines/benchmark.py",
+   "line": 194,
+   "endLine": 199,
+   "excerpt": "return DeepFace.represent(",
+   "rule": "deepface",
+   "kind": "face",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 194,
+   "clientLine": 194,
+   "reason": {
+    "fr": "traitement de visages (deepface.DeepFace.represent)",
+    "en": "processing of faces (deepface.DeepFace.represent)"
+   }
+  },
+  {
+   "file": "deepface/api/src/mcp_server.py",
+   "line": 101,
+   "endLine": 101,
+   "excerpt": "@mcp.tool()  # type: ignore[misc]",
+   "rule": "agent-tool",
+   "kind": "tool",
+   "confidence": "high",
+   "reason": {
+    "fr": "fonction mise à la disposition d'un agent",
+    "en": "function handed to an agent"
+   }
+  },
+  {
+   "file": "deepface/api/src/mcp_server.py",
+   "line": 133,
+   "endLine": 142,
+   "excerpt": "DeepFace.verify(",
+   "rule": "deepface",
+   "kind": "face",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 133,
+   "clientLine": 133,
+   "reason": {
+    "fr": "traitement de visages (deepface.DeepFace.verify)",
+    "en": "processing of faces (deepface.DeepFace.verify)"
+   }
+  },
+  {
+   "file": "deepface/api/src/mcp_server.py",
+   "line": 147,
+   "endLine": 147,
+   "excerpt": "@mcp.tool()  # type: ignore[misc]",
+   "rule": "agent-tool",
+   "kind": "tool",
+   "confidence": "high",
+   "reason": {
+    "fr": "fonction mise à la disposition d'un agent",
+    "en": "function handed to an agent"
+   }
+  },
+  {
+   "file": "deepface/api/src/mcp_server.py",
+   "line": 172,
+   "endLine": 180,
+   "excerpt": "DeepFace.analyze(",
+   "rule": "deepface-analyze",
+   "kind": "emotion",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 172,
+   "clientLine": 172,
+   "reason": {
+    "fr": "analyse d'un visage : âge, genre, émotion ou origine selon les options (deepface.DeepFace.analyze)",
+    "en": "analysis of a face: age, gender, emotion or origin depending on options (deepface.DeepFace.analyze)"
+   }
+  },
+  {
+   "file": "deepface/api/src/mcp_server.py",
+   "line": 185,
+   "endLine": 185,
+   "excerpt": "@mcp.tool()  # type: ignore[misc]",
+   "rule": "agent-tool",
+   "kind": "tool",
+   "confidence": "high",
+   "reason": {
+    "fr": "fonction mise à la disposition d'un agent",
+    "en": "function handed to an agent"
+   }
+  },
+  {
+   "file": "deepface/api/src/mcp_server.py",
+   "line": 212,
+   "endLine": 220,
+   "excerpt": "DeepFace.represent(",
+   "rule": "deepface",
+   "kind": "face",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 212,
+   "clientLine": 212,
+   "reason": {
+    "fr": "traitement de visages (deepface.DeepFace.represent)",
+    "en": "processing of faces (deepface.DeepFace.represent)"
+   }
+  },
+  {
+   "file": "deepface/api/src/mcp_server.py",
+   "line": 219,
+   "endLine": 219,
+   "excerpt": "max_faces=max_faces,",
+   "rule": "data-face",
+   "kind": "data",
+   "topic": "face",
+   "of": 212,
+   "confidence": "medium",
+   "reason": {
+    "fr": "variable dont le nom contient « face »",
+    "en": "variable whose name contains “face”"
+   }
+  },
+  {
+   "file": "deepface/api/src/mcp_server.py",
+   "line": 225,
+   "endLine": 225,
+   "excerpt": "@mcp.tool()  # type: ignore[misc]",
+   "rule": "agent-tool",
+   "kind": "tool",
+   "confidence": "high",
+   "reason": {
+    "fr": "fonction mise à la disposition d'un agent",
+    "en": "function handed to an agent"
+   }
+  },
+  {
+   "file": "deepface/api/src/mcp_server.py",
+   "line": 259,
+   "endLine": 271,
+   "excerpt": "DeepFace.find(",
+   "rule": "deepface",
+   "kind": "face",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 259,
+   "clientLine": 259,
+   "reason": {
+    "fr": "traitement de visages (deepface.DeepFace.find)",
+    "en": "processing of faces (deepface.DeepFace.find)"
+   }
+  },
+  {
+   "file": "deepface/api/src/mcp_server.py",
+   "line": 295,
+   "endLine": 295,
+   "excerpt": "@mcp.tool()  # type: ignore[misc]",
+   "rule": "agent-tool",
+   "kind": "tool",
+   "confidence": "high",
+   "reason": {
+    "fr": "fonction mise à la disposition d'un agent",
+    "en": "function handed to an agent"
+   }
+  },
+  {
+   "file": "deepface/api/src/mcp_server.py",
+   "line": 342,
+   "endLine": 342,
+   "excerpt": "@mcp.tool()  # type: ignore[misc]",
+   "rule": "agent-tool",
+   "kind": "tool",
+   "confidence": "high",
+   "reason": {
+    "fr": "fonction mise à la disposition d'un agent",
+    "en": "function handed to an agent"
+   }
+  },
+  {
+   "file": "deepface/api/src/mcp_server.py",
+   "line": 399,
+   "endLine": 399,
+   "excerpt": "@mcp.tool()  # type: ignore[misc]",
+   "rule": "agent-tool",
+   "kind": "tool",
+   "confidence": "high",
+   "reason": {
+    "fr": "fonction mise à la disposition d'un agent",
+    "en": "function handed to an agent"
+   }
+  },
+  {
+   "file": "deepface/api/src/mcp_server.py",
+   "line": 450,
+   "endLine": 450,
+   "excerpt": "@mcp.tool()  # type: ignore[misc]",
+   "rule": "agent-tool",
+   "kind": "tool",
+   "confidence": "high",
+   "reason": {
+    "fr": "fonction mise à la disposition d'un agent",
+    "en": "function handed to an agent"
+   }
+  },
+  {
+   "file": "deepface/models/face_detection/external/Dlib.py",
+   "line": 38,
+   "endLine": 38,
+   "excerpt": "file_name=\"shape_predictor_5_face_landmarks.dat\",",
+   "rule": "data-face",
+   "kind": "data",
+   "topic": "face",
+   "of": 44,
+   "confidence": "medium",
+   "reason": {
+    "fr": "mot « face » dans le texte envoyé",
+    "en": "word “face” in the text sent"
+   }
+  },
+  {
+   "file": "deepface/models/face_detection/external/Dlib.py",
+   "line": 43,
+   "endLine": 43,
+   "excerpt": "face_detector = dlib.get_frontal_face_detector()",
+   "rule": "dlib-face",
+   "kind": "face",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 43,
+   "clientLine": 43,
+   "reason": {
+    "fr": "traitement de visages (dlib.get_frontal_face_detector)",
+    "en": "processing of faces (dlib.get_frontal_face_detector)"
+   }
+  },
+  {
+   "file": "deepface/models/face_detection/external/Dlib.py",
+   "line": 44,
+   "endLine": 44,
+   "excerpt": "sp = dlib.shape_predictor(weight_file)",
+   "rule": "dlib-face",
+   "kind": "face",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 44,
+   "clientLine": 44,
+   "reason": {
+    "fr": "traitement de visages (dlib.shape_predictor)",
+    "en": "processing of faces (dlib.shape_predictor)"
+   }
+  },
+  {
+   "file": "deepface/models/face_detection/external/Dlib.py",
+   "line": 76,
+   "endLine": 76,
+   "excerpt": "y = int(max(0, top))",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 43,
+   "confidence": "high",
+   "reason": {
+    "fr": "la sortie du modèle sert à classer",
+    "en": "the output of the model is used to rank"
+   }
+  },
+  {
+   "file": "deepface/models/face_detection/external/Dlib.py",
+   "line": 77,
+   "endLine": 77,
+   "excerpt": "h = int(min(bottom, img.shape[0]) - y)",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 43,
+   "confidence": "high",
+   "reason": {
+    "fr": "la sortie du modèle sert à classer",
+    "en": "the output of the model is used to rank"
+   }
+  },
+  {
+   "file": "deepface/models/face_detection/external/Dlib.py",
+   "line": 78,
+   "endLine": 78,
+   "excerpt": "x = int(max(0, left))",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 43,
+   "confidence": "high",
+   "reason": {
+    "fr": "la sortie du modèle sert à classer",
+    "en": "the output of the model is used to rank"
+   }
+  },
+  {
+   "file": "deepface/models/face_detection/external/Dlib.py",
+   "line": 79,
+   "endLine": 79,
+   "excerpt": "w = int(min(right, img.shape[1]) - x)",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 43,
+   "confidence": "high",
+   "reason": {
+    "fr": "la sortie du modèle sert à classer",
+    "en": "the output of the model is used to rank"
+   }
+  },
+  {
+   "file": "deepface/models/face_detection/external/Dlib.py",
+   "line": 102,
+   "endLine": 102,
+   "excerpt": "confidence=min(max(0, confidence), 1.0),",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 43,
+   "confidence": "high",
+   "reason": {
+    "fr": "la sortie du modèle sert à classer",
+    "en": "the output of the model is used to rank"
+   }
+  },
+  {
+   "file": "deepface/models/facial_recognition/dlib/Dlib.py",
+   "line": 73,
+   "endLine": 73,
+   "excerpt": "file_name=\"dlib_face_recognition_resnet_model_v1.dat\",",
+   "rule": "data-face",
+   "kind": "data",
+   "topic": "face",
+   "of": 78,
+   "confidence": "medium",
+   "reason": {
+    "fr": "mot « face » dans le texte envoyé",
+    "en": "word “face” in the text sent"
+   }
+  },
+  {
+   "file": "deepface/models/facial_recognition/dlib/Dlib.py",
+   "line": 78,
+   "endLine": 78,
+   "excerpt": "self.model = dlib.face_recognition_model_v1(weight_file)",
+   "rule": "dlib-face",
+   "kind": "face",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 78,
+   "clientLine": 78,
+   "reason": {
+    "fr": "traitement de visages (dlib.face_recognition_model_v1)",
+    "en": "processing of faces (dlib.face_recognition_model_v1)"
+   }
+  },
+  {
+   "file": "deepface/api/src/modules/core/service.py",
+   "line": 48,
+   "endLine": 56,
+   "excerpt": "embedding_objs = DeepFace.represent(",
+   "rule": "deepface",
+   "kind": "face",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 48,
+   "clientLine": 48,
+   "reason": {
+    "fr": "traitement de visages (deepface.DeepFace.represent)",
+    "en": "processing of faces (deepface.DeepFace.represent)"
+   }
+  },
+  {
+   "file": "deepface/api/src/modules/core/service.py",
+   "line": 55,
+   "endLine": 55,
+   "excerpt": "max_faces=max_faces,",
+   "rule": "data-face",
+   "kind": "data",
+   "topic": "face",
+   "of": 48,
+   "confidence": "medium",
+   "reason": {
+    "fr": "variable dont le nom contient « face »",
+    "en": "variable whose name contains “face”"
+   }
+  },
+  {
+   "file": "deepface/api/src/modules/core/service.py",
+   "line": 77,
+   "endLine": 86,
+   "excerpt": "obj = DeepFace.verify(",
+   "rule": "deepface",
+   "kind": "face",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 77,
+   "clientLine": 77,
+   "reason": {
+    "fr": "traitement de visages (deepface.DeepFace.verify)",
+    "en": "processing of faces (deepface.DeepFace.verify)"
+   }
+  },
+  {
+   "file": "deepface/api/src/modules/core/service.py",
+   "line": 105,
+   "endLine": 113,
+   "excerpt": "demographies = DeepFace.analyze(",
+   "rule": "deepface-analyze",
+   "kind": "face",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 105,
+   "clientLine": 105,
+   "reason": {
+    "fr": "analyse d'un visage : âge, genre, émotion ou origine selon les options (deepface.DeepFace.analyze)",
+    "en": "analysis of a face: age, gender, emotion or origin depending on options (deepface.DeepFace.analyze)"
+   }
+  },
+  {
+   "file": "deepface/api/src/modules/models/service.py",
+   "line": 25,
+   "endLine": 25,
+   "excerpt": "DeepFace.build_model(task=\"facial_recognition\", model_name=model.strip())",
+   "rule": "deepface",
+   "kind": "face",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 25,
+   "clientLine": 25,
+   "reason": {
+    "fr": "traitement de visages (deepface.DeepFace.build_model)",
+    "en": "processing of faces (deepface.DeepFace.build_model)"
+   }
+  },
+  {
+   "file": "deepface/api/src/modules/models/service.py",
+   "line": 29,
+   "endLine": 29,
+   "excerpt": "DeepFace.build_model(task=\"face_detector\", model_name=model.strip())",
+   "rule": "deepface",
+   "kind": "face",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 29,
+   "clientLine": 29,
+   "reason": {
+    "fr": "traitement de visages (deepface.DeepFace.build_model)",
+    "en": "processing of faces (deepface.DeepFace.build_model)"
+   }
+  },
+  {
+   "file": "deepface/api/src/modules/models/service.py",
+   "line": 29,
+   "endLine": 29,
+   "excerpt": "DeepFace.build_model(task=\"face_detector\", model_name=model.strip())",
+   "rule": "data-face",
+   "kind": "data",
+   "topic": "face",
+   "of": 29,
+   "confidence": "medium",
+   "reason": {
+    "fr": "mot « face » dans le texte envoyé",
+    "en": "word “face” in the text sent"
+   }
+  },
+  {
+   "file": "tests/integration/test_filestore_find.py",
+   "line": 88,
+   "endLine": 88,
+   "excerpt": "dfs = DeepFace.find(img_path=TARGET, db_path=db_path, silent=True)",
+   "rule": "deepface",
+   "kind": "face",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 88,
+   "clientLine": 88,
+   "reason": {
+    "fr": "traitement de visages (deepface.DeepFace.find)",
+    "en": "processing of faces (deepface.DeepFace.find)"
+   }
+  },
+  {
+   "file": "tests/integration/test_filestore_find.py",
+   "line": 96,
+   "endLine": 96,
+   "excerpt": "dfs = DeepFace.find(img_path=TARGET, db_path=db_path, silent=True)",
+   "rule": "deepface",
+   "kind": "face",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 96,
+   "clientLine": 96,
+   "reason": {
+    "fr": "traitement de visages (deepface.DeepFace.find)",
+    "en": "processing of faces (deepface.DeepFace.find)"
+   }
+  },
+  {
+   "file": "tests/integration/test_filestore_find.py",
+   "line": 98,
+   "endLine": 98,
+   "excerpt": "assert f\"{db_path}/img5.jpg\" in dfs[0][\"identity\"].values",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 88,
+   "confidence": "medium",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/integration/test_filestore_find.py",
+   "line": 105,
+   "endLine": 105,
+   "excerpt": "dfs = DeepFace.find(img_path=TARGET, db_path=db_path, silent=True, datastore_format=\"parquet\")",
+   "rule": "deepface",
+   "kind": "face",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 105,
+   "clientLine": 105,
+   "reason": {
+    "fr": "traitement de visages (deepface.DeepFace.find)",
+    "en": "processing of faces (deepface.DeepFace.find)"
+   }
+  },
+  {
+   "file": "tests/integration/test_filestore_find.py",
+   "line": 110,
+   "endLine": 110,
+   "excerpt": "dfs = DeepFace.find(img_path=TARGET, db_path=db_path, silent=True, datastore_format=\"parquet\")",
+   "rule": "deepface",
+   "kind": "face",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 110,
+   "clientLine": 110,
+   "reason": {
+    "fr": "traitement de visages (deepface.DeepFace.find)",
+    "en": "processing of faces (deepface.DeepFace.find)"
+   }
+  },
+  {
+   "file": "tests/integration/test_filestore_find.py",
+   "line": 119,
+   "endLine": 119,
+   "excerpt": "dfs = DeepFace.find(img_path=TARGET, db_path=db_path, silent=True)",
+   "rule": "deepface",
+   "kind": "face",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 119,
+   "clientLine": 119,
+   "reason": {
+    "fr": "traitement de visages (deepface.DeepFace.find)",
+    "en": "processing of faces (deepface.DeepFace.find)"
+   }
+  },
+  {
+   "file": "tests/integration/test_filestore_find.py",
+   "line": 130,
+   "endLine": 130,
+   "excerpt": "dfs = DeepFace.find(img_path=TARGET, db_path=db_path, silent=True)",
+   "rule": "deepface",
+   "kind": "face",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 130,
+   "clientLine": 130,
+   "reason": {
+    "fr": "traitement de visages (deepface.DeepFace.find)",
+    "en": "processing of faces (deepface.DeepFace.find)"
+   }
+  },
+  {
+   "file": "tests/unit/face-recognition-how.py",
+   "line": 19,
+   "endLine": 19,
+   "excerpt": "model: FacialRecognition = DeepFace.build_model(task=\"facial_recognition\", model_name=model_name)",
+   "rule": "deepface",
+   "kind": "face",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 19,
+   "clientLine": 19,
+   "reason": {
+    "fr": "traitement de visages (deepface.DeepFace.build_model)",
+    "en": "processing of faces (deepface.DeepFace.build_model)"
+   }
+  },
+  {
+   "file": "tests/unit/face-recognition-how.py",
+   "line": 23,
+   "endLine": 23,
+   "excerpt": "logger.info(f\"target_size: {target_size}\")",
+   "rule": "log",
+   "kind": "log",
+   "of": 19,
+   "confidence": "medium",
+   "reason": {
+    "fr": "une entrée ou une sortie du modèle est écrite dans un journal",
+    "en": "an input or an output of the model is written to a log"
+   }
+  },
+  {
+   "file": "tests/unit/face-recognition-how.py",
+   "line": 28,
+   "endLine": 28,
+   "excerpt": "img1 = DeepFace.extract_faces(img_path=\"dataset/img1.jpg\")[0][\"face\"]",
+   "rule": "deepface",
+   "kind": "face",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 28,
+   "clientLine": 28,
+   "reason": {
+    "fr": "traitement de visages (deepface.DeepFace.extract_faces)",
+    "en": "processing of faces (deepface.DeepFace.extract_faces)"
+   }
+  },
+  {
+   "file": "tests/unit/face-recognition-how.py",
+   "line": 33,
+   "endLine": 33,
+   "excerpt": "img2 = DeepFace.extract_faces(img_path=\"dataset/img3.jpg\")[0][\"face\"]",
+   "rule": "deepface",
+   "kind": "face",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 33,
+   "clientLine": 33,
+   "reason": {
+    "fr": "traitement de visages (deepface.DeepFace.extract_faces)",
+    "en": "processing of faces (deepface.DeepFace.extract_faces)"
+   }
+  },
+  {
+   "file": "tests/unit/face-recognition-how.py",
+   "line": 45,
+   "endLine": 45,
+   "excerpt": "logger.info(f\"Euclidean distance: {current_distance}\")",
+   "rule": "log",
+   "kind": "log",
+   "of": 19,
+   "confidence": "medium",
+   "reason": {
+    "fr": "une entrée ou une sortie du modèle est écrite dans un journal",
+    "en": "an input or an output of the model is written to a log"
+   }
+  },
+  {
+   "file": "tests/unit/face-recognition-how.py",
+   "line": 50,
+   "endLine": 50,
+   "excerpt": "if current_distance < threshold:",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 19,
+   "confidence": "high",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/face-recognition-how.py",
+   "line": 51,
+   "endLine": 54,
+   "excerpt": "logger.info(",
+   "rule": "log",
+   "kind": "log",
+   "of": 19,
+   "confidence": "medium",
+   "reason": {
+    "fr": "une entrée ou une sortie du modèle est écrite dans un journal",
+    "en": "an input or an output of the model is written to a log"
+   }
+  },
+  {
+   "file": "tests/unit/face-recognition-how.py",
+   "line": 56,
+   "endLine": 59,
+   "excerpt": "logger.info(",
+   "rule": "log",
+   "kind": "log",
+   "of": 19,
+   "confidence": "medium",
+   "reason": {
+    "fr": "une entrée ou une sortie du modèle est écrite dans un journal",
+    "en": "an input or an output of the model is written to a log"
+   }
+  },
+  {
+   "file": "tests/unit/overlay.py",
+   "line": 13,
+   "endLine": 13,
+   "excerpt": "face_objs = DeepFace.extract_faces(overlay_img_path)",
+   "rule": "deepface",
+   "kind": "face",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 13,
+   "clientLine": 13,
+   "reason": {
+    "fr": "traitement de visages (deepface.DeepFace.extract_faces)",
+    "en": "processing of faces (deepface.DeepFace.extract_faces)"
+   }
+  },
+  {
+   "file": "tests/unit/overlay.py",
+   "line": 20,
+   "endLine": 20,
+   "excerpt": "demographies = DeepFace.analyze(img_path=img_path, actions=(\"age\", \"gender\", \"emotion\"))",
+   "rule": "deepface-analyze",
+   "kind": "emotion",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 20,
+   "clientLine": 20,
+   "reason": {
+    "fr": "analyse d'un visage : âge, genre, émotion ou origine selon les options (deepface.DeepFace.analyze)",
+    "en": "analysis of a face: age, gender, emotion or origin depending on options (deepface.DeepFace.analyze)"
+   }
+  },
+  {
+   "file": "tests/unit/stream.py",
+   "line": 3,
+   "endLine": 3,
+   "excerpt": "DeepFace.stream(\"dataset\", enable_face_analysis=False, anti_spoofing=True)  # opencv",
+   "rule": "deepface",
+   "kind": "face",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 3,
+   "clientLine": 3,
+   "reason": {
+    "fr": "traitement de visages (deepface.DeepFace.stream)",
+    "en": "processing of faces (deepface.DeepFace.stream)"
+   }
+  },
+  {
+   "file": "tests/unit/test_analyze.py",
+   "line": 17,
+   "endLine": 17,
+   "excerpt": "demography_objs = DeepFace.analyze(img, silent=True)",
+   "rule": "deepface-analyze",
+   "kind": "emotion",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 17,
+   "clientLine": 17,
+   "reason": {
+    "fr": "analyse d'un visage : âge, genre, émotion ou origine selon les options (deepface.DeepFace.analyze)",
+    "en": "analysis of a face: age, gender, emotion or origin depending on options (deepface.DeepFace.analyze)"
+   }
+  },
+  {
+   "file": "tests/unit/test_analyze.py",
+   "line": 24,
+   "endLine": 24,
+   "excerpt": "logger.debug(demography)",
+   "rule": "log",
+   "kind": "log",
+   "of": 17,
+   "confidence": "medium",
+   "reason": {
+    "fr": "une entrée ou une sortie du modèle est écrite dans un journal",
+    "en": "an input or an output of the model is written to a log"
+   }
+  },
+  {
+   "file": "tests/unit/test_analyze.py",
+   "line": 25,
+   "endLine": 25,
+   "excerpt": "assert demography[\"age\"] > 20 and demography[\"age\"] < 40",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 17,
+   "confidence": "high",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_analyze.py",
+   "line": 26,
+   "endLine": 26,
+   "excerpt": "assert demography[\"dominant_gender\"] == \"Woman\"",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 17,
+   "confidence": "medium",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_analyze.py",
+   "line": 32,
+   "endLine": 34,
+   "excerpt": "demography_objs = DeepFace.analyze(",
+   "rule": "deepface-analyze",
+   "kind": "emotion",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 33,
+   "clientLine": 32,
+   "reason": {
+    "fr": "analyse d'un visage : âge, genre, émotion ou origine selon les options (deepface.DeepFace.analyze)",
+    "en": "analysis of a face: age, gender, emotion or origin depending on options (deepface.DeepFace.analyze)"
+   }
+  },
+  {
+   "file": "tests/unit/test_analyze.py",
+   "line": 37,
+   "endLine": 37,
+   "excerpt": "logger.debug(f\"Demography: {demography}\")",
+   "rule": "log",
+   "kind": "log",
+   "of": 32,
+   "confidence": "medium",
+   "reason": {
+    "fr": "une entrée ou une sortie du modèle est écrite dans un journal",
+    "en": "an input or an output of the model is written to a log"
+   }
+  },
+  {
+   "file": "tests/unit/test_analyze.py",
+   "line": 43,
+   "endLine": 43,
+   "excerpt": "logger.debug(f\"Age: {age}\")",
+   "rule": "log",
+   "kind": "log",
+   "of": 32,
+   "confidence": "medium",
+   "reason": {
+    "fr": "une entrée ou une sortie du modèle est écrite dans un journal",
+    "en": "an input or an output of the model is written to a log"
+   }
+  },
+  {
+   "file": "tests/unit/test_analyze.py",
+   "line": 44,
+   "endLine": 44,
+   "excerpt": "logger.debug(f\"Gender: {gender}\")",
+   "rule": "log",
+   "kind": "log",
+   "of": 32,
+   "confidence": "medium",
+   "reason": {
+    "fr": "une entrée ou une sortie du modèle est écrite dans un journal",
+    "en": "an input or an output of the model is written to a log"
+   }
+  },
+  {
+   "file": "tests/unit/test_analyze.py",
+   "line": 45,
+   "endLine": 45,
+   "excerpt": "logger.debug(f\"Race: {race}\")",
+   "rule": "log",
+   "kind": "log",
+   "of": 32,
+   "confidence": "medium",
+   "reason": {
+    "fr": "une entrée ou une sortie du modèle est écrite dans un journal",
+    "en": "an input or an output of the model is written to a log"
+   }
+  },
+  {
+   "file": "tests/unit/test_analyze.py",
+   "line": 46,
+   "endLine": 46,
+   "excerpt": "logger.debug(f\"Emotion: {emotion}\")",
+   "rule": "log",
+   "kind": "log",
+   "of": 32,
+   "confidence": "medium",
+   "reason": {
+    "fr": "une entrée ou une sortie du modèle est écrite dans un journal",
+    "en": "an input or an output of the model is written to a log"
+   }
+  },
+  {
+   "file": "tests/unit/test_analyze.py",
+   "line": 57,
+   "endLine": 59,
+   "excerpt": "demography_objs = DeepFace.analyze(",
+   "rule": "deepface-analyze",
+   "kind": "emotion",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 58,
+   "clientLine": 57,
+   "reason": {
+    "fr": "analyse d'un visage : âge, genre, émotion ou origine selon les options (deepface.DeepFace.analyze)",
+    "en": "analysis of a face: age, gender, emotion or origin depending on options (deepface.DeepFace.analyze)"
+   }
+  },
+  {
+   "file": "tests/unit/test_analyze.py",
+   "line": 62,
+   "endLine": 62,
+   "excerpt": "logger.debug(f\"Demography: {demography}\")",
+   "rule": "log",
+   "kind": "log",
+   "of": 57,
+   "confidence": "medium",
+   "reason": {
+    "fr": "une entrée ou une sortie du modèle est écrite dans un journal",
+    "en": "an input or an output of the model is written to a log"
+   }
+  },
+  {
+   "file": "tests/unit/test_analyze.py",
+   "line": 68,
+   "endLine": 68,
+   "excerpt": "logger.debug(f\"Age: {age}\")",
+   "rule": "log",
+   "kind": "log",
+   "of": 57,
+   "confidence": "medium",
+   "reason": {
+    "fr": "une entrée ou une sortie du modèle est écrite dans un journal",
+    "en": "an input or an output of the model is written to a log"
+   }
+  },
+  {
+   "file": "tests/unit/test_analyze.py",
+   "line": 69,
+   "endLine": 69,
+   "excerpt": "logger.debug(f\"Gender: {gender}\")",
+   "rule": "log",
+   "kind": "log",
+   "of": 57,
+   "confidence": "medium",
+   "reason": {
+    "fr": "une entrée ou une sortie du modèle est écrite dans un journal",
+    "en": "an input or an output of the model is written to a log"
+   }
+  },
+  {
+   "file": "tests/unit/test_analyze.py",
+   "line": 70,
+   "endLine": 70,
+   "excerpt": "logger.debug(f\"Race: {race}\")",
+   "rule": "log",
+   "kind": "log",
+   "of": 57,
+   "confidence": "medium",
+   "reason": {
+    "fr": "une entrée ou une sortie du modèle est écrite dans un journal",
+    "en": "an input or an output of the model is written to a log"
+   }
+  },
+  {
+   "file": "tests/unit/test_analyze.py",
+   "line": 71,
+   "endLine": 71,
+   "excerpt": "logger.debug(f\"Emotion: {emotion}\")",
+   "rule": "log",
+   "kind": "log",
+   "of": 57,
+   "confidence": "medium",
+   "reason": {
+    "fr": "une entrée ou une sortie du modèle est écrite dans un journal",
+    "en": "an input or an output of the model is written to a log"
+   }
+  },
+  {
+   "file": "tests/unit/test_analyze.py",
+   "line": 82,
+   "endLine": 82,
+   "excerpt": "demography_objs = DeepFace.analyze(img, [\"age\", \"gender\"], silent=True)",
+   "rule": "deepface-analyze",
+   "kind": "emotion",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 82,
+   "clientLine": 82,
+   "reason": {
+    "fr": "analyse d'un visage : âge, genre, émotion ou origine selon les options (deepface.DeepFace.analyze)",
+    "en": "analysis of a face: age, gender, emotion or origin depending on options (deepface.DeepFace.analyze)"
+   }
+  },
+  {
+   "file": "tests/unit/test_analyze.py",
+   "line": 89,
+   "endLine": 89,
+   "excerpt": "logger.debug(f\"Age: { age }\")",
+   "rule": "log",
+   "kind": "log",
+   "of": 82,
+   "confidence": "medium",
+   "reason": {
+    "fr": "une entrée ou une sortie du modèle est écrite dans un journal",
+    "en": "an input or an output of the model is written to a log"
+   }
+  },
+  {
+   "file": "tests/unit/test_analyze.py",
+   "line": 90,
+   "endLine": 90,
+   "excerpt": "logger.debug(f\"Gender: {gender}\")",
+   "rule": "log",
+   "kind": "log",
+   "of": 82,
+   "confidence": "medium",
+   "reason": {
+    "fr": "une entrée ou une sortie du modèle est écrite dans un journal",
+    "en": "an input or an output of the model is written to a log"
+   }
+  },
+  {
+   "file": "tests/unit/test_analyze.py",
+   "line": 104,
+   "endLine": 104,
+   "excerpt": "resp_objs = DeepFace.analyze(img, silent=True)",
+   "rule": "deepface-analyze",
+   "kind": "emotion",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 104,
+   "clientLine": 104,
+   "reason": {
+    "fr": "analyse d'un visage : âge, genre, émotion ou origine selon les options (deepface.DeepFace.analyze)",
+    "en": "analysis of a face: age, gender, emotion or origin depending on options (deepface.DeepFace.analyze)"
+   }
+  },
+  {
+   "file": "tests/unit/test_analyze.py",
+   "line": 111,
+   "endLine": 111,
+   "excerpt": "logger.debug(resp_obj)",
+   "rule": "log",
+   "kind": "log",
+   "of": 104,
+   "confidence": "medium",
+   "reason": {
+    "fr": "une entrée ou une sortie du modèle est écrite dans un journal",
+    "en": "an input or an output of the model is written to a log"
+   }
+  },
+  {
+   "file": "tests/unit/test_analyze.py",
+   "line": 112,
+   "endLine": 112,
+   "excerpt": "assert resp_obj[\"age\"] > 20 and resp_obj[\"age\"] < 40",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 104,
+   "confidence": "high",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_analyze.py",
+   "line": 113,
+   "endLine": 113,
+   "excerpt": "assert resp_obj[\"dominant_gender\"] == \"Woman\"",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 104,
+   "confidence": "medium",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_analyze.py",
+   "line": 134,
+   "endLine": 136,
+   "excerpt": "results = DeepFace.analyze(",
+   "rule": "deepface-analyze",
+   "kind": "face",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 135,
+   "clientLine": 134,
+   "reason": {
+    "fr": "analyse d'un visage : âge, genre, émotion ou origine selon les options (deepface.DeepFace.analyze)",
+    "en": "analysis of a face: age, gender, emotion or origin depending on options (deepface.DeepFace.analyze)"
+   }
+  },
+  {
+   "file": "tests/unit/test_analyze.py",
+   "line": 141,
+   "endLine": 141,
+   "excerpt": "logger.debug(result)",
+   "rule": "log",
+   "kind": "log",
+   "of": 134,
+   "confidence": "medium",
+   "reason": {
+    "fr": "une entrée ou une sortie du modèle est écrite dans un journal",
+    "en": "an input or an output of the model is written to a log"
+   }
+  },
+  {
+   "file": "tests/unit/test_analyze.py",
+   "line": 144,
+   "endLine": 144,
+   "excerpt": "assert \"gender\" in result.keys()",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 134,
+   "confidence": "medium",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_analyze.py",
+   "line": 145,
+   "endLine": 145,
+   "excerpt": "assert \"dominant_gender\" in result.keys() and result[\"dominant_gender\"] in [",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 134,
+   "confidence": "medium",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_analyze.py",
+   "line": 151,
+   "endLine": 151,
+   "excerpt": "if result[\"dominant_gender\"] == \"Man\":",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 134,
+   "confidence": "medium",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_analyze.py",
+   "line": 152,
+   "endLine": 152,
+   "excerpt": "assert result[\"gender\"][\"Man\"] > result[\"gender\"][\"Woman\"]",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 134,
+   "confidence": "high",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_analyze.py",
+   "line": 154,
+   "endLine": 154,
+   "excerpt": "assert result[\"gender\"][\"Man\"] < result[\"gender\"][\"Woman\"]",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 134,
+   "confidence": "high",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_analyze.py",
+   "line": 161,
+   "endLine": 161,
+   "excerpt": "demography_batch = DeepFace.analyze(img_path=img_paths, silent=True)",
+   "rule": "deepface-analyze",
+   "kind": "emotion",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 161,
+   "clientLine": 161,
+   "reason": {
+    "fr": "analyse d'un visage : âge, genre, émotion ou origine selon les options (deepface.DeepFace.analyze)",
+    "en": "analysis of a face: age, gender, emotion or origin depending on options (deepface.DeepFace.analyze)"
+   }
+  },
+  {
+   "file": "tests/unit/test_analyze.py",
+   "line": 174,
+   "endLine": 174,
+   "excerpt": "assert demography_obj[\"age\"] > 20 and demography_obj[\"age\"] < 40",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 161,
+   "confidence": "high",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_analyze.py",
+   "line": 175,
+   "endLine": 175,
+   "excerpt": "assert demography_obj[\"dominant_gender\"] in [\"Woman\", \"Man\"]",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 161,
+   "confidence": "medium",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_analyze.py",
+   "line": 189,
+   "endLine": 189,
+   "excerpt": "demography_batch = DeepFace.analyze(img_path=imgs, silent=True)",
+   "rule": "deepface-analyze",
+   "kind": "emotion",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 189,
+   "clientLine": 189,
+   "reason": {
+    "fr": "analyse d'un visage : âge, genre, émotion ou origine selon les options (deepface.DeepFace.analyze)",
+    "en": "analysis of a face: age, gender, emotion or origin depending on options (deepface.DeepFace.analyze)"
+   }
+  },
+  {
+   "file": "tests/unit/test_analyze.py",
+   "line": 202,
+   "endLine": 202,
+   "excerpt": "assert demography_obj[\"age\"] > 20 and demography_obj[\"age\"] < 40",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 189,
+   "confidence": "high",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_analyze.py",
+   "line": 203,
+   "endLine": 203,
+   "excerpt": "assert demography_obj[\"dominant_gender\"] in [\"Woman\", \"Man\"]",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 189,
+   "confidence": "medium",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_analyze.py",
+   "line": 225,
+   "endLine": 225,
+   "excerpt": "demography_batch = DeepFace.analyze(img, silent=True)",
+   "rule": "deepface-analyze",
+   "kind": "emotion",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 225,
+   "clientLine": 225,
+   "reason": {
+    "fr": "analyse d'un visage : âge, genre, émotion ou origine selon les options (deepface.DeepFace.analyze)",
+    "en": "analysis of a face: age, gender, emotion or origin depending on options (deepface.DeepFace.analyze)"
+   }
+  },
+  {
+   "file": "tests/unit/test_analyze.py",
+   "line": 240,
+   "endLine": 240,
+   "excerpt": "assert demography[\"age\"] > 20 and demography[\"age\"] < 40",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 225,
+   "confidence": "high",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_analyze.py",
+   "line": 241,
+   "endLine": 241,
+   "excerpt": "assert demography[\"dominant_gender\"] in [\"Woman\", \"Man\"]",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 225,
+   "confidence": "medium",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_analyze.py",
+   "line": 246,
+   "endLine": 246,
+   "excerpt": "def test_batch_detect_age_for_multiple_faces():",
+   "rule": "data-face",
+   "kind": "data",
+   "topic": "face",
+   "of": 250,
+   "confidence": "low",
+   "reason": {
+    "fr": "nom de la fonction qui contient l'appel : « face »",
+    "en": "name of the function around the call: “face”"
+   }
+  },
+  {
+   "file": "tests/unit/test_analyze.py",
+   "line": 250,
+   "endLine": 250,
+   "excerpt": "results = DeepFace.build_model(task=\"facial_attribute\", model_name=\"Age\").predict(imgs)",
+   "rule": "deepface",
+   "kind": "face",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 250,
+   "clientLine": 250,
+   "reason": {
+    "fr": "traitement de visages (deepface.DeepFace.build_model)",
+    "en": "processing of faces (deepface.DeepFace.build_model)"
+   }
+  },
+  {
+   "file": "tests/unit/test_analyze.py",
+   "line": 259,
+   "endLine": 259,
+   "excerpt": "def test_batch_detect_emotion_for_multiple_faces():",
+   "rule": "data-face",
+   "kind": "data",
+   "topic": "face",
+   "of": 263,
+   "confidence": "low",
+   "reason": {
+    "fr": "nom de la fonction qui contient l'appel : « face »",
+    "en": "name of the function around the call: “face”"
+   }
+  },
+  {
+   "file": "tests/unit/test_analyze.py",
+   "line": 263,
+   "endLine": 263,
+   "excerpt": "results = DeepFace.build_model(task=\"facial_attribute\", model_name=\"Emotion\").predict(imgs)",
+   "rule": "deepface",
+   "kind": "face",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 263,
+   "clientLine": 263,
+   "reason": {
+    "fr": "traitement de visages (deepface.DeepFace.build_model)",
+    "en": "processing of faces (deepface.DeepFace.build_model)"
+   }
+  },
+  {
+   "file": "tests/unit/test_analyze.py",
+   "line": 271,
+   "endLine": 271,
+   "excerpt": "def test_batch_detect_gender_for_multiple_faces():",
+   "rule": "data-face",
+   "kind": "data",
+   "topic": "face",
+   "of": 275,
+   "confidence": "low",
+   "reason": {
+    "fr": "nom de la fonction qui contient l'appel : « face »",
+    "en": "name of the function around the call: “face”"
+   }
+  },
+  {
+   "file": "tests/unit/test_analyze.py",
+   "line": 275,
+   "endLine": 275,
+   "excerpt": "results = DeepFace.build_model(task=\"facial_attribute\", model_name=\"Gender\").predict(imgs)",
+   "rule": "deepface",
+   "kind": "face",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 275,
+   "clientLine": 275,
+   "reason": {
+    "fr": "traitement de visages (deepface.DeepFace.build_model)",
+    "en": "processing of faces (deepface.DeepFace.build_model)"
+   }
+  },
+  {
+   "file": "tests/unit/test_analyze.py",
+   "line": 283,
+   "endLine": 283,
+   "excerpt": "def test_batch_detect_race_for_multiple_faces():",
+   "rule": "data-face",
+   "kind": "data",
+   "topic": "face",
+   "of": 287,
+   "confidence": "low",
+   "reason": {
+    "fr": "nom de la fonction qui contient l'appel : « face »",
+    "en": "name of the function around the call: “face”"
+   }
+  },
+  {
+   "file": "tests/unit/test_analyze.py",
+   "line": 287,
+   "endLine": 287,
+   "excerpt": "results = DeepFace.build_model(task=\"facial_attribute\", model_name=\"Race\").predict(imgs)",
+   "rule": "deepface",
+   "kind": "face",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 287,
+   "clientLine": 287,
+   "reason": {
+    "fr": "traitement de visages (deepface.DeepFace.build_model)",
+    "en": "processing of faces (deepface.DeepFace.build_model)"
+   }
+  },
+  {
+   "file": "tests/unit/test_datastore_formats.py",
+   "line": 62,
+   "endLine": 62,
+   "excerpt": "logger.info(f\"✅ {datastore_format} datastore round trip with {size} items is bit-exact\")",
+   "rule": "log",
+   "kind": "log",
+   "of": 72,
+   "confidence": "medium",
+   "reason": {
+    "fr": "une entrée ou une sortie du modèle est écrite dans un journal",
+    "en": "an input or an output of the model is written to a log"
+   }
+  },
+  {
+   "file": "tests/unit/test_datastore_formats.py",
+   "line": 72,
+   "endLine": 74,
+   "excerpt": "DeepFace.find(",
+   "rule": "deepface",
+   "kind": "face",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 72,
+   "clientLine": 72,
+   "reason": {
+    "fr": "traitement de visages (deepface.DeepFace.find)",
+    "en": "processing of faces (deepface.DeepFace.find)"
+   }
+  },
+  {
+   "file": "tests/unit/test_datastore_formats.py",
+   "line": 75,
+   "endLine": 75,
+   "excerpt": "logger.info(f\"✅ {datastore_format} datastore requires pyarrow\")",
+   "rule": "log",
+   "kind": "log",
+   "of": 72,
+   "confidence": "medium",
+   "reason": {
+    "fr": "une entrée ou une sortie du modèle est écrite dans un journal",
+    "en": "an input or an output of the model is written to a log"
+   }
+  },
+  {
+   "file": "tests/unit/test_enforce_detection.py",
+   "line": 16,
+   "endLine": 16,
+   "excerpt": "DeepFace.represent(img_path=black_img)",
+   "rule": "deepface",
+   "kind": "face",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 16,
+   "clientLine": 16,
+   "reason": {
+    "fr": "traitement de visages (deepface.DeepFace.represent)",
+    "en": "processing of faces (deepface.DeepFace.represent)"
+   }
+  },
+  {
+   "file": "tests/unit/test_enforce_detection.py",
+   "line": 19,
+   "endLine": 19,
+   "excerpt": "DeepFace.verify(img1_path=black_img, img2_path=black_img)",
+   "rule": "deepface",
+   "kind": "face",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 19,
+   "clientLine": 19,
+   "reason": {
+    "fr": "traitement de visages (deepface.DeepFace.verify)",
+    "en": "processing of faces (deepface.DeepFace.verify)"
+   }
+  },
+  {
+   "file": "tests/unit/test_enforce_detection.py",
+   "line": 26,
+   "endLine": 26,
+   "excerpt": "objs = DeepFace.represent(img_path=black_img, enforce_detection=False)",
+   "rule": "deepface",
+   "kind": "face",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 26,
+   "clientLine": 26,
+   "reason": {
+    "fr": "traitement de visages (deepface.DeepFace.represent)",
+    "en": "processing of faces (deepface.DeepFace.represent)"
+   }
+  },
+  {
+   "file": "tests/unit/test_enforce_detection.py",
+   "line": 31,
+   "endLine": 31,
+   "excerpt": "assert \"embedding\" in objs[0].keys()",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 26,
+   "confidence": "medium",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_enforce_detection.py",
+   "line": 32,
+   "endLine": 32,
+   "excerpt": "assert \"facial_area\" in objs[0].keys()",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 26,
+   "confidence": "medium",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_enforce_detection.py",
+   "line": 34,
+   "endLine": 34,
+   "excerpt": "assert \"x\" in objs[0][\"facial_area\"].keys()",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 26,
+   "confidence": "medium",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_enforce_detection.py",
+   "line": 35,
+   "endLine": 35,
+   "excerpt": "assert \"y\" in objs[0][\"facial_area\"].keys()",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 26,
+   "confidence": "medium",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_enforce_detection.py",
+   "line": 36,
+   "endLine": 36,
+   "excerpt": "assert \"w\" in objs[0][\"facial_area\"].keys()",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 26,
+   "confidence": "medium",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_enforce_detection.py",
+   "line": 37,
+   "endLine": 37,
+   "excerpt": "assert \"h\" in objs[0][\"facial_area\"].keys()",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 26,
+   "confidence": "medium",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_enforce_detection.py",
+   "line": 46,
+   "endLine": 46,
+   "excerpt": "obj = DeepFace.verify(img1_path=black_img, img2_path=black_img, enforce_detection=False)",
+   "rule": "deepface",
+   "kind": "face",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 46,
+   "clientLine": 46,
+   "reason": {
+    "fr": "traitement de visages (deepface.DeepFace.verify)",
+    "en": "processing of faces (deepface.DeepFace.verify)"
+   }
+  },
+  {
+   "file": "tests/unit/test_extract_faces.py",
+   "line": 28,
+   "endLine": 28,
+   "excerpt": "img_objs = DeepFace.extract_faces(img_path=img_path, detector_backend=detector)",
+   "rule": "deepface",
+   "kind": "face",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 28,
+   "clientLine": 28,
+   "reason": {
+    "fr": "traitement de visages (deepface.DeepFace.extract_faces)",
+    "en": "processing of faces (deepface.DeepFace.extract_faces)"
+   }
+  },
+  {
+   "file": "tests/unit/test_extract_faces.py",
+   "line": 33,
+   "endLine": 33,
+   "excerpt": "assert \"face\" in img_obj.keys()",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 28,
+   "confidence": "medium",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_extract_faces.py",
+   "line": 34,
+   "endLine": 34,
+   "excerpt": "assert \"facial_area\" in img_obj.keys()",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 28,
+   "confidence": "medium",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_extract_faces.py",
+   "line": 36,
+   "endLine": 36,
+   "excerpt": "assert \"x\" in img_obj[\"facial_area\"].keys()",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 28,
+   "confidence": "medium",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_extract_faces.py",
+   "line": 37,
+   "endLine": 37,
+   "excerpt": "assert \"y\" in img_obj[\"facial_area\"].keys()",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 28,
+   "confidence": "medium",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_extract_faces.py",
+   "line": 38,
+   "endLine": 38,
+   "excerpt": "assert \"w\" in img_obj[\"facial_area\"].keys()",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 28,
+   "confidence": "medium",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_extract_faces.py",
+   "line": 39,
+   "endLine": 39,
+   "excerpt": "assert \"h\" in img_obj[\"facial_area\"].keys()",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 28,
+   "confidence": "medium",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_extract_faces.py",
+   "line": 41,
+   "endLine": 41,
+   "excerpt": "assert \"left_eye\" in img_obj[\"facial_area\"].keys()",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 28,
+   "confidence": "medium",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_extract_faces.py",
+   "line": 42,
+   "endLine": 42,
+   "excerpt": "assert \"right_eye\" in img_obj[\"facial_area\"].keys()",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 28,
+   "confidence": "medium",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_extract_faces.py",
+   "line": 51,
+   "endLine": 51,
+   "excerpt": "assert left_eye[0] > right_eye[0]",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 28,
+   "confidence": "high",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_extract_faces.py",
+   "line": 60,
+   "endLine": 60,
+   "excerpt": "assert \"confidence\" in img_obj.keys()",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 28,
+   "confidence": "medium",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_extract_faces.py",
+   "line": 74,
+   "endLine": 74,
+   "excerpt": "assert x < width",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 28,
+   "confidence": "high",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_extract_faces.py",
+   "line": 75,
+   "endLine": 75,
+   "excerpt": "assert x + w <= width",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 28,
+   "confidence": "high",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_extract_faces.py",
+   "line": 76,
+   "endLine": 76,
+   "excerpt": "assert y < height",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 28,
+   "confidence": "high",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_extract_faces.py",
+   "line": 77,
+   "endLine": 77,
+   "excerpt": "assert y + h <= height",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 28,
+   "confidence": "high",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_extract_faces.py",
+   "line": 78,
+   "endLine": 78,
+   "excerpt": "assert left_eye[0] < height",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 28,
+   "confidence": "high",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_extract_faces.py",
+   "line": 79,
+   "endLine": 79,
+   "excerpt": "assert right_eye[0] < height",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 28,
+   "confidence": "high",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_extract_faces.py",
+   "line": 80,
+   "endLine": 80,
+   "excerpt": "assert left_eye[1] < width",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 28,
+   "confidence": "high",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_extract_faces.py",
+   "line": 81,
+   "endLine": 81,
+   "excerpt": "assert right_eye[1] < width",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 28,
+   "confidence": "high",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_extract_faces.py",
+   "line": 84,
+   "endLine": 84,
+   "excerpt": "assert img.shape[0] > 0 and img.shape[1] > 0",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 28,
+   "confidence": "high",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_extract_faces.py",
+   "line": 85,
+   "endLine": 85,
+   "excerpt": "logger.info(f\"✅ extract_faces for {detector} backend test is done\")",
+   "rule": "log",
+   "kind": "log",
+   "of": 128,
+   "confidence": "medium",
+   "reason": {
+    "fr": "une entrée ou une sortie du modèle est écrite dans un journal",
+    "en": "an input or an output of the model is written to a log"
+   }
+  },
+  {
+   "file": "tests/unit/test_extract_faces.py",
+   "line": 92,
+   "endLine": 92,
+   "excerpt": "img_objs = DeepFace.extract_faces(img_path=img.copy(), detector_backend=detector)",
+   "rule": "deepface",
+   "kind": "face",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 92,
+   "clientLine": 92,
+   "reason": {
+    "fr": "traitement de visages (deepface.DeepFace.extract_faces)",
+    "en": "processing of faces (deepface.DeepFace.extract_faces)"
+   }
+  },
+  {
+   "file": "tests/unit/test_extract_faces.py",
+   "line": 98,
+   "endLine": 98,
+   "excerpt": "assert \"face\" in img_obj.keys()",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 92,
+   "confidence": "medium",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_extract_faces.py",
+   "line": 99,
+   "endLine": 99,
+   "excerpt": "assert \"facial_area\" in img_obj.keys()",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 92,
+   "confidence": "medium",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_extract_faces.py",
+   "line": 101,
+   "endLine": 101,
+   "excerpt": "assert face.shape[0] > 0 and face.shape[1] > 0",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 92,
+   "confidence": "high",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_extract_faces.py",
+   "line": 102,
+   "endLine": 102,
+   "excerpt": "logger.info(f\"✅ extract_faces for {detector} backend with numpy input test is done\")",
+   "rule": "log",
+   "kind": "log",
+   "of": 128,
+   "confidence": "medium",
+   "reason": {
+    "fr": "une entrée ou une sortie du modèle est écrite dans un journal",
+    "en": "an input or an output of the model is written to a log"
+   }
+  },
+  {
+   "file": "tests/unit/test_extract_faces.py",
+   "line": 108,
+   "endLine": 112,
+   "excerpt": "faces = DeepFace.extract_faces(",
+   "rule": "deepface",
+   "kind": "face",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 108,
+   "clientLine": 108,
+   "reason": {
+    "fr": "traitement de visages (deepface.DeepFace.extract_faces)",
+    "en": "processing of faces (deepface.DeepFace.extract_faces)"
+   }
+  },
+  {
+   "file": "tests/unit/test_extract_faces.py",
+   "line": 114,
+   "endLine": 114,
+   "excerpt": "assert faces[0][\"face\"].max() == 1",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 108,
+   "confidence": "medium",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_extract_faces.py",
+   "line": 121,
+   "endLine": 121,
+   "excerpt": "_ = DeepFace.extract_faces(img_path=black_img, detector_backend=detector)",
+   "rule": "deepface",
+   "kind": "face",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 121,
+   "clientLine": 121,
+   "reason": {
+    "fr": "traitement de visages (deepface.DeepFace.extract_faces)",
+    "en": "processing of faces (deepface.DeepFace.extract_faces)"
+   }
+  },
+  {
+   "file": "tests/unit/test_extract_faces.py",
+   "line": 128,
+   "endLine": 130,
+   "excerpt": "objs = DeepFace.extract_faces(",
+   "rule": "deepface",
+   "kind": "face",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 128,
+   "clientLine": 128,
+   "reason": {
+    "fr": "traitement de visages (deepface.DeepFace.extract_faces)",
+    "en": "processing of faces (deepface.DeepFace.extract_faces)"
+   }
+  },
+  {
+   "file": "tests/unit/test_extract_faces.py",
+   "line": 131,
+   "endLine": 131,
+   "excerpt": "assert objs[0][\"face\"].shape == (224, 224, 3)",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 128,
+   "confidence": "medium",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_extract_faces.py",
+   "line": 160,
+   "endLine": 160,
+   "excerpt": "img_path = \"dataset/selfie-many-people.jpg\"",
+   "rule": "data-face",
+   "kind": "data",
+   "topic": "face",
+   "of": 165,
+   "confidence": "medium",
+   "reason": {
+    "fr": "mot « selfie » dans le texte envoyé",
+    "en": "word “selfie” in the text sent"
+   }
+  },
+  {
+   "file": "tests/unit/test_extract_faces.py",
+   "line": 165,
+   "endLine": 165,
+   "excerpt": "results = DeepFace.extract_faces(img_path=img_path, detector_backend=detector_backend)",
+   "rule": "deepface",
+   "kind": "face",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 165,
+   "clientLine": 165,
+   "reason": {
+    "fr": "traitement de visages (deepface.DeepFace.extract_faces)",
+    "en": "processing of faces (deepface.DeepFace.extract_faces)"
+   }
+  },
+  {
+   "file": "tests/unit/test_extract_faces.py",
+   "line": 179,
+   "endLine": 179,
+   "excerpt": "assert x >= 0",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 165,
+   "confidence": "high",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_extract_faces.py",
+   "line": 180,
+   "endLine": 180,
+   "excerpt": "assert y >= 0",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 165,
+   "confidence": "high",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_extract_faces.py",
+   "line": 181,
+   "endLine": 181,
+   "excerpt": "assert x + w <= width",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 165,
+   "confidence": "high",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_extract_faces.py",
+   "line": 182,
+   "endLine": 182,
+   "excerpt": "assert y + h <= height",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 165,
+   "confidence": "high",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_extract_faces.py",
+   "line": 184,
+   "endLine": 184,
+   "excerpt": "logger.info(f\"✅ facial area coordinates are all in image borders for {detector_backend}\")",
+   "rule": "log",
+   "kind": "log",
+   "of": 165,
+   "confidence": "medium",
+   "reason": {
+    "fr": "une entrée ou une sortie du modèle est écrite dans un journal",
+    "en": "an input or an output of the model is written to a log"
+   }
+  },
+  {
+   "file": "tests/unit/test_extract_faces.py",
+   "line": 190,
+   "endLine": 190,
+   "excerpt": "results = DeepFace.extract_faces(img_path=img_paths, detector_backend=\"retinaface\")",
+   "rule": "deepface",
+   "kind": "face",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 190,
+   "clientLine": 190,
+   "reason": {
+    "fr": "traitement de visages (deepface.DeepFace.extract_faces)",
+    "en": "processing of faces (deepface.DeepFace.extract_faces)"
+   }
+  },
+  {
+   "file": "tests/unit/test_extract_faces.py",
+   "line": 199,
+   "endLine": 199,
+   "excerpt": "assert \"face\" in result",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 190,
+   "confidence": "medium",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_extract_faces.py",
+   "line": 200,
+   "endLine": 200,
+   "excerpt": "assert \"facial_area\" in result",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 190,
+   "confidence": "medium",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_extract_faces.py",
+   "line": 220,
+   "endLine": 220,
+   "excerpt": "results = DeepFace.extract_faces(img_path=img_batch, detector_backend=\"retinaface\")",
+   "rule": "deepface",
+   "kind": "face",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 220,
+   "clientLine": 220,
+   "reason": {
+    "fr": "traitement de visages (deepface.DeepFace.extract_faces)",
+    "en": "processing of faces (deepface.DeepFace.extract_faces)"
+   }
+  },
+  {
+   "file": "tests/unit/test_extract_faces.py",
+   "line": 231,
+   "endLine": 231,
+   "excerpt": "assert \"face\" in result",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 220,
+   "confidence": "medium",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_extract_faces.py",
+   "line": 232,
+   "endLine": 232,
+   "excerpt": "assert \"facial_area\" in result",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 220,
+   "confidence": "medium",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_facenet_prewhitening.py",
+   "line": 53,
+   "endLine": 60,
+   "excerpt": "result = DeepFace.represent(",
+   "rule": "deepface",
+   "kind": "face",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 54,
+   "clientLine": 53,
+   "reason": {
+    "fr": "traitement de visages (deepface.DeepFace.represent)",
+    "en": "processing of faces (deepface.DeepFace.represent)"
+   }
+  },
+  {
+   "file": "tests/unit/test_find_dict.py",
+   "line": 22,
+   "endLine": 22,
+   "excerpt": "results = DeepFace.find(img_path=img_path, db_path=\"dataset\", silent=True, return_type=\"dict\")",
+   "rule": "deepface",
+   "kind": "face",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 22,
+   "clientLine": 22,
+   "reason": {
+    "fr": "traitement de visages (deepface.DeepFace.find)",
+    "en": "processing of faces (deepface.DeepFace.find)"
+   }
+  },
+  {
+   "file": "tests/unit/test_find_dict.py",
+   "line": 47,
+   "endLine": 47,
+   "excerpt": "assert set(face.keys()) == required_keys",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 22,
+   "confidence": "medium",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_find_dict.py",
+   "line": 48,
+   "endLine": 48,
+   "excerpt": "if face[\"identity\"] == img_path:",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 22,
+   "confidence": "medium",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_find_dict.py",
+   "line": 50,
+   "endLine": 50,
+   "excerpt": "assert face[\"distance\"] < threshold",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 22,
+   "confidence": "high",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_find_dict.py",
+   "line": 72,
+   "endLine": 72,
+   "excerpt": "os.path.join(\"dataset\", \"selfie-many-people.jpg\"),",
+   "rule": "data-face",
+   "kind": "data",
+   "topic": "face",
+   "of": 80,
+   "confidence": "medium",
+   "reason": {
+    "fr": "mot « selfie » dans le texte envoyé",
+    "en": "word “selfie” in the text sent"
+   }
+  },
+  {
+   "file": "tests/unit/test_find_dict.py",
+   "line": 80,
+   "endLine": 82,
+   "excerpt": "results = DeepFace.find(",
+   "rule": "deepface",
+   "kind": "face",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 80,
+   "clientLine": 80,
+   "reason": {
+    "fr": "traitement de visages (deepface.DeepFace.find)",
+    "en": "processing of faces (deepface.DeepFace.find)"
+   }
+  },
+  {
+   "file": "tests/unit/test_find_dict.py",
+   "line": 93,
+   "endLine": 93,
+   "excerpt": "if result[\"identity\"] in angelinas:",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 80,
+   "confidence": "medium",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_find_dict.py",
+   "line": 95,
+   "endLine": 95,
+   "excerpt": "assert result[\"distance\"] <= verification_threshold",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 80,
+   "confidence": "high",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_find_dict.py",
+   "line": 98,
+   "endLine": 98,
+   "excerpt": "assert result[\"distance\"] > verification_threshold",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 80,
+   "confidence": "high",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_find_dict.py",
+   "line": 109,
+   "endLine": 109,
+   "excerpt": "results = DeepFace.find(img1, db_path=\"dataset\", silent=True, return_type=\"dict\")",
+   "rule": "deepface",
+   "kind": "face",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 109,
+   "clientLine": 109,
+   "reason": {
+    "fr": "traitement de visages (deepface.DeepFace.find)",
+    "en": "processing of faces (deepface.DeepFace.find)"
+   }
+  },
+  {
+   "file": "tests/unit/test_find_dict.py",
+   "line": 117,
+   "endLine": 117,
+   "excerpt": "if face[\"identity\"] == img_path:",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 109,
+   "confidence": "medium",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_find_dict.py",
+   "line": 119,
+   "endLine": 119,
+   "excerpt": "assert face[\"distance\"] < threshold",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 109,
+   "confidence": "high",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_find_dict.py",
+   "line": 129,
+   "endLine": 129,
+   "excerpt": "def test_find_with_extracted_faces():",
+   "rule": "data-face",
+   "kind": "data",
+   "topic": "face",
+   "of": 131,
+   "confidence": "low",
+   "reason": {
+    "fr": "nom de la fonction qui contient l'appel : « face »",
+    "en": "name of the function around the call: “face”"
+   }
+  },
+  {
+   "file": "tests/unit/test_find_dict.py",
+   "line": 131,
+   "endLine": 131,
+   "excerpt": "face_objs = DeepFace.extract_faces(img_path)",
+   "rule": "deepface",
+   "kind": "face",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 131,
+   "clientLine": 131,
+   "reason": {
+    "fr": "traitement de visages (deepface.DeepFace.extract_faces)",
+    "en": "processing of faces (deepface.DeepFace.extract_faces)"
+   }
+  },
+  {
+   "file": "tests/unit/test_find_dict.py",
+   "line": 132,
+   "endLine": 132,
+   "excerpt": "img = face_objs[0][\"face\"]",
+   "rule": "data-face",
+   "kind": "data",
+   "topic": "face",
+   "of": 133,
+   "confidence": "medium",
+   "reason": {
+    "fr": "variable dont le nom contient « face »",
+    "en": "variable whose name contains “face”"
+   }
+  },
+  {
+   "file": "tests/unit/test_find_dict.py",
+   "line": 133,
+   "endLine": 135,
+   "excerpt": "results = DeepFace.find(",
+   "rule": "deepface",
+   "kind": "face",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 134,
+   "clientLine": 133,
+   "reason": {
+    "fr": "traitement de visages (deepface.DeepFace.find)",
+    "en": "processing of faces (deepface.DeepFace.find)"
+   }
+  },
+  {
+   "file": "tests/unit/test_find_dict.py",
+   "line": 143,
+   "endLine": 143,
+   "excerpt": "if face[\"identity\"] == img_path:",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 133,
+   "confidence": "medium",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_find_dict.py",
+   "line": 145,
+   "endLine": 145,
+   "excerpt": "assert face[\"distance\"] < threshold",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 133,
+   "confidence": "high",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_find_dict.py",
+   "line": 159,
+   "endLine": 159,
+   "excerpt": "results = DeepFace.find(img_path=img_path, db_path=\"dataset\", silent=True, return_type=\"dict\")",
+   "rule": "deepface",
+   "kind": "face",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 159,
+   "clientLine": 159,
+   "reason": {
+    "fr": "traitement de visages (deepface.DeepFace.find)",
+    "en": "processing of faces (deepface.DeepFace.find)"
+   }
+  },
+  {
+   "file": "tests/unit/test_find_dict.py",
+   "line": 163,
+   "endLine": 163,
+   "excerpt": "assert not any(face[\"identity\"] == \"dataset/img47.jpg\" for face in result)",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 159,
+   "confidence": "medium",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_find_dict.py",
+   "line": 183,
+   "endLine": 189,
+   "excerpt": "dfs = DeepFace.find(",
+   "rule": "deepface",
+   "kind": "face",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 183,
+   "clientLine": 183,
+   "reason": {
+    "fr": "traitement de visages (deepface.DeepFace.find)",
+    "en": "processing of faces (deepface.DeepFace.find)"
+   }
+  },
+  {
+   "file": "tests/unit/test_find_dict.py",
+   "line": 197,
+   "endLine": 197,
+   "excerpt": "assert \"distance\" in item",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 183,
+   "confidence": "medium",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_find_dict.py",
+   "line": 198,
+   "endLine": 198,
+   "excerpt": "assert \"identity\" in item",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 183,
+   "confidence": "medium",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_find_dict.py",
+   "line": 209,
+   "endLine": 214,
+   "excerpt": "DeepFace.find(",
+   "rule": "deepface",
+   "kind": "face",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 209,
+   "clientLine": 209,
+   "reason": {
+    "fr": "traitement de visages (deepface.DeepFace.find)",
+    "en": "processing of faces (deepface.DeepFace.find)"
+   }
+  },
+  {
+   "file": "tests/unit/test_find_dict.py",
+   "line": 225,
+   "endLine": 225,
+   "excerpt": "DeepFace.find(img_path=img_path, db_path=\"dataset\", silent=True, return_type=\"numpy\")",
+   "rule": "deepface",
+   "kind": "face",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 225,
+   "clientLine": 225,
+   "reason": {
+    "fr": "traitement de visages (deepface.DeepFace.find)",
+    "en": "processing of faces (deepface.DeepFace.find)"
+   }
+  },
+  {
+   "file": "tests/unit/test_find.py",
+   "line": 24,
+   "endLine": 24,
+   "excerpt": "dfs = DeepFace.find(img_path=img_path, db_path=\"dataset\", silent=True)",
+   "rule": "deepface",
+   "kind": "face",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 24,
+   "clientLine": 24,
+   "reason": {
+    "fr": "traitement de visages (deepface.DeepFace.find)",
+    "en": "processing of faces (deepface.DeepFace.find)"
+   }
+  },
+  {
+   "file": "tests/unit/test_find.py",
+   "line": 30,
+   "endLine": 30,
+   "excerpt": "identity_df = df[df[\"identity\"] == img_path]",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 24,
+   "confidence": "medium",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_find.py",
+   "line": 31,
+   "endLine": 31,
+   "excerpt": "assert identity_df.shape[0] > 0",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 24,
+   "confidence": "high",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_find.py",
+   "line": 34,
+   "endLine": 34,
+   "excerpt": "assert identity_df[\"distance\"].values[0] <= threshold",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 24,
+   "confidence": "high",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_find.py",
+   "line": 37,
+   "endLine": 37,
+   "excerpt": "logger.debug(df.head())",
+   "rule": "log",
+   "kind": "log",
+   "of": 24,
+   "confidence": "medium",
+   "reason": {
+    "fr": "une entrée ou une sortie du modèle est écrite dans un journal",
+    "en": "an input or an output of the model is written to a log"
+   }
+  },
+  {
+   "file": "tests/unit/test_find.py",
+   "line": 38,
+   "endLine": 38,
+   "excerpt": "assert df.shape[0] > 0",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 24,
+   "confidence": "high",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_find.py",
+   "line": 40,
+   "endLine": 40,
+   "excerpt": "assert \"confidence\" in df.columns",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 24,
+   "confidence": "medium",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_find.py",
+   "line": 42,
+   "endLine": 42,
+   "excerpt": "assert df[\"confidence\"].max() <= 100",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 24,
+   "confidence": "high",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_find.py",
+   "line": 43,
+   "endLine": 43,
+   "excerpt": "assert df[\"confidence\"].min() >= 0",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 24,
+   "confidence": "high",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_find.py",
+   "line": 45,
+   "endLine": 45,
+   "excerpt": "assert df[\"confidence\"].max() <= 100",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 24,
+   "confidence": "high",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_find.py",
+   "line": 46,
+   "endLine": 46,
+   "excerpt": "assert df[\"confidence\"].min() >= 51",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 24,
+   "confidence": "high",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_find.py",
+   "line": 54,
+   "endLine": 54,
+   "excerpt": "dfs = DeepFace.find(img1, db_path=\"dataset\", silent=True)",
+   "rule": "deepface",
+   "kind": "face",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 54,
+   "clientLine": 54,
+   "reason": {
+    "fr": "traitement de visages (deepface.DeepFace.find)",
+    "en": "processing of faces (deepface.DeepFace.find)"
+   }
+  },
+  {
+   "file": "tests/unit/test_find.py",
+   "line": 60,
+   "endLine": 60,
+   "excerpt": "identity_df = df[df[\"identity\"] == img_path]",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 54,
+   "confidence": "medium",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_find.py",
+   "line": 61,
+   "endLine": 61,
+   "excerpt": "assert identity_df.shape[0] > 0",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 54,
+   "confidence": "high",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_find.py",
+   "line": 64,
+   "endLine": 64,
+   "excerpt": "assert identity_df[\"distance\"].values[0] < threshold",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 54,
+   "confidence": "high",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_find.py",
+   "line": 67,
+   "endLine": 67,
+   "excerpt": "logger.debug(df.head())",
+   "rule": "log",
+   "kind": "log",
+   "of": 54,
+   "confidence": "medium",
+   "reason": {
+    "fr": "une entrée ou une sortie du modèle est écrite dans un journal",
+    "en": "an input or an output of the model is written to a log"
+   }
+  },
+  {
+   "file": "tests/unit/test_find.py",
+   "line": 68,
+   "endLine": 68,
+   "excerpt": "assert df.shape[0] > 0",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 54,
+   "confidence": "high",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_find.py",
+   "line": 73,
+   "endLine": 73,
+   "excerpt": "def test_find_with_extracted_faces():",
+   "rule": "data-face",
+   "kind": "data",
+   "topic": "face",
+   "of": 75,
+   "confidence": "low",
+   "reason": {
+    "fr": "nom de la fonction qui contient l'appel : « face »",
+    "en": "name of the function around the call: “face”"
+   }
+  },
+  {
+   "file": "tests/unit/test_find.py",
+   "line": 75,
+   "endLine": 75,
+   "excerpt": "face_objs = DeepFace.extract_faces(img_path)",
+   "rule": "deepface",
+   "kind": "face",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 75,
+   "clientLine": 75,
+   "reason": {
+    "fr": "traitement de visages (deepface.DeepFace.extract_faces)",
+    "en": "processing of faces (deepface.DeepFace.extract_faces)"
+   }
+  },
+  {
+   "file": "tests/unit/test_find.py",
+   "line": 76,
+   "endLine": 76,
+   "excerpt": "img = face_objs[0][\"face\"]",
+   "rule": "data-face",
+   "kind": "data",
+   "topic": "face",
+   "of": 77,
+   "confidence": "medium",
+   "reason": {
+    "fr": "variable dont le nom contient « face »",
+    "en": "variable whose name contains “face”"
+   }
+  },
+  {
+   "file": "tests/unit/test_find.py",
+   "line": 77,
+   "endLine": 77,
+   "excerpt": "dfs = DeepFace.find(img, db_path=\"dataset\", detector_backend=\"skip\", silent=True)",
+   "rule": "deepface",
+   "kind": "face",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 77,
+   "clientLine": 77,
+   "reason": {
+    "fr": "traitement de visages (deepface.DeepFace.find)",
+    "en": "processing of faces (deepface.DeepFace.find)"
+   }
+  },
+  {
+   "file": "tests/unit/test_find.py",
+   "line": 83,
+   "endLine": 83,
+   "excerpt": "identity_df = df[df[\"identity\"] == img_path]",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 77,
+   "confidence": "medium",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_find.py",
+   "line": 84,
+   "endLine": 84,
+   "excerpt": "assert identity_df.shape[0] > 0",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 77,
+   "confidence": "high",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_find.py",
+   "line": 87,
+   "endLine": 87,
+   "excerpt": "assert identity_df[\"distance\"].values[0] < threshold",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 77,
+   "confidence": "high",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_find.py",
+   "line": 90,
+   "endLine": 90,
+   "excerpt": "logger.debug(df.head())",
+   "rule": "log",
+   "kind": "log",
+   "of": 77,
+   "confidence": "medium",
+   "reason": {
+    "fr": "une entrée ou une sortie du modèle est écrite dans un journal",
+    "en": "an input or an output of the model is written to a log"
+   }
+  },
+  {
+   "file": "tests/unit/test_find.py",
+   "line": 91,
+   "endLine": 91,
+   "excerpt": "assert df.shape[0] > 0",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 77,
+   "confidence": "high",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_find.py",
+   "line": 100,
+   "endLine": 100,
+   "excerpt": "dfs = DeepFace.find(img_path=img_path, db_path=\"dataset\", silent=True)",
+   "rule": "deepface",
+   "kind": "face",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 100,
+   "clientLine": 100,
+   "reason": {
+    "fr": "traitement de visages (deepface.DeepFace.find)",
+    "en": "processing of faces (deepface.DeepFace.find)"
+   }
+  },
+  {
+   "file": "tests/unit/test_find.py",
+   "line": 105,
+   "endLine": 105,
+   "excerpt": "assert df[df[\"identity\"] == \"dataset/img47.jpg\"].shape[0] == 0",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 100,
+   "confidence": "medium",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_find.py",
+   "line": 151,
+   "endLine": 151,
+   "excerpt": "dfs = DeepFace.find(img_path=img_path, db_path=\"dataset\", silent=True, refresh_database=False)",
+   "rule": "deepface",
+   "kind": "face",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 151,
+   "clientLine": 151,
+   "reason": {
+    "fr": "traitement de visages (deepface.DeepFace.find)",
+    "en": "processing of faces (deepface.DeepFace.find)"
+   }
+  },
+  {
+   "file": "tests/unit/test_find.py",
+   "line": 168,
+   "endLine": 168,
+   "excerpt": "identity_df = df[df[\"identity\"] == img_path]",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 151,
+   "confidence": "medium",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_find.py",
+   "line": 169,
+   "endLine": 169,
+   "excerpt": "assert identity_df.shape[0] > 0",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 151,
+   "confidence": "high",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_find.py",
+   "line": 172,
+   "endLine": 172,
+   "excerpt": "assert identity_df[\"distance\"].values[0] < threshold",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 151,
+   "confidence": "high",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_find.py",
+   "line": 175,
+   "endLine": 175,
+   "excerpt": "logger.debug(df.head())",
+   "rule": "log",
+   "kind": "log",
+   "of": 151,
+   "confidence": "medium",
+   "reason": {
+    "fr": "une entrée ou une sortie du modèle est écrite dans un journal",
+    "en": "an input or an output of the model is written to a log"
+   }
+  },
+  {
+   "file": "tests/unit/test_find.py",
+   "line": 176,
+   "endLine": 176,
+   "excerpt": "assert df.shape[0] > 0",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 151,
+   "confidence": "high",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_find.py",
+   "line": 182,
+   "endLine": 184,
+   "excerpt": "dfs = DeepFace.find(",
+   "rule": "deepface",
+   "kind": "face",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 182,
+   "clientLine": 182,
+   "reason": {
+    "fr": "traitement de visages (deepface.DeepFace.find)",
+    "en": "processing of faces (deepface.DeepFace.find)"
+   }
+  },
+  {
+   "file": "tests/unit/test_find.py",
+   "line": 188,
+   "endLine": 188,
+   "excerpt": "assert df[df[\"identity\"] == \"dataset/img47.jpg\"].shape[0] == 0",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 182,
+   "confidence": "medium",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_find.py",
+   "line": 198,
+   "endLine": 198,
+   "excerpt": "DeepFace.find(img_path=img_path, db_path=\"dataset\", distance_metric=cosine_similarity)",
+   "rule": "deepface",
+   "kind": "face",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 198,
+   "clientLine": 198,
+   "reason": {
+    "fr": "traitement de visages (deepface.DeepFace.find)",
+    "en": "processing of faces (deepface.DeepFace.find)"
+   }
+  },
+  {
+   "file": "tests/unit/test_find.py",
+   "line": 216,
+   "endLine": 216,
+   "excerpt": "os.path.join(\"dataset\", \"selfie-many-people.jpg\"),",
+   "rule": "data-face",
+   "kind": "data",
+   "topic": "face",
+   "of": 224,
+   "confidence": "medium",
+   "reason": {
+    "fr": "mot « selfie » dans le texte envoyé",
+    "en": "word “selfie” in the text sent"
+   }
+  },
+  {
+   "file": "tests/unit/test_find.py",
+   "line": 224,
+   "endLine": 230,
+   "excerpt": "dfs = DeepFace.find(",
+   "rule": "deepface",
+   "kind": "face",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 224,
+   "clientLine": 224,
+   "reason": {
+    "fr": "traitement de visages (deepface.DeepFace.find)",
+    "en": "processing of faces (deepface.DeepFace.find)"
+   }
+  },
+  {
+   "file": "tests/unit/test_find.py",
+   "line": 236,
+   "endLine": 236,
+   "excerpt": "assert df.shape[0] <= k",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 224,
+   "confidence": "high",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_find.py",
+   "line": 241,
+   "endLine": 241,
+   "excerpt": "assert verify_df.shape[0] > 0",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 224,
+   "confidence": "high",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_find.py",
+   "line": 242,
+   "endLine": 242,
+   "excerpt": "assert verify_df[\"distance\"].max() <= verification_threshold",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 224,
+   "confidence": "high",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_find.py",
+   "line": 244,
+   "endLine": 244,
+   "excerpt": "assert similar_df.shape[0] > 0",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 224,
+   "confidence": "high",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_find.py",
+   "line": 245,
+   "endLine": 245,
+   "excerpt": "assert similar_df[\"distance\"].min() > verification_threshold",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 224,
+   "confidence": "high",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_output_normalization.py",
+   "line": 11,
+   "endLine": 15,
+   "excerpt": "results = DeepFace.represent(",
+   "rule": "deepface",
+   "kind": "face",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 11,
+   "clientLine": 11,
+   "reason": {
+    "fr": "traitement de visages (deepface.DeepFace.represent)",
+    "en": "processing of faces (deepface.DeepFace.represent)"
+   }
+  },
+  {
+   "file": "tests/unit/test_output_normalization.py",
+   "line": 21,
+   "endLine": 21,
+   "excerpt": "assert any(x < 0.0 or x > 1.0 for x in embedding)  # not normalized",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 11,
+   "confidence": "high",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_output_normalization.py",
+   "line": 23,
+   "endLine": 27,
+   "excerpt": "results = DeepFace.represent(",
+   "rule": "deepface",
+   "kind": "face",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 23,
+   "clientLine": 23,
+   "reason": {
+    "fr": "traitement de visages (deepface.DeepFace.represent)",
+    "en": "processing of faces (deepface.DeepFace.represent)"
+   }
+  },
+  {
+   "file": "tests/unit/test_output_normalization.py",
+   "line": 30,
+   "endLine": 30,
+   "excerpt": "assert all(x >= 0.0 and x <= 1.0 for x in embedding)  # normalized",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 11,
+   "confidence": "high",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_output_normalization.py",
+   "line": 34,
+   "endLine": 38,
+   "excerpt": "results = DeepFace.represent(",
+   "rule": "deepface",
+   "kind": "face",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 34,
+   "clientLine": 34,
+   "reason": {
+    "fr": "traitement de visages (deepface.DeepFace.represent)",
+    "en": "processing of faces (deepface.DeepFace.represent)"
+   }
+  },
+  {
+   "file": "tests/unit/test_output_normalization.py",
+   "line": 47,
+   "endLine": 47,
+   "excerpt": "assert all(x >= 0.0 and x <= 1.0 for x in embedding)  # normalized",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 34,
+   "confidence": "high",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_output_normalization.py",
+   "line": 51,
+   "endLine": 55,
+   "excerpt": "results = DeepFace.represent(",
+   "rule": "deepface",
+   "kind": "face",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 51,
+   "clientLine": 51,
+   "reason": {
+    "fr": "traitement de visages (deepface.DeepFace.represent)",
+    "en": "processing of faces (deepface.DeepFace.represent)"
+   }
+  },
+  {
+   "file": "tests/unit/test_output_normalization.py",
+   "line": 60,
+   "endLine": 60,
+   "excerpt": "add_val = dim_max - max(embedding) + 0.2",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 51,
+   "confidence": "high",
+   "reason": {
+    "fr": "la sortie du modèle sert à classer",
+    "en": "the output of the model is used to rank"
+   }
+  },
+  {
+   "file": "tests/unit/test_output_normalization.py",
+   "line": 61,
+   "endLine": 61,
+   "excerpt": "sub_val = abs(dim_min) - abs(min(embedding)) + 0.2",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 51,
+   "confidence": "high",
+   "reason": {
+    "fr": "la sortie du modèle sert à classer",
+    "en": "the output of the model is used to rank"
+   }
+  },
+  {
+   "file": "tests/unit/test_output_normalization.py",
+   "line": 63,
+   "endLine": 63,
+   "excerpt": "shifted_embedding = [x + add_val if x > 0 else x - sub_val for x in embedding]",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 51,
+   "confidence": "high",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_output_normalization.py",
+   "line": 65,
+   "endLine": 65,
+   "excerpt": "assert any(x < 0.0 or x > 1.0 for x in shifted_embedding)  # not normalized",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 51,
+   "confidence": "high",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_output_normalization.py",
+   "line": 66,
+   "endLine": 66,
+   "excerpt": "assert all(x >= 0.0 and x <= 1.0 for x in normalized_embedding)  # normalized",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 51,
+   "confidence": "high",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_output_normalization.py",
+   "line": 70,
+   "endLine": 74,
+   "excerpt": "results = DeepFace.represent(",
+   "rule": "deepface",
+   "kind": "face",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 70,
+   "clientLine": 70,
+   "reason": {
+    "fr": "traitement de visages (deepface.DeepFace.represent)",
+    "en": "processing of faces (deepface.DeepFace.represent)"
+   }
+  },
+  {
+   "file": "tests/unit/test_output_normalization.py",
+   "line": 79,
+   "endLine": 83,
+   "excerpt": "results = DeepFace.represent(",
+   "rule": "deepface",
+   "kind": "face",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 79,
+   "clientLine": 79,
+   "reason": {
+    "fr": "traitement de visages (deepface.DeepFace.represent)",
+    "en": "processing of faces (deepface.DeepFace.represent)"
+   }
+  },
+  {
+   "file": "tests/unit/test_represent_batch_shape.py",
+   "line": 16,
+   "endLine": 16,
+   "excerpt": "results = DeepFace.represent(source, **options)",
+   "rule": "deepface",
+   "kind": "face",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 16,
+   "clientLine": 16,
+   "reason": {
+    "fr": "traitement de visages (deepface.DeepFace.represent)",
+    "en": "processing of faces (deepface.DeepFace.represent)"
+   }
+  },
+  {
+   "file": "tests/unit/test_represent_batch_shape.py",
+   "line": 22,
+   "endLine": 22,
+   "excerpt": "expected = DeepFace.represent(image, **options)",
+   "rule": "deepface",
+   "kind": "face",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 22,
+   "clientLine": 22,
+   "reason": {
+    "fr": "traitement de visages (deepface.DeepFace.represent)",
+    "en": "processing of faces (deepface.DeepFace.represent)"
+   }
+  },
+  {
+   "file": "tests/unit/test_represent_batch_shape.py",
+   "line": 24,
+   "endLine": 24,
+   "excerpt": "assert faces[0][\"facial_area\"] == expected[0][\"facial_area\"]",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 16,
+   "confidence": "medium",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_represent_batch_shape.py",
+   "line": 30,
+   "endLine": 30,
+   "excerpt": "results = DeepFace.represent(image, model_name=\"SFace\", detector_backend=\"skip\")",
+   "rule": "deepface",
+   "kind": "face",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 30,
+   "clientLine": 30,
+   "reason": {
+    "fr": "traitement de visages (deepface.DeepFace.represent)",
+    "en": "processing of faces (deepface.DeepFace.represent)"
+   }
+  },
+  {
+   "file": "tests/unit/test_represent_input_lifetime.py",
+   "line": 63,
+   "endLine": 68,
+   "excerpt": "results = DeepFace.represent(",
+   "rule": "deepface",
+   "kind": "face",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 64,
+   "clientLine": 63,
+   "reason": {
+    "fr": "traitement de visages (deepface.DeepFace.represent)",
+    "en": "processing of faces (deepface.DeepFace.represent)"
+   }
+  },
+  {
+   "file": "tests/unit/test_represent_input_lifetime.py",
+   "line": 67,
+   "endLine": 67,
+   "excerpt": "return_face=return_face,",
+   "rule": "data-face",
+   "kind": "data",
+   "topic": "face",
+   "of": 63,
+   "confidence": "medium",
+   "reason": {
+    "fr": "variable dont le nom contient « face »",
+    "en": "variable whose name contains “face”"
+   }
+  },
+  {
+   "file": "tests/unit/test_represent_input_lifetime.py",
+   "line": 74,
+   "endLine": 74,
+   "excerpt": "assert face[\"embedding\"] == expected_embeddings[index]",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 63,
+   "confidence": "medium",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_represent_input_lifetime.py",
+   "line": 75,
+   "endLine": 75,
+   "excerpt": "assert face[\"facial_area\"] == {\"x\": 0, \"y\": 0, \"w\": 12, \"h\": 8}",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 63,
+   "confidence": "medium",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_represent_input_lifetime.py",
+   "line": 76,
+   "endLine": 76,
+   "excerpt": "assert face[\"face_confidence\"] == 0",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 63,
+   "confidence": "medium",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_represent_input_lifetime.py",
+   "line": 123,
+   "endLine": 123,
+   "excerpt": "results = DeepFace.represent(images, model_name=\"DeepID\", detector_backend=\"skip\")",
+   "rule": "deepface",
+   "kind": "face",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 123,
+   "clientLine": 123,
+   "reason": {
+    "fr": "traitement de visages (deepface.DeepFace.represent)",
+    "en": "processing of faces (deepface.DeepFace.represent)"
+   }
+  },
+  {
+   "file": "tests/unit/test_represent_skip_antispoof.py",
+   "line": 73,
+   "endLine": 73,
+   "excerpt": "DeepFace.represent(source, detector_backend=\"skip\", anti_spoofing=True)",
+   "rule": "deepface",
+   "kind": "face",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 73,
+   "clientLine": 73,
+   "reason": {
+    "fr": "traitement de visages (deepface.DeepFace.represent)",
+    "en": "processing of faces (deepface.DeepFace.represent)"
+   }
+  },
+  {
+   "file": "tests/unit/test_represent_skip_antispoof.py",
+   "line": 81,
+   "endLine": 81,
+   "excerpt": "def test_real_skipped_faces_keep_pixels_embeddings_and_metadata(",
+   "rule": "data-face",
+   "kind": "data",
+   "topic": "face",
+   "of": 91,
+   "confidence": "low",
+   "reason": {
+    "fr": "nom de la fonction qui contient l'appel : « face »",
+    "en": "name of the function around the call: “face”"
+   }
+  },
+  {
+   "file": "tests/unit/test_represent_skip_antispoof.py",
+   "line": 91,
+   "endLine": 91,
+   "excerpt": "expected = DeepFace.represent(source, detector_backend=\"skip\", return_face=True)",
+   "rule": "deepface",
+   "kind": "face",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 91,
+   "clientLine": 91,
+   "reason": {
+    "fr": "traitement de visages (deepface.DeepFace.represent)",
+    "en": "processing of faces (deepface.DeepFace.represent)"
+   }
+  },
+  {
+   "file": "tests/unit/test_represent_skip_antispoof.py",
+   "line": 96,
+   "endLine": 98,
+   "excerpt": "actual = DeepFace.represent(",
+   "rule": "deepface",
+   "kind": "face",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 97,
+   "clientLine": 96,
+   "reason": {
+    "fr": "traitement de visages (deepface.DeepFace.represent)",
+    "en": "processing of faces (deepface.DeepFace.represent)"
+   }
+  },
+  {
+   "file": "tests/unit/test_represent_skip_antispoof.py",
+   "line": 121,
+   "endLine": 121,
+   "excerpt": "assert actual_face.keys() == expected_face.keys()",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 96,
+   "confidence": "medium",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_represent_skip_antispoof.py",
+   "line": 122,
+   "endLine": 122,
+   "excerpt": "assert actual_face[\"facial_area\"] == {\"x\": 0, \"y\": 0, \"w\": 12, \"h\": 8}",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 96,
+   "confidence": "medium",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_represent_skip_antispoof.py",
+   "line": 123,
+   "endLine": 123,
+   "excerpt": "assert actual_face[\"face_confidence\"] == expected_face[\"face_confidence\"] == 0",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 96,
+   "confidence": "medium",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_represent_skip_antispoof.py",
+   "line": 124,
+   "endLine": 124,
+   "excerpt": "assert actual_face[\"embedding\"] == expected_face[\"embedding\"]",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 96,
+   "confidence": "medium",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_represent_skip_antispoof.py",
+   "line": 134,
+   "endLine": 134,
+   "excerpt": "result = DeepFace.represent(_image(), detector_backend=\"skip\", **options)",
+   "rule": "deepface",
+   "kind": "face",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 134,
+   "clientLine": 134,
+   "reason": {
+    "fr": "traitement de visages (deepface.DeepFace.represent)",
+    "en": "processing of faces (deepface.DeepFace.represent)"
+   }
+  },
+  {
+   "file": "tests/unit/test_represent_skip_antispoof.py",
+   "line": 150,
+   "endLine": 154,
+   "excerpt": "DeepFace.represent(",
+   "rule": "deepface",
+   "kind": "face",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 151,
+   "clientLine": 150,
+   "reason": {
+    "fr": "traitement de visages (deepface.DeepFace.represent)",
+    "en": "processing of faces (deepface.DeepFace.represent)"
+   }
+  },
+  {
+   "file": "tests/unit/test_represent_skip_antispoof.py",
+   "line": 161,
+   "endLine": 161,
+   "excerpt": "def test_extract_faces_still_reports_one_skipped_face_verdict(models, is_real):",
+   "rule": "data-face",
+   "kind": "data",
+   "topic": "face",
+   "of": 165,
+   "confidence": "low",
+   "reason": {
+    "fr": "nom de la fonction qui contient l'appel : « face »",
+    "en": "name of the function around the call: “face”"
+   }
+  },
+  {
+   "file": "tests/unit/test_represent_skip_antispoof.py",
+   "line": 165,
+   "endLine": 167,
+   "excerpt": "result = DeepFace.extract_faces(",
+   "rule": "deepface",
+   "kind": "face",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 166,
+   "clientLine": 165,
+   "reason": {
+    "fr": "traitement de visages (deepface.DeepFace.extract_faces)",
+    "en": "processing of faces (deepface.DeepFace.extract_faces)"
+   }
+  },
+  {
+   "file": "tests/unit/test_represent_skip_antispoof.py",
+   "line": 182,
+   "endLine": 184,
+   "excerpt": "result = DeepFace.verify(",
+   "rule": "deepface",
+   "kind": "face",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 183,
+   "clientLine": 182,
+   "reason": {
+    "fr": "traitement de visages (deepface.DeepFace.verify)",
+    "en": "processing of faces (deepface.DeepFace.verify)"
+   }
+  },
+  {
+   "file": "tests/unit/test_represent_skip_antispoof.py",
+   "line": 192,
+   "endLine": 194,
+   "excerpt": "DeepFace.verify(",
+   "rule": "deepface",
+   "kind": "face",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 193,
+   "clientLine": 192,
+   "reason": {
+    "fr": "traitement de visages (deepface.DeepFace.verify)",
+    "en": "processing of faces (deepface.DeepFace.verify)"
+   }
+  },
+  {
+   "file": "tests/unit/test_represent_skip_region.py",
+   "line": 22,
+   "endLine": 22,
+   "excerpt": "result = DeepFace.represent(source, model_name=\"SFace\", detector_backend=\"skip\")[0]",
+   "rule": "deepface",
+   "kind": "face",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 22,
+   "clientLine": 22,
+   "reason": {
+    "fr": "traitement de visages (deepface.DeepFace.represent)",
+    "en": "processing of faces (deepface.DeepFace.represent)"
+   }
+  },
+  {
+   "file": "tests/unit/test_represent_skip_region.py",
+   "line": 23,
+   "endLine": 23,
+   "excerpt": "extracted = DeepFace.extract_faces(source, detector_backend=\"skip\")[0]",
+   "rule": "deepface",
+   "kind": "face",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 23,
+   "clientLine": 23,
+   "reason": {
+    "fr": "traitement de visages (deepface.DeepFace.extract_faces)",
+    "en": "processing of faces (deepface.DeepFace.extract_faces)"
+   }
+  },
+  {
+   "file": "tests/unit/test_represent_skip_region.py",
+   "line": 26,
+   "endLine": 26,
+   "excerpt": "assert result[\"facial_area\"] == expected",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 22,
+   "confidence": "medium",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_represent_skip_region.py",
+   "line": 27,
+   "endLine": 27,
+   "excerpt": "assert {key: extracted[\"facial_area\"][key] for key in expected} == expected",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 23,
+   "confidence": "medium",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_represent.py",
+   "line": 17,
+   "endLine": 17,
+   "excerpt": "embedding_objs = DeepFace.represent(img_path)",
+   "rule": "deepface",
+   "kind": "face",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 17,
+   "clientLine": 17,
+   "reason": {
+    "fr": "traitement de visages (deepface.DeepFace.represent)",
+    "en": "processing of faces (deepface.DeepFace.represent)"
+   }
+  },
+  {
+   "file": "tests/unit/test_represent.py",
+   "line": 25,
+   "endLine": 25,
+   "excerpt": "logger.debug(f\"Function returned {len(embedding)} dimensional vector\")",
+   "rule": "log",
+   "kind": "log",
+   "of": 17,
+   "confidence": "medium",
+   "reason": {
+    "fr": "une entrée ou une sortie du modèle est écrite dans un journal",
+    "en": "an input or an output of the model is written to a log"
+   }
+  },
+  {
+   "file": "tests/unit/test_represent.py",
+   "line": 32,
+   "endLine": 32,
+   "excerpt": "default_embedding_objs = DeepFace.represent(img_path)",
+   "rule": "deepface",
+   "kind": "face",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 32,
+   "clientLine": 32,
+   "reason": {
+    "fr": "traitement de visages (deepface.DeepFace.represent)",
+    "en": "processing of faces (deepface.DeepFace.represent)"
+   }
+  },
+  {
+   "file": "tests/unit/test_represent.py",
+   "line": 33,
+   "endLine": 33,
+   "excerpt": "io_embedding_objs = DeepFace.represent(open(img_path, \"rb\"))",
+   "rule": "deepface",
+   "kind": "face",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 33,
+   "clientLine": 33,
+   "reason": {
+    "fr": "traitement de visages (deepface.DeepFace.represent)",
+    "en": "processing of faces (deepface.DeepFace.represent)"
+   }
+  },
+  {
+   "file": "tests/unit/test_represent.py",
+   "line": 34,
+   "endLine": 34,
+   "excerpt": "assert default_embedding_objs == io_embedding_objs",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 32,
+   "confidence": "medium",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_represent.py",
+   "line": 39,
+   "endLine": 39,
+   "excerpt": "no_seek_io_embedding_objs = DeepFace.represent(io_obj)",
+   "rule": "deepface",
+   "kind": "face",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 39,
+   "clientLine": 39,
+   "reason": {
+    "fr": "traitement de visages (deepface.DeepFace.represent)",
+    "en": "processing of faces (deepface.DeepFace.represent)"
+   }
+  },
+  {
+   "file": "tests/unit/test_represent.py",
+   "line": 40,
+   "endLine": 40,
+   "excerpt": "assert default_embedding_objs == no_seek_io_embedding_objs",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 32,
+   "confidence": "medium",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_represent.py",
+   "line": 44,
+   "endLine": 44,
+   "excerpt": "DeepFace.represent(io.BytesIO(open(r\"../../requirements_base.txt\", \"rb\").read()))",
+   "rule": "deepface",
+   "kind": "face",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 44,
+   "clientLine": 44,
+   "reason": {
+    "fr": "traitement de visages (deepface.DeepFace.represent)",
+    "en": "processing of faces (deepface.DeepFace.represent)"
+   }
+  },
+  {
+   "file": "tests/unit/test_represent.py",
+   "line": 51,
+   "endLine": 51,
+   "excerpt": "img_objs = DeepFace.represent(img_path=face_img, detector_backend=\"skip\")",
+   "rule": "deepface",
+   "kind": "face",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 51,
+   "clientLine": 51,
+   "reason": {
+    "fr": "traitement de visages (deepface.DeepFace.represent)",
+    "en": "processing of faces (deepface.DeepFace.represent)"
+   }
+  },
+  {
+   "file": "tests/unit/test_represent.py",
+   "line": 51,
+   "endLine": 51,
+   "excerpt": "img_objs = DeepFace.represent(img_path=face_img, detector_backend=\"skip\")",
+   "rule": "data-face",
+   "kind": "data",
+   "topic": "face",
+   "of": 51,
+   "confidence": "medium",
+   "reason": {
+    "fr": "variable dont le nom contient « face »",
+    "en": "variable whose name contains “face”"
+   }
+  },
+  {
+   "file": "tests/unit/test_represent.py",
+   "line": 54,
+   "endLine": 54,
+   "excerpt": "assert \"embedding\" in img_obj.keys()",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 51,
+   "confidence": "medium",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_represent.py",
+   "line": 55,
+   "endLine": 55,
+   "excerpt": "assert \"facial_area\" in img_obj.keys()",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 51,
+   "confidence": "medium",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_represent.py",
+   "line": 57,
+   "endLine": 57,
+   "excerpt": "assert \"x\" in img_obj[\"facial_area\"].keys()",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 51,
+   "confidence": "medium",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_represent.py",
+   "line": 58,
+   "endLine": 58,
+   "excerpt": "assert \"y\" in img_obj[\"facial_area\"].keys()",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 51,
+   "confidence": "medium",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_represent.py",
+   "line": 59,
+   "endLine": 59,
+   "excerpt": "assert \"w\" in img_obj[\"facial_area\"].keys()",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 51,
+   "confidence": "medium",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_represent.py",
+   "line": 60,
+   "endLine": 60,
+   "excerpt": "assert \"h\" in img_obj[\"facial_area\"].keys()",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 51,
+   "confidence": "medium",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_represent.py",
+   "line": 61,
+   "endLine": 61,
+   "excerpt": "assert \"face_confidence\" in img_obj.keys()",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 51,
+   "confidence": "medium",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_represent.py",
+   "line": 67,
+   "endLine": 67,
+   "excerpt": "img = cv2.imread(face_img)",
+   "rule": "data-face",
+   "kind": "data",
+   "topic": "face",
+   "of": 68,
+   "confidence": "medium",
+   "reason": {
+    "fr": "variable dont le nom contient « face »",
+    "en": "variable whose name contains “face”"
+   }
+  },
+  {
+   "file": "tests/unit/test_represent.py",
+   "line": 68,
+   "endLine": 68,
+   "excerpt": "img_objs = DeepFace.represent(img_path=img)",
+   "rule": "deepface",
+   "kind": "face",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 68,
+   "clientLine": 68,
+   "reason": {
+    "fr": "traitement de visages (deepface.DeepFace.represent)",
+    "en": "processing of faces (deepface.DeepFace.represent)"
+   }
+  },
+  {
+   "file": "tests/unit/test_represent.py",
+   "line": 75,
+   "endLine": 75,
+   "excerpt": "assert \"embedding\" in img_obj.keys()",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 68,
+   "confidence": "medium",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_represent.py",
+   "line": 76,
+   "endLine": 76,
+   "excerpt": "assert \"facial_area\" in img_obj.keys()",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 68,
+   "confidence": "medium",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_represent.py",
+   "line": 78,
+   "endLine": 78,
+   "excerpt": "assert \"x\" in img_obj[\"facial_area\"].keys()",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 68,
+   "confidence": "medium",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_represent.py",
+   "line": 79,
+   "endLine": 79,
+   "excerpt": "assert \"y\" in img_obj[\"facial_area\"].keys()",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 68,
+   "confidence": "medium",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_represent.py",
+   "line": 80,
+   "endLine": 80,
+   "excerpt": "assert \"w\" in img_obj[\"facial_area\"].keys()",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 68,
+   "confidence": "medium",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_represent.py",
+   "line": 81,
+   "endLine": 81,
+   "excerpt": "assert \"h\" in img_obj[\"facial_area\"].keys()",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 68,
+   "confidence": "medium",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_represent.py",
+   "line": 82,
+   "endLine": 82,
+   "excerpt": "assert \"face_confidence\" in img_obj.keys()",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 68,
+   "confidence": "medium",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_represent.py",
+   "line": 88,
+   "endLine": 88,
+   "excerpt": "img = cv2.imread(face_img)",
+   "rule": "data-face",
+   "kind": "data",
+   "topic": "face",
+   "of": 89,
+   "confidence": "medium",
+   "reason": {
+    "fr": "variable dont le nom contient « face »",
+    "en": "variable whose name contains “face”"
+   }
+  },
+  {
+   "file": "tests/unit/test_represent.py",
+   "line": 89,
+   "endLine": 89,
+   "excerpt": "img_objs = DeepFace.represent(img_path=img, detector_backend=\"skip\")",
+   "rule": "deepface",
+   "kind": "face",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 89,
+   "clientLine": 89,
+   "reason": {
+    "fr": "traitement de visages (deepface.DeepFace.represent)",
+    "en": "processing of faces (deepface.DeepFace.represent)"
+   }
+  },
+  {
+   "file": "tests/unit/test_represent.py",
+   "line": 92,
+   "endLine": 92,
+   "excerpt": "assert \"embedding\" in img_obj.keys()",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 89,
+   "confidence": "medium",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_represent.py",
+   "line": 93,
+   "endLine": 93,
+   "excerpt": "assert \"facial_area\" in img_obj.keys()",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 89,
+   "confidence": "medium",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_represent.py",
+   "line": 95,
+   "endLine": 95,
+   "excerpt": "assert \"x\" in img_obj[\"facial_area\"].keys()",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 89,
+   "confidence": "medium",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_represent.py",
+   "line": 96,
+   "endLine": 96,
+   "excerpt": "assert \"y\" in img_obj[\"facial_area\"].keys()",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 89,
+   "confidence": "medium",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_represent.py",
+   "line": 97,
+   "endLine": 97,
+   "excerpt": "assert \"w\" in img_obj[\"facial_area\"].keys()",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 89,
+   "confidence": "medium",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_represent.py",
+   "line": 98,
+   "endLine": 98,
+   "excerpt": "assert \"h\" in img_obj[\"facial_area\"].keys()",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 89,
+   "confidence": "medium",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_represent.py",
+   "line": 99,
+   "endLine": 99,
+   "excerpt": "assert \"face_confidence\" in img_obj.keys()",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 89,
+   "confidence": "medium",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_represent.py",
+   "line": 103,
+   "endLine": 103,
+   "excerpt": "def test_max_faces():",
+   "rule": "data-face",
+   "kind": "data",
+   "topic": "face",
+   "of": 105,
+   "confidence": "low",
+   "reason": {
+    "fr": "nom de la fonction qui contient l'appel : « face »",
+    "en": "name of the function around the call: “face”"
+   }
+  },
+  {
+   "file": "tests/unit/test_represent.py",
+   "line": 105,
+   "endLine": 105,
+   "excerpt": "results = DeepFace.represent(img_path=\"dataset/couple.jpg\")",
+   "rule": "deepface",
+   "kind": "face",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 105,
+   "clientLine": 105,
+   "reason": {
+    "fr": "traitement de visages (deepface.DeepFace.represent)",
+    "en": "processing of faces (deepface.DeepFace.represent)"
+   }
+  },
+  {
+   "file": "tests/unit/test_represent.py",
+   "line": 110,
+   "endLine": 110,
+   "excerpt": "results = DeepFace.represent(img_path=\"dataset/couple.jpg\", max_faces=max_faces)",
+   "rule": "deepface",
+   "kind": "face",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 110,
+   "clientLine": 110,
+   "reason": {
+    "fr": "traitement de visages (deepface.DeepFace.represent)",
+    "en": "processing of faces (deepface.DeepFace.represent)"
+   }
+  },
+  {
+   "file": "tests/unit/test_represent.py",
+   "line": 110,
+   "endLine": 110,
+   "excerpt": "results = DeepFace.represent(img_path=\"dataset/couple.jpg\", max_faces=max_faces)",
+   "rule": "data-face",
+   "kind": "data",
+   "topic": "face",
+   "of": 110,
+   "confidence": "medium",
+   "reason": {
+    "fr": "variable dont le nom contient « face »",
+    "en": "variable whose name contains “face”"
+   }
+  },
+  {
+   "file": "tests/unit/test_represent.py",
+   "line": 116,
+   "endLine": 116,
+   "excerpt": "results_1 = DeepFace.represent(img_path=\"dataset/img1.jpg\")",
+   "rule": "deepface",
+   "kind": "face",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 116,
+   "clientLine": 116,
+   "reason": {
+    "fr": "traitement de visages (deepface.DeepFace.represent)",
+    "en": "processing of faces (deepface.DeepFace.represent)"
+   }
+  },
+  {
+   "file": "tests/unit/test_represent.py",
+   "line": 120,
+   "endLine": 120,
+   "excerpt": "faces = DeepFace.extract_faces(img_path=\"dataset/img1.jpg\", color_face=\"bgr\")",
+   "rule": "deepface",
+   "kind": "face",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 120,
+   "clientLine": 120,
+   "reason": {
+    "fr": "traitement de visages (deepface.DeepFace.extract_faces)",
+    "en": "processing of faces (deepface.DeepFace.extract_faces)"
+   }
+  },
+  {
+   "file": "tests/unit/test_represent.py",
+   "line": 124,
+   "endLine": 124,
+   "excerpt": "img = faces[0][\"face\"]",
+   "rule": "data-face",
+   "kind": "data",
+   "topic": "face",
+   "of": 125,
+   "confidence": "medium",
+   "reason": {
+    "fr": "variable dont le nom contient « face »",
+    "en": "variable whose name contains “face”"
+   }
+  },
+  {
+   "file": "tests/unit/test_represent.py",
+   "line": 125,
+   "endLine": 125,
+   "excerpt": "results_2 = DeepFace.represent(img_path=img, detector_backend=\"skip\")",
+   "rule": "deepface",
+   "kind": "face",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 125,
+   "clientLine": 125,
+   "reason": {
+    "fr": "traitement de visages (deepface.DeepFace.represent)",
+    "en": "processing of faces (deepface.DeepFace.represent)"
+   }
+  },
+  {
+   "file": "tests/unit/test_represent.py",
+   "line": 131,
+   "endLine": 131,
+   "excerpt": "assert embedding_1 == embedding_2",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 116,
+   "confidence": "medium",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_represent.py",
+   "line": 155,
+   "endLine": 155,
+   "excerpt": "batched_embedding_objs = DeepFace.represent(img_path=img_paths, model_name=model_name)",
+   "rule": "deepface",
+   "kind": "face",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 155,
+   "clientLine": 155,
+   "reason": {
+    "fr": "traitement de visages (deepface.DeepFace.represent)",
+    "en": "processing of faces (deepface.DeepFace.represent)"
+   }
+  },
+  {
+   "file": "tests/unit/test_represent.py",
+   "line": 177,
+   "endLine": 177,
+   "excerpt": "single_embedding_objs = DeepFace.represent(img_path=img_path, model_name=model_name)",
+   "rule": "deepface",
+   "kind": "face",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 177,
+   "clientLine": 177,
+   "reason": {
+    "fr": "traitement de visages (deepface.DeepFace.represent)",
+    "en": "processing of faces (deepface.DeepFace.represent)"
+   }
+  },
+  {
+   "file": "tests/unit/test_represent.py",
+   "line": 225,
+   "endLine": 225,
+   "excerpt": "batched_embedding_objs = DeepFace.represent(img_path=imgs, model_name=model_name)",
+   "rule": "deepface",
+   "kind": "face",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 225,
+   "clientLine": 225,
+   "reason": {
+    "fr": "traitement de visages (deepface.DeepFace.represent)",
+    "en": "processing of faces (deepface.DeepFace.represent)"
+   }
+  },
+  {
+   "file": "tests/unit/test_scrfd.py",
+   "line": 69,
+   "endLine": 69,
+   "excerpt": "face_objs = DeepFace.extract_faces(img_path=\"dataset/img1.jpg\", detector_backend=\"scrfd\")",
+   "rule": "deepface",
+   "kind": "face",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 69,
+   "clientLine": 69,
+   "reason": {
+    "fr": "traitement de visages (deepface.DeepFace.extract_faces)",
+    "en": "processing of faces (deepface.DeepFace.extract_faces)"
+   }
+  },
+  {
+   "file": "tests/unit/test_scrfd.py",
+   "line": 72,
+   "endLine": 72,
+   "excerpt": "assert facial_area[\"left_eye\"][0] > facial_area[\"right_eye\"][0]",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 69,
+   "confidence": "high",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_scrfd.py",
+   "line": 73,
+   "endLine": 73,
+   "excerpt": "assert face_objs[0][\"confidence\"] > 0.5",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 69,
+   "confidence": "high",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_thin_image_resize.py",
+   "line": 51,
+   "endLine": 51,
+   "excerpt": "results = DeepFace.represent(image, model_name=\"SFace\", detector_backend=\"skip\")",
+   "rule": "deepface",
+   "kind": "face",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 51,
+   "clientLine": 51,
+   "reason": {
+    "fr": "traitement de visages (deepface.DeepFace.represent)",
+    "en": "processing of faces (deepface.DeepFace.represent)"
+   }
+  },
+  {
+   "file": "tests/unit/test_verify.py",
+   "line": 42,
+   "endLine": 42,
+   "excerpt": "resp_obj = DeepFace.verify(img1, img2, model_name=model, distance_metric=metric)",
+   "rule": "deepface",
+   "kind": "face",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 42,
+   "clientLine": 42,
+   "reason": {
+    "fr": "traitement de visages (deepface.DeepFace.verify)",
+    "en": "processing of faces (deepface.DeepFace.verify)"
+   }
+  },
+  {
+   "file": "tests/unit/test_verify.py",
+   "line": 63,
+   "endLine": 67,
+   "excerpt": "logger.debug(",
+   "rule": "log",
+   "kind": "log",
+   "of": 42,
+   "confidence": "medium",
+   "reason": {
+    "fr": "une entrée ou une sortie du modèle est écrite dans un journal",
+    "en": "an input or an output of the model is written to a log"
+   }
+  },
+  {
+   "file": "tests/unit/test_verify.py",
+   "line": 77,
+   "endLine": 77,
+   "excerpt": "def test_different_face_detectors():",
+   "rule": "data-face",
+   "kind": "data",
+   "topic": "face",
+   "of": 79,
+   "confidence": "low",
+   "reason": {
+    "fr": "nom de la fonction qui contient l'appel : « face »",
+    "en": "name of the function around the call: “face”"
+   }
+  },
+  {
+   "file": "tests/unit/test_verify.py",
+   "line": 79,
+   "endLine": 79,
+   "excerpt": "res = DeepFace.verify(\"dataset/img1.jpg\", \"dataset/img2.jpg\", detector_backend=detector)",
+   "rule": "deepface",
+   "kind": "face",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 79,
+   "clientLine": 79,
+   "reason": {
+    "fr": "traitement de visages (deepface.DeepFace.verify)",
+    "en": "processing of faces (deepface.DeepFace.verify)"
+   }
+  },
+  {
+   "file": "tests/unit/test_verify.py",
+   "line": 81,
+   "endLine": 81,
+   "excerpt": "assert \"verified\" in res.keys()",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 79,
+   "confidence": "medium",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_verify.py",
+   "line": 82,
+   "endLine": 82,
+   "excerpt": "assert res[\"verified\"] in [True, False]",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 79,
+   "confidence": "medium",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_verify.py",
+   "line": 83,
+   "endLine": 83,
+   "excerpt": "assert \"distance\" in res.keys()",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 79,
+   "confidence": "medium",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_verify.py",
+   "line": 84,
+   "endLine": 84,
+   "excerpt": "assert \"threshold\" in res.keys()",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 79,
+   "confidence": "medium",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_verify.py",
+   "line": 85,
+   "endLine": 85,
+   "excerpt": "assert \"model\" in res.keys()",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 79,
+   "confidence": "medium",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_verify.py",
+   "line": 86,
+   "endLine": 86,
+   "excerpt": "assert \"detector_backend\" in res.keys()",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 79,
+   "confidence": "medium",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_verify.py",
+   "line": 87,
+   "endLine": 87,
+   "excerpt": "assert \"similarity_metric\" in res.keys()",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 79,
+   "confidence": "medium",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_verify.py",
+   "line": 88,
+   "endLine": 88,
+   "excerpt": "assert \"facial_areas\" in res.keys()",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 79,
+   "confidence": "medium",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_verify.py",
+   "line": 89,
+   "endLine": 89,
+   "excerpt": "assert \"img1\" in res[\"facial_areas\"].keys()",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 79,
+   "confidence": "medium",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_verify.py",
+   "line": 90,
+   "endLine": 90,
+   "excerpt": "assert \"img2\" in res[\"facial_areas\"].keys()",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 79,
+   "confidence": "medium",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_verify.py",
+   "line": 91,
+   "endLine": 91,
+   "excerpt": "assert \"x\" in res[\"facial_areas\"][\"img1\"].keys()",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 79,
+   "confidence": "medium",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_verify.py",
+   "line": 92,
+   "endLine": 92,
+   "excerpt": "assert \"y\" in res[\"facial_areas\"][\"img1\"].keys()",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 79,
+   "confidence": "medium",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_verify.py",
+   "line": 93,
+   "endLine": 93,
+   "excerpt": "assert \"w\" in res[\"facial_areas\"][\"img1\"].keys()",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 79,
+   "confidence": "medium",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_verify.py",
+   "line": 94,
+   "endLine": 94,
+   "excerpt": "assert \"h\" in res[\"facial_areas\"][\"img1\"].keys()",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 79,
+   "confidence": "medium",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_verify.py",
+   "line": 95,
+   "endLine": 95,
+   "excerpt": "assert \"x\" in res[\"facial_areas\"][\"img2\"].keys()",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 79,
+   "confidence": "medium",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_verify.py",
+   "line": 96,
+   "endLine": 96,
+   "excerpt": "assert \"y\" in res[\"facial_areas\"][\"img2\"].keys()",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 79,
+   "confidence": "medium",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_verify.py",
+   "line": 97,
+   "endLine": 97,
+   "excerpt": "assert \"w\" in res[\"facial_areas\"][\"img2\"].keys()",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 79,
+   "confidence": "medium",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_verify.py",
+   "line": 98,
+   "endLine": 98,
+   "excerpt": "assert \"h\" in res[\"facial_areas\"][\"img2\"].keys()",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 79,
+   "confidence": "medium",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_verify.py",
+   "line": 99,
+   "endLine": 99,
+   "excerpt": "assert \"confidence\" in res.keys()",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 79,
+   "confidence": "medium",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_verify.py",
+   "line": 101,
+   "endLine": 101,
+   "excerpt": "assert 0 <= res[\"confidence\"] <= 100, \"Confidence should be between 0 and 100\"",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 79,
+   "confidence": "high",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_verify.py",
+   "line": 104,
+   "endLine": 104,
+   "excerpt": "51 <= res[\"confidence\"] <= 100",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 79,
+   "confidence": "high",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_verify.py",
+   "line": 108,
+   "endLine": 108,
+   "excerpt": "0 <= res[\"confidence\"] <= 49",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 79,
+   "confidence": "high",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_verify.py",
+   "line": 110,
+   "endLine": 110,
+   "excerpt": "logger.info(f\"✅ test verify for {detector} backend done\")",
+   "rule": "log",
+   "kind": "log",
+   "of": 79,
+   "confidence": "medium",
+   "reason": {
+    "fr": "une entrée ou une sortie du modèle est écrite dans un journal",
+    "en": "an input or an output of the model is written to a log"
+   }
+  },
+  {
+   "file": "tests/unit/test_verify.py",
+   "line": 116,
+   "endLine": 116,
+   "excerpt": "res = DeepFace.verify(img1, img2)",
+   "rule": "deepface",
+   "kind": "face",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 116,
+   "clientLine": 116,
+   "reason": {
+    "fr": "traitement de visages (deepface.DeepFace.verify)",
+    "en": "processing of faces (deepface.DeepFace.verify)"
+   }
+  },
+  {
+   "file": "tests/unit/test_verify.py",
+   "line": 127,
+   "endLine": 127,
+   "excerpt": "img1_embedding = DeepFace.represent(img_path=img1_path, model_name=model_name)[0][\"embedding\"]",
+   "rule": "deepface",
+   "kind": "face",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 127,
+   "clientLine": 127,
+   "reason": {
+    "fr": "traitement de visages (deepface.DeepFace.represent)",
+    "en": "processing of faces (deepface.DeepFace.represent)"
+   }
+  },
+  {
+   "file": "tests/unit/test_verify.py",
+   "line": 128,
+   "endLine": 128,
+   "excerpt": "img2_embedding = DeepFace.represent(img_path=img2_path, model_name=model_name)[0][\"embedding\"]",
+   "rule": "deepface",
+   "kind": "face",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 128,
+   "clientLine": 128,
+   "reason": {
+    "fr": "traitement de visages (deepface.DeepFace.represent)",
+    "en": "processing of faces (deepface.DeepFace.represent)"
+   }
+  },
+  {
+   "file": "tests/unit/test_verify.py",
+   "line": 130,
+   "endLine": 132,
+   "excerpt": "result = DeepFace.verify(",
+   "rule": "deepface",
+   "kind": "face",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 130,
+   "clientLine": 130,
+   "reason": {
+    "fr": "traitement de visages (deepface.DeepFace.verify)",
+    "en": "processing of faces (deepface.DeepFace.verify)"
+   }
+  },
+  {
+   "file": "tests/unit/test_verify.py",
+   "line": 135,
+   "endLine": 135,
+   "excerpt": "assert result[\"distance\"] < result[\"threshold\"]",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 130,
+   "confidence": "high",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_verify.py",
+   "line": 136,
+   "endLine": 136,
+   "excerpt": "assert result[\"model\"] == model_name",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 130,
+   "confidence": "medium",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_verify.py",
+   "line": 143,
+   "endLine": 143,
+   "excerpt": "assert \"x\" in result[\"facial_areas\"][\"img1\"].keys()",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 130,
+   "confidence": "medium",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_verify.py",
+   "line": 144,
+   "endLine": 144,
+   "excerpt": "assert \"y\" in result[\"facial_areas\"][\"img1\"].keys()",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 130,
+   "confidence": "medium",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_verify.py",
+   "line": 145,
+   "endLine": 145,
+   "excerpt": "assert \"w\" in result[\"facial_areas\"][\"img1\"].keys()",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 130,
+   "confidence": "medium",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_verify.py",
+   "line": 146,
+   "endLine": 146,
+   "excerpt": "assert \"h\" in result[\"facial_areas\"][\"img1\"].keys()",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 130,
+   "confidence": "medium",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_verify.py",
+   "line": 147,
+   "endLine": 147,
+   "excerpt": "assert \"left_eye\" in result[\"facial_areas\"][\"img1\"].keys()",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 130,
+   "confidence": "medium",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_verify.py",
+   "line": 148,
+   "endLine": 148,
+   "excerpt": "assert \"right_eye\" in result[\"facial_areas\"][\"img1\"].keys()",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 130,
+   "confidence": "medium",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_verify.py",
+   "line": 150,
+   "endLine": 150,
+   "excerpt": "assert \"x\" in result[\"facial_areas\"][\"img2\"].keys()",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 130,
+   "confidence": "medium",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_verify.py",
+   "line": 151,
+   "endLine": 151,
+   "excerpt": "assert \"y\" in result[\"facial_areas\"][\"img2\"].keys()",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 130,
+   "confidence": "medium",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_verify.py",
+   "line": 152,
+   "endLine": 152,
+   "excerpt": "assert \"w\" in result[\"facial_areas\"][\"img2\"].keys()",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 130,
+   "confidence": "medium",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_verify.py",
+   "line": 153,
+   "endLine": 153,
+   "excerpt": "assert \"h\" in result[\"facial_areas\"][\"img2\"].keys()",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 130,
+   "confidence": "medium",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_verify.py",
+   "line": 154,
+   "endLine": 154,
+   "excerpt": "assert \"left_eye\" in result[\"facial_areas\"][\"img2\"].keys()",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 130,
+   "confidence": "medium",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_verify.py",
+   "line": 155,
+   "endLine": 155,
+   "excerpt": "assert \"right_eye\" in result[\"facial_areas\"][\"img2\"].keys()",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 130,
+   "confidence": "medium",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_verify.py",
+   "line": 164,
+   "endLine": 164,
+   "excerpt": "img1_embedding = DeepFace.represent(img_path=img1_path)[0][\"embedding\"]",
+   "rule": "deepface",
+   "kind": "face",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 164,
+   "clientLine": 164,
+   "reason": {
+    "fr": "traitement de visages (deepface.DeepFace.represent)",
+    "en": "processing of faces (deepface.DeepFace.represent)"
+   }
+  },
+  {
+   "file": "tests/unit/test_verify.py",
+   "line": 165,
+   "endLine": 165,
+   "excerpt": "img2_embedding = DeepFace.represent(img_path=img2_path)[0][\"embedding\"]",
+   "rule": "deepface",
+   "kind": "face",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 165,
+   "clientLine": 165,
+   "reason": {
+    "fr": "traitement de visages (deepface.DeepFace.represent)",
+    "en": "processing of faces (deepface.DeepFace.represent)"
+   }
+  },
+  {
+   "file": "tests/unit/test_verify.py",
+   "line": 171,
+   "endLine": 173,
+   "excerpt": "_ = DeepFace.verify(",
+   "rule": "deepface",
+   "kind": "face",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 171,
+   "clientLine": 171,
+   "reason": {
+    "fr": "traitement de visages (deepface.DeepFace.verify)",
+    "en": "processing of faces (deepface.DeepFace.verify)"
+   }
+  },
+  {
+   "file": "tests/unit/test_verify.py",
+   "line": 186,
+   "endLine": 186,
+   "excerpt": "_ = DeepFace.verify(img1_path=img1_embeddings, img2_path=img2_embeddings)",
+   "rule": "deepface",
+   "kind": "face",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 186,
+   "clientLine": 186,
+   "reason": {
+    "fr": "traitement de visages (deepface.DeepFace.verify)",
+    "en": "processing of faces (deepface.DeepFace.verify)"
+   }
+  },
+  {
+   "file": "tests/unit/test_verify.py",
+   "line": 201,
+   "endLine": 201,
+   "excerpt": "_ = DeepFace.verify(img1_path=img1_embeddings, img2_path=img2_path)",
+   "rule": "deepface",
+   "kind": "face",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 201,
+   "clientLine": 201,
+   "reason": {
+    "fr": "traitement de visages (deepface.DeepFace.verify)",
+    "en": "processing of faces (deepface.DeepFace.verify)"
+   }
+  },
+  {
+   "file": "tests/unit/test_verify.py",
+   "line": 221,
+   "endLine": 221,
+   "excerpt": "_ = DeepFace.verify(img1_path = img1_path, img2_path = img2_path, distance_metric = cosine_similarity, threshold = 0.68)",
+   "rule": "deepface",
+   "kind": "face",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 221,
+   "clientLine": 221,
+   "reason": {
+    "fr": "traitement de visages (deepface.DeepFace.verify)",
+    "en": "processing of faces (deepface.DeepFace.verify)"
+   }
+  },
+  {
+   "file": "tests/unit/test_verify.py",
+   "line": 224,
+   "endLine": 224,
+   "excerpt": "assert _['similarity_metric'] == cosine_similarity",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 221,
+   "confidence": "medium",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_verify.py",
+   "line": 229,
+   "endLine": 229,
+   "excerpt": "_ = DeepFace.verify(img1_path = img1_path, img2_path = img2_path, distance_metric = cosine_similarity, threshold = 0.68)",
+   "rule": "deepface",
+   "kind": "face",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 229,
+   "clientLine": 229,
+   "reason": {
+    "fr": "traitement de visages (deepface.DeepFace.verify)",
+    "en": "processing of faces (deepface.DeepFace.verify)"
+   }
+  },
+  {
+   "file": "tests/unit/test_verify.py",
+   "line": 236,
+   "endLine": 236,
+   "excerpt": "DeepFace.verify(img1_path = \"dataset/img41.jpg\", img2_path = \"dataset/img42.jpg\", distance_metric = cosine_similarity)",
+   "rule": "deepface",
+   "kind": "face",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 236,
+   "clientLine": 236,
+   "reason": {
+    "fr": "traitement de visages (deepface.DeepFace.verify)",
+    "en": "processing of faces (deepface.DeepFace.verify)"
+   }
+  },
+  {
+   "file": "tests/unit/test_verify.py",
+   "line": 249,
+   "endLine": 251,
+   "excerpt": "resp_obj = DeepFace.verify(",
+   "rule": "deepface",
+   "kind": "face",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 250,
+   "clientLine": 249,
+   "reason": {
+    "fr": "traitement de visages (deepface.DeepFace.verify)",
+    "en": "processing of faces (deepface.DeepFace.verify)"
+   }
+  },
+  {
+   "file": "tests/unit/test_verify.py",
+   "line": 254,
+   "endLine": 254,
+   "excerpt": "img1_repr = DeepFace.represent(img1, model_name=\"Facenet\", detector_backend=\"retinaface\")[0][",
+   "rule": "deepface",
+   "kind": "face",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 254,
+   "clientLine": 254,
+   "reason": {
+    "fr": "traitement de visages (deepface.DeepFace.represent)",
+    "en": "processing of faces (deepface.DeepFace.represent)"
+   }
+  },
+  {
+   "file": "tests/unit/test_verify.py",
+   "line": 257,
+   "endLine": 257,
+   "excerpt": "img2_repr = DeepFace.represent(img2, model_name=\"Facenet\", detector_backend=\"retinaface\")[0][",
+   "rule": "deepface",
+   "kind": "face",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 257,
+   "clientLine": 257,
+   "reason": {
+    "fr": "traitement de visages (deepface.DeepFace.represent)",
+    "en": "processing of faces (deepface.DeepFace.represent)"
+   }
+  },
+  {
+   "file": "tests/unit/test_verify.py",
+   "line": 267,
+   "endLine": 267,
+   "excerpt": "assert abs(alpha - beta) < 1e-6, f\"Distance mismatch: {alpha} (verify) vs {beta} (represent)\"",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 249,
+   "confidence": "high",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_verify.py",
+   "line": 274,
+   "endLine": 280,
+   "excerpt": "result = DeepFace.verify(",
+   "rule": "deepface",
+   "kind": "face",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 275,
+   "clientLine": 274,
+   "reason": {
+    "fr": "traitement de visages (deepface.DeepFace.verify)",
+    "en": "processing of faces (deepface.DeepFace.verify)"
+   }
+  },
+  {
+   "file": "tests/unit/test_verify.py",
+   "line": 282,
+   "endLine": 282,
+   "excerpt": "result[\"confidence\"] >= 51",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 274,
+   "confidence": "high",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_verify.py",
+   "line": 285,
+   "endLine": 291,
+   "excerpt": "result = DeepFace.verify(",
+   "rule": "deepface",
+   "kind": "face",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 286,
+   "clientLine": 285,
+   "reason": {
+    "fr": "traitement de visages (deepface.DeepFace.verify)",
+    "en": "processing of faces (deepface.DeepFace.verify)"
+   }
+  },
+  {
+   "file": "tests/unit/test_verify.py",
+   "line": 293,
+   "endLine": 293,
+   "excerpt": "result[\"confidence\"] <= 49",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 274,
+   "confidence": "high",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_verify.py",
+   "line": 295,
+   "endLine": 295,
+   "excerpt": "logger.info(f\"✅ test confidence for {distance_metric} metric is done\")",
+   "rule": "log",
+   "kind": "log",
+   "of": 285,
+   "confidence": "medium",
+   "reason": {
+    "fr": "une entrée ou une sortie du modèle est écrite dans un journal",
+    "en": "an input or an output of the model is written to a log"
+   }
+  },
+  {
+   "file": "tests/unit/test_verify.py",
+   "line": 301,
+   "endLine": 301,
+   "excerpt": "DeepFace.represent(img_path=p, model_name=\"Facenet\")[0][\"embedding\"]",
+   "rule": "deepface",
+   "kind": "face",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 301,
+   "clientLine": 301,
+   "reason": {
+    "fr": "traitement de visages (deepface.DeepFace.represent)",
+    "en": "processing of faces (deepface.DeepFace.represent)"
+   }
+  },
+  {
+   "file": "tests/unit/test_verify.py",
+   "line": 315,
+   "endLine": 315,
+   "excerpt": "assert distances.shape == (3, 2)",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 301,
+   "confidence": "medium",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_yunet_border_crops.py",
+   "line": 39,
+   "endLine": 41,
+   "excerpt": "faces = DeepFace.extract_faces(",
+   "rule": "deepface",
+   "kind": "face",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 40,
+   "clientLine": 39,
+   "reason": {
+    "fr": "traitement de visages (deepface.DeepFace.extract_faces)",
+    "en": "processing of faces (deepface.DeepFace.extract_faces)"
+   }
+  },
+  {
+   "file": "tests/unit/test_yunet_border_crops.py",
+   "line": 50,
+   "endLine": 57,
+   "excerpt": "assert faces[0][\"facial_area\"] == {",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 39,
+   "confidence": "medium",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_yunet_border_crops.py",
+   "line": 58,
+   "endLine": 58,
+   "excerpt": "assert faces[0][\"confidence\"] == 0.99",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 39,
+   "confidence": "medium",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_yunet_border_crops.py",
+   "line": 73,
+   "endLine": 73,
+   "excerpt": "def test_yunet_empty_intersection_does_not_create_a_face(monkeypatch, box):",
+   "rule": "data-face",
+   "kind": "data",
+   "topic": "face",
+   "of": 76,
+   "confidence": "low",
+   "reason": {
+    "fr": "nom de la fonction qui contient l'appel : « face »",
+    "en": "name of the function around the call: “face”"
+   }
+  },
+  {
+   "file": "tests/unit/test_yunet_border_crops.py",
+   "line": 76,
+   "endLine": 81,
+   "excerpt": "DeepFace.extract_faces(",
+   "rule": "deepface",
+   "kind": "face",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 77,
+   "clientLine": 76,
+   "reason": {
+    "fr": "traitement de visages (deepface.DeepFace.extract_faces)",
+    "en": "processing of faces (deepface.DeepFace.extract_faces)"
+   }
+  },
+  {
+   "file": "tests/unit/test_yunet_border_crops.py",
+   "line": 76,
+   "endLine": 82,
+   "excerpt": "DeepFace.extract_faces(",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 76,
+   "confidence": "medium",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/visual-test.py",
+   "line": 55,
+   "endLine": 57,
+   "excerpt": "obj = DeepFace.verify(",
+   "rule": "deepface",
+   "kind": "face",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 55,
+   "clientLine": 55,
+   "reason": {
+    "fr": "traitement de visages (deepface.DeepFace.verify)",
+    "en": "processing of faces (deepface.DeepFace.verify)"
+   }
+  },
+  {
+   "file": "tests/unit/visual-test.py",
+   "line": 58,
+   "endLine": 58,
+   "excerpt": "logger.info(obj)",
+   "rule": "log",
+   "kind": "log",
+   "of": 55,
+   "confidence": "medium",
+   "reason": {
+    "fr": "une entrée ou une sortie du modèle est écrite dans un journal",
+    "en": "an input or an output of the model is written to a log"
+   }
+  },
+  {
+   "file": "tests/unit/visual-test.py",
+   "line": 63,
+   "endLine": 63,
+   "excerpt": "embedding_objs = DeepFace.represent(img_path=\"dataset/img1.jpg\", model_name=model_name)",
+   "rule": "deepface",
+   "kind": "face",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 63,
+   "clientLine": 63,
+   "reason": {
+    "fr": "traitement de visages (deepface.DeepFace.represent)",
+    "en": "processing of faces (deepface.DeepFace.represent)"
+   }
+  },
+  {
+   "file": "tests/unit/visual-test.py",
+   "line": 66,
+   "endLine": 66,
+   "excerpt": "logger.info(f\"{model_name} produced {len(embedding)}D vector\")",
+   "rule": "log",
+   "kind": "log",
+   "of": 63,
+   "confidence": "medium",
+   "reason": {
+    "fr": "une entrée ou une sortie du modèle est écrite dans un journal",
+    "en": "an input or an output of the model is written to a log"
+   }
+  },
+  {
+   "file": "tests/unit/visual-test.py",
+   "line": 70,
+   "endLine": 72,
+   "excerpt": "dfs = DeepFace.find(",
+   "rule": "deepface",
+   "kind": "face",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 70,
+   "clientLine": 70,
+   "reason": {
+    "fr": "traitement de visages (deepface.DeepFace.find)",
+    "en": "processing of faces (deepface.DeepFace.find)"
+   }
+  },
+  {
+   "file": "tests/unit/visual-test.py",
+   "line": 74,
+   "endLine": 74,
+   "excerpt": "logger.info(df)",
+   "rule": "log",
+   "kind": "log",
+   "of": 70,
+   "confidence": "medium",
+   "reason": {
+    "fr": "une entrée ou une sortie du modèle est écrite dans un journal",
+    "en": "an input or an output of the model is written to a log"
+   }
+  },
+  {
+   "file": "tests/unit/visual-test.py",
+   "line": 82,
+   "endLine": 87,
+   "excerpt": "face_objs = DeepFace.extract_faces(",
+   "rule": "deepface",
+   "kind": "face",
+   "vendor": "local",
+   "confidence": "high",
+   "inputLine": 82,
+   "clientLine": 82,
+   "reason": {
+    "fr": "traitement de visages (deepface.DeepFace.extract_faces)",
+    "en": "processing of faces (deepface.DeepFace.extract_faces)"
+   }
+  },
+  {
+   "file": "tests/unit/visual-test.py",
+   "line": 91,
+   "endLine": 91,
+   "excerpt": "logger.info(face_obj[\"facial_area\"])",
+   "rule": "log",
+   "kind": "log",
+   "of": 82,
+   "confidence": "medium",
+   "reason": {
+    "fr": "une entrée ou une sortie du modèle est écrite dans un journal",
+    "en": "an input or an output of the model is written to a log"
+   }
+  },
+  {
+   "file": "tests/unit/visual-test.py",
+   "line": 92,
+   "endLine": 92,
+   "excerpt": "logger.info(face_obj[\"confidence\"])",
+   "rule": "log",
+   "kind": "log",
+   "of": 82,
+   "confidence": "medium",
+   "reason": {
+    "fr": "une entrée ou une sortie du modèle est écrite dans un journal",
+    "en": "an input or an output of the model is written to a log"
+   }
+  },
+  {
+   "file": "tests/unit/visual-test.py",
+   "line": 112,
+   "endLine": 112,
+   "excerpt": "assert re_x < le_x, \"right eye must be the right eye of the person\"",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 82,
+   "confidence": "high",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/visual-test.py",
+   "line": 118,
+   "endLine": 118,
+   "excerpt": "assert face_obj[\"confidence\"] <= 1",
+   "rule": "decision",
+   "kind": "decision",
+   "of": 82,
+   "confidence": "high",
+   "reason": {
+    "fr": "la sortie du modèle est comparée à une valeur",
+    "en": "the output of the model is compared to a value"
+   }
+  }
+ ]
+}

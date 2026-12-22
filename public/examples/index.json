@@ -1,0 +1,35 @@
+[
+ {
+  "id": "resume-matcher",
+  "name": "srbhr/Resume-Matcher",
+  "commit": "a3a502463e4e63ef5b94e6df50fada2c3bb9c0af",
+  "base": "https://github.com/srbhr/Resume-Matcher/blob/a3a502463e4e63ef5b94e6df50fada2c3bb9c0af/",
+  "licence": "Apache-2.0",
+  "purpose": "cv",
+  "readOn": "2026-12-22",
+  "filesRead": 300,
+  "filesTotal": 830
+ },
+ {
+  "id": "deepface",
+  "name": "serengil/deepface",
+  "commit": "73ca5234be96736e63bc3488303f34605474b465",
+  "base": "https://github.com/serengil/deepface/blob/73ca5234be96736e63bc3488303f34605474b465/",
+  "licence": "MIT",
+  "purpose": "emotion-other",
+  "readOn": "2026-12-22",
+  "filesRead": 273,
+  "filesTotal": 273
+ },
+ {
+  "id": "cs-agents-demo",
+  "name": "openai/openai-cs-agents-demo",
+  "commit": "bd7bfca0f5abf50529370814c3e7c88542011925",
+  "base": "https://github.com/openai/openai-cs-agents-demo/blob/bd7bfca0f5abf50529370814c3e7c88542011925/",
+  "licence": "MIT",
+  "purpose": "support",
+  "readOn": "2026-12-22",
+  "filesRead": 31,
+  "filesTotal": 31
+ }
+]

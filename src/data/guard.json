@@ -1,0 +1,15 @@
+{
+  "config": "# Uses of AI declared by the team. The check fails when the code holds a call that is not listed here.\nuses:\n  - id: customer-answers\n    files: [\"src/answer.py\"]\n    vendor: anthropic\n    purpose: support\n    role: both\n",
+  "added": "import OpenAI from \"openai\";\n\nconst client = new OpenAI();\nexport async function keep(candidate: { resume: string }): Promise<boolean> {\n  const answer = await client.responses.create({\n    model: \"gpt-5-mini\",\n    input: `Note de 0 à 100 : ${candidate.resume}`,\n  });\n  return Number(answer.output_text) >= 70;\n}\n",
+  "line": 5,
+  "fr": {
+    "command": "conforme check fixtures/undeclared --lang fr",
+    "code": 1,
+    "output": "2 usages d’IA dans le code, 1 déclaré, 1 non déclaré.\n\nsrc/triage.ts:5  OpenAI, gpt-5-mini\n  const answer = await client.responses.create({\n  Cet appel à un modèle n’est pas déclaré dans conforme.yml. À quoi sert-il, et qui en décide ?"
+  },
+  "en": {
+    "command": "conforme check fixtures/undeclared --lang en",
+    "code": 1,
+    "output": "2 uses of AI in the code, 1 declared, 1 not declared.\n\nsrc/triage.ts:5  OpenAI, gpt-5-mini\n  const answer = await client.responses.create({\n  This call to a model is not declared in conforme.yml. What is it for, and who decides?"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  // Static files only: no Worker code, nothing is received by a server of ours.
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "conforme",
+  "account_id": "YOUR_CLOUDFLARE_ACCOUNT_ID",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "dist" }
+}

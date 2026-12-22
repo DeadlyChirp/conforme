@@ -1,0 +1,5 @@
+[
+  {"id": "resume-screening", "name": "Hungreeee/Resume-Screening-RAG-Pipeline", "commit": "7ebf3e6ca72c04c5fde53b0d1cf99a5421332a9a", "licence": "Apache-2.0", "purpose": "cv", "readOn": "2026-12-22"},
+  {"id": "deepface", "name": "serengil/deepface", "commit": "73ca5234be96736e63bc3488303f34605474b465", "licence": "MIT", "purpose": "emotion-other", "readOn": "2026-12-22"},
+  {"id": "cs-agents-demo", "name": "openai/openai-cs-agents-demo", "commit": "bd7bfca0f5abf50529370814c3e7c88542011925", "licence": "MIT", "purpose": "support", "readOn": "2026-12-22"}
+]

@@ -1,0 +1,8 @@
+# Uses of AI declared by the team.
+# A call that is not listed here stops the check.
+uses:
+  - id: customer-answers
+    files: ["src/answer.py"]
+    vendor: anthropic
+    purpose: support
+    role: both

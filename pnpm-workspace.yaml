@@ -1,0 +1,6 @@
+# Only the .wasm grammars of these packages are used: no native build is needed.
+allowBuilds:
+  tree-sitter-javascript: false
+  tree-sitter-python: false
+  tree-sitter-typescript: false
+  tree-sitter: false

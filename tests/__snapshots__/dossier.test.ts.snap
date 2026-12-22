@@ -1,0 +1,203 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`the draft file > snapshot en 1`] = `
+"> **Draft to be checked by a lawyer. This is not legal advice.**
+
+# AI and personal data file: exemple/depot
+
+- Declared use: sort CVs
+- Declared role: provider and deployer
+- Commit: \`abc\`
+- Files read: 1
+- Drafted on 22 December 2026
+
+## Where the code uses AI
+
+- [lire.py:6](https://github.com/exemple/depot/blob/abc/lire.py#L6) \`gpt-5-mini\`, call to a language model (openai.OpenAI().responses.create): \`sortie = client.responses.create(\`
+
+## Data that seems to go in
+
+No clue in names or prompts. To be checked with the team.
+
+## Who receives the data
+
+- OpenAI, publisher in the United States. Actual region to be confirmed. [lire.py:6](https://github.com/exemple/depot/blob/abc/lire.py#L6)
+
+## Points that would apply, with their condition (30)
+
+### Since 25 May 2018 (16)
+
+- **GDPR, article 5(1)(b)**, if this data was collected for something else. Purpose limitation: Data is collected for specific purposes and not reused in an incompatible way. Lines: [lire.py:9](https://github.com/exemple/depot/blob/abc/lire.py#L9)
+- **GDPR, article 5(1)(c)**, if the input holds more than needed. Data minimisation: Only data necessary for the purpose is processed. Lines: [lire.py:9](https://github.com/exemple/depot/blob/abc/lire.py#L9)
+- **GDPR, article 5(2)**, if you are the controller. Accountability: The controller must be able to demonstrate compliance with the principles. Lines: [lire.py:9](https://github.com/exemple/depot/blob/abc/lire.py#L9)
+- **GDPR, article 6(1)**, if data about people goes into the call. Lawfulness of processing: One of six legal bases is needed: consent, contract, legal obligation, vital interests, public task, legitimate interests. Lines: [lire.py:9](https://github.com/exemple/depot/blob/abc/lire.py#L9)
+- **GDPR, article 13(2)(f)**, if the decision is automated. Information: automated decision-making: The person is told of any automated decision (Art. 22), the underlying logic and its consequences. Lines: [lire.py:12](https://github.com/exemple/depot/blob/abc/lire.py#L12)
+- **GDPR, article 15(1)(h)**, if the decision is automated. Access: automated decision-making: On an access request the person gets the same information about the automated decision. Lines: [lire.py:12](https://github.com/exemple/depot/blob/abc/lire.py#L12)
+- **GDPR, article 22(1)**, if nobody reviews the result before it counts. Automated individual decision-making: Right not to be subject to a decision based solely on automated processing with legal or similarly significant effect. Lines: [lire.py:12](https://github.com/exemple/depot/blob/abc/lire.py#L12)
+- **GDPR, article 22(3)**, if you rely on contract or consent. Automated decisions: safeguards: For the contract and consent exceptions: human intervention, expressing a view, contesting the decision. Lines: [lire.py:12](https://github.com/exemple/depot/blob/abc/lire.py#L12)
+- **GDPR, article 25(1)**, if you design this processing. Data protection by design: Technical and organisational measures (e.g. pseudonymisation) from design to apply the principles. Lines: [lire.py:9](https://github.com/exemple/depot/blob/abc/lire.py#L9)
+- **GDPR, article 28(1)**, if the model provider processes this data for you. Processor: sufficient guarantees: The controller only uses processors offering sufficient guarantees. Lines: [lire.py:3](https://github.com/exemple/depot/blob/abc/lire.py#L3)
+- **GDPR, article 28(3)**, if the model provider processes this data for you. Processor: contract: A contract (DPA) sets subject, duration, nature, purpose, data, categories of people and documented instructions. Lines: [lire.py:3](https://github.com/exemple/depot/blob/abc/lire.py#L3)
+- **GDPR, article 30(1)**, if you are the controller. Record of processing activities: The controller keeps a record: purposes, data and people categories, recipients, transfers, erasure periods, security. Lines: [lire.py:9](https://github.com/exemple/depot/blob/abc/lire.py#L9)
+- **GDPR, article 32(1)**, if data about people is sent or kept. Security of processing: Security measures proportionate to risk: pseudonymisation, encryption, resilience, regular testing. Lines: [lire.py:9](https://github.com/exemple/depot/blob/abc/lire.py#L9)
+- **GDPR, article 35(1)**, if the risk for people is high. Data protection impact assessment: If processing (especially with new technology) is likely to cause high risk, a DPIA is done before processing. Lines: [lire.py:9](https://github.com/exemple/depot/blob/abc/lire.py#L9)
+- **GDPR, article 35(3)**, if the evaluation is systematic and has effects. DPIA: when required: DPIA required notably for systematic automated evaluation with significant decisions, large-scale sensitive data, large-scale monitoring. Lines: [lire.py:12](https://github.com/exemple/depot/blob/abc/lire.py#L12)
+- **GDPR, article 44**, if the data leaves the European Economic Area. Transfers: general principle: A transfer outside the EU is allowed only if Chapter V conditions are met. Lines: [lire.py:3](https://github.com/exemple/depot/blob/abc/lire.py#L3)
+
+### Since 2 February 2025 (1)
+
+- **AI Act, article 4(1)**, if your organisation uses or provides this system. AI literacy (article replaced in 2026): Providers and deployers take measures to foster staff AI literacy, without guaranteeing a specific level. Lines: [lire.py:6](https://github.com/exemple/depot/blob/abc/lire.py#L6)
+
+### From 2 December 2027 (13)
+
+- **AI Act, article 6(2)**, if the declared use is the real one. Annex III systems are high-risk: AI systems falling under an Annex III use case are considered high-risk. Lines: [lire.py:6](https://github.com/exemple/depot/blob/abc/lire.py#L6)
+- **AI Act, Annex III, 4(a)**, if the declared use is the real one. Annex III 4(a): recruitment and selection: Recruiting, filtering applications, evaluating candidates: high-risk. Lines: [lire.py:6](https://github.com/exemple/depot/blob/abc/lire.py#L6)
+- **AI Act, article 6(3)**, if the score evaluates personal aspects of a person. Exception to the derogation: profiling: The derogation never applies if the system profiles natural persons. Lines: [lire.py:6](https://github.com/exemple/depot/blob/abc/lire.py#L6)
+- **AI Act, article 12(1)**, if you provide a high-risk system. Automatic event logging: A high-risk system must technically allow automatic event logging over its lifetime. Lines: [lire.py:6](https://github.com/exemple/depot/blob/abc/lire.py#L6)
+- **AI Act, article 13(1)**, if you provide a high-risk system. Transparency towards deployers: A high-risk system must be transparent enough for deployers to interpret and use its outputs; it ships with instructions for use. Lines: [lire.py:6](https://github.com/exemple/depot/blob/abc/lire.py#L6)
+- **AI Act, article 14(1)**, if you provide a high-risk system. Human oversight: A high-risk system must be designed to allow effective oversight by natural persons. Lines: [lire.py:6](https://github.com/exemple/depot/blob/abc/lire.py#L6)
+- **AI Act, article 19(1)**, if these logs are under your control. Logs: retention by the provider: The provider keeps logs under its control at least six months unless other law (notably data protection) says otherwise. Lines: [lire.py:6](https://github.com/exemple/depot/blob/abc/lire.py#L6)
+- **AI Act, article 26(1)**, if you use a high-risk system. Deployer: use according to instructions: The deployer takes measures to use the system according to its instructions for use. Lines: [lire.py:6](https://github.com/exemple/depot/blob/abc/lire.py#L6)
+- **AI Act, article 26(2)**, if you use a high-risk system. Deployer: assign human oversight: The deployer assigns human oversight to people with the necessary competence, training, authority and support. Lines: [lire.py:6](https://github.com/exemple/depot/blob/abc/lire.py#L6)
+- **AI Act, article 26(5)**, if you use a high-risk system. Deployer: monitoring and suspension: The deployer monitors operation; on a risk it informs the provider and market surveillance authority and suspends use; serious incident: immediate notice. Lines: [lire.py:6](https://github.com/exemple/depot/blob/abc/lire.py#L6)
+- **AI Act, article 26(6)**, if these logs are under your control. Deployer: log retention: The deployer keeps logs under its control at least six months unless other Union or national law says otherwise. Lines: [lire.py:6](https://github.com/exemple/depot/blob/abc/lire.py#L6)
+- **AI Act, article 26(9)**, if an impact assessment is required. Deployer: link to the DPIA: The deployer reuses Article 13 information for its GDPR impact assessment (Art. 35). Lines: [lire.py:9](https://github.com/exemple/depot/blob/abc/lire.py#L9)
+- **AI Act, article 26(11)**, if the system makes a decision about a person or helps make it. Deployer: inform affected persons: The deployer informs people subject to decisions made or assisted by an Annex III system. Lines: [lire.py:6](https://github.com/exemple/depot/blob/abc/lire.py#L6)
+
+## Questions for the lawyer (9)
+
+1. Are we provider, deployer, or both? The code calls a third-party model, but the system may carry our name. (AI Act, article 3(3) ; AI Act, article 3(4)) [lire.py:6](https://github.com/exemple/depot/blob/abc/lire.py#L6)
+2. Does a person really review the result before it counts? The code compares the output of the model to a value. (GDPR, article 22(1) ; GDPR, article 22(2)) [lire.py:12](https://github.com/exemple/depot/blob/abc/lire.py#L12)
+3. Is a processing agreement signed with each model provider? Can they reuse our data? (GDPR, article 28(3)) [lire.py:3](https://github.com/exemple/depot/blob/abc/lire.py#L3)
+4. Where is the data processed? What allows the transfer: adequacy or appropriate safeguards? (GDPR, article 45(1) ; GDPR, article 46(1)) [lire.py:3](https://github.com/exemple/depot/blob/abc/lire.py#L3)
+5. Must the system be registered in the EU database, and from when? Article 113 as amended does not postpone Article 49, although the classification it relies on is postponed. (AI Act, article 49(1)) [lire.py:6](https://github.com/exemple/depot/blob/abc/lire.py#L6)
+6. From when can a person ask for an explanation? Same doubt about the date as for Article 49. (AI Act, article 86(1)) [lire.py:6](https://github.com/exemple/depot/blob/abc/lire.py#L6)
+7. Is the system already in service, and is a significant change planned? The transition rule depends on it. (AI Act, article 111(2)) [lire.py:6](https://github.com/exemple/depot/blob/abc/lire.py#L6)
+8. Are you a public body or a private provider of public services? A fundamental rights impact assessment would then be due. (AI Act, article 27(1)) [lire.py:6](https://github.com/exemple/depot/blob/abc/lire.py#L6)
+9. Was a data protection impact assessment done before going live? (GDPR, article 35(1) ; GDPR, article 35(3)) [lire.py:9](https://github.com/exemple/depot/blob/abc/lire.py#L9)
+
+## Draft entry for the record of processing
+
+| Heading | Draft |
+|---|---|
+| Purpose | sort CVs |
+| People and data | *to be completed* |
+| Recipients | OpenAI |
+| Transfers outside the EEA | to be checked with each provider |
+| Retention | *to be completed* |
+| Security measures | *to be completed* |
+| Legal basis | *to be completed* |
+
+## What this draft does not say
+
+- The code shows where AI is called. It does not show what for: the use was declared by a person.
+- A library is not a system in service. Every point is written with a condition.
+- Only Python, JavaScript and TypeScript are read. A call hidden behind an unknown library is not seen.
+- Data is spotted from variable names and prompt text. These are clues.
+
+Texts read on 22 December 2026: Regulation (EU) 2024/1689 as consolidated on 27 July 2026 (https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:02024R1689-20260727) and Regulation (EU) 2016/679 (https://eur-lex.europa.eu/eli/reg/2016/679/oj/fra).
+
+> **Draft to be checked by a lawyer. This is not legal advice.**
+"
+`;
+
+exports[`the draft file > snapshot fr 1`] = `
+"> **Brouillon à faire vérifier par un avocat. Ce n’est pas un avis juridique.**
+
+# Dossier IA et données personnelles : exemple/depot
+
+- Usage déclaré : trier des CV
+- Rôle déclaré : fournisseur et déployeur
+- Commit : \`abc\`
+- Fichiers lus : 1
+- Établi le 22 décembre 2026
+
+## Où le code utilise l’IA
+
+- [lire.py:6](https://github.com/exemple/depot/blob/abc/lire.py#L6) \`gpt-5-mini\`, appel à un modèle de langage (openai.OpenAI().responses.create) : \`sortie = client.responses.create(\`
+
+## Données qui semblent entrer
+
+Aucun indice dans les noms ou les consignes. À vérifier avec l’équipe.
+
+## Qui reçoit les données
+
+- OpenAI, éditeur aux États-Unis. Région réelle à confirmer. [lire.py:6](https://github.com/exemple/depot/blob/abc/lire.py#L6)
+
+## Points applicables sous condition (30)
+
+### Depuis le 25 mai 2018 (16)
+
+- **RGPD, article 5(1)(b)**, si ces données ont été collectées pour autre chose. Limitation des finalités : Les données sont collectées pour des finalités précises et ne sont pas réutilisées d’une manière incompatible. Lignes : [lire.py:9](https://github.com/exemple/depot/blob/abc/lire.py#L9)
+- **RGPD, article 5(1)(c)**, si l’entrée contient plus que le nécessaire. Minimisation des données : Seules les données nécessaires à la finalité sont traitées. Lignes : [lire.py:9](https://github.com/exemple/depot/blob/abc/lire.py#L9)
+- **RGPD, article 5(2)**, si vous êtes responsable du traitement. Responsabilité : Le responsable du traitement doit pouvoir démontrer le respect des principes. Lignes : [lire.py:9](https://github.com/exemple/depot/blob/abc/lire.py#L9)
+- **RGPD, article 6(1)**, si des données de personnes entrent dans l’appel. Licéité du traitement : Il faut une base légale parmi six : consentement, contrat, obligation légale, intérêts vitaux, mission d’intérêt public, intérêts légitimes. Lignes : [lire.py:9](https://github.com/exemple/depot/blob/abc/lire.py#L9)
+- **RGPD, article 13(2)(f)**, si la décision est automatisée. Information : décision automatisée : La personne est informée de toute décision automatisée (art. 22), de la logique sous-jacente et de ses conséquences. Lignes : [lire.py:12](https://github.com/exemple/depot/blob/abc/lire.py#L12)
+- **RGPD, article 15(1)(h)**, si la décision est automatisée. Accès : décision automatisée : Sur demande d’accès, la personne obtient les mêmes informations sur la décision automatisée. Lignes : [lire.py:12](https://github.com/exemple/depot/blob/abc/lire.py#L12)
+- **RGPD, article 22(1)**, si personne ne revoit le résultat avant qu’il compte. Décision individuelle automatisée : Droit de ne pas faire l’objet d’une décision fondée exclusivement sur un traitement automatisé à effet juridique ou significatif. Lignes : [lire.py:12](https://github.com/exemple/depot/blob/abc/lire.py#L12)
+- **RGPD, article 22(3)**, si vous vous appuyez sur le contrat ou le consentement. Décision automatisée : garanties : Pour les exceptions contrat et consentement : intervention humaine, expression du point de vue, contestation. Lignes : [lire.py:12](https://github.com/exemple/depot/blob/abc/lire.py#L12)
+- **RGPD, article 25(1)**, si vous concevez ce traitement. Protection des données dès la conception : Mesures techniques et organisationnelles (ex. pseudonymisation) dès la conception pour appliquer les principes. Lignes : [lire.py:9](https://github.com/exemple/depot/blob/abc/lire.py#L9)
+- **RGPD, article 28(1)**, si le fournisseur du modèle traite ces données pour vous. Sous-traitant : garanties suffisantes : Le responsable du traitement ne recourt qu’à des sous-traitants offrant des garanties suffisantes. Lignes : [lire.py:3](https://github.com/exemple/depot/blob/abc/lire.py#L3)
+- **RGPD, article 28(3)**, si le fournisseur du modèle traite ces données pour vous. Sous-traitant : contrat : Un contrat (accord de traitement) fixe objet, durée, nature, finalité, données, catégories de personnes et instructions documentées. Lignes : [lire.py:3](https://github.com/exemple/depot/blob/abc/lire.py#L3)
+- **RGPD, article 30(1)**, si vous êtes responsable du traitement. Registre des activités de traitement : Le responsable du traitement tient un registre : finalités, catégories de données et de personnes, destinataires, transferts, délais d’effacement, sécurité. Lignes : [lire.py:9](https://github.com/exemple/depot/blob/abc/lire.py#L9)
+- **RGPD, article 32(1)**, si des données de personnes sont envoyées ou gardées. Sécurité du traitement : Mesures de sécurité adaptées au risque : pseudonymisation, chiffrement, résilience, tests réguliers. Lignes : [lire.py:9](https://github.com/exemple/depot/blob/abc/lire.py#L9)
+- **RGPD, article 35(1)**, si le risque pour les personnes est élevé. Analyse d’impact (AIPD) : Si le traitement (surtout avec de nouvelles technologies) est susceptible d’engendrer un risque élevé, une AIPD est faite avant le traitement. Lignes : [lire.py:9](https://github.com/exemple/depot/blob/abc/lire.py#L9)
+- **RGPD, article 35(3)**, si l’évaluation est systématique et suivie d’effets. AIPD : cas où elle est requise : AIPD requise notamment pour l’évaluation systématique fondée sur un traitement automatisé avec décisions significatives, le traitement à grande échelle de données sensibles, la surveillance à grande échelle. Lignes : [lire.py:12](https://github.com/exemple/depot/blob/abc/lire.py#L12)
+- **RGPD, article 44**, si les données quittent l’Espace économique européen. Transferts : principe général : Un transfert hors UE n’est possible que si les conditions du chapitre V sont respectées. Lignes : [lire.py:3](https://github.com/exemple/depot/blob/abc/lire.py#L3)
+
+### Depuis le 2 février 2025 (1)
+
+- **Règlement IA, article 4(1)**, si votre organisation utilise ou fournit ce système. Maîtrise de l’IA (article remplacé en 2026) : Fournisseurs et déployeurs prennent des mesures pour favoriser la maîtrise de l’IA de leur personnel, sans garantir un niveau précis. Lignes : [lire.py:6](https://github.com/exemple/depot/blob/abc/lire.py#L6)
+
+### À partir du 2 décembre 2027 (13)
+
+- **Règlement IA, article 6(2)**, si l’usage déclaré est bien celui-là. Systèmes de l’annexe III = haut risque : Les systèmes d’IA relevant d’un cas d’usage de l’annexe III sont réputés à haut risque. Lignes : [lire.py:6](https://github.com/exemple/depot/blob/abc/lire.py#L6)
+- **Règlement IA, annexe III, 4(a)**, si l’usage déclaré est bien celui-là. Annexe III 4(a) : recrutement et sélection : Recruter, filtrer des candidatures, évaluer des candidats : haut risque. Lignes : [lire.py:6](https://github.com/exemple/depot/blob/abc/lire.py#L6)
+- **Règlement IA, article 6(3)**, si le score évalue des aspects personnels d’une personne. Exception à la dérogation : profilage : La dérogation ne joue jamais si le système profile des personnes physiques. Lignes : [lire.py:6](https://github.com/exemple/depot/blob/abc/lire.py#L6)
+- **Règlement IA, article 12(1)**, si vous fournissez un système à haut risque. Enregistrement automatique des événements : Un système à haut risque doit permettre techniquement l’enregistrement automatique d’événements sur toute sa durée de vie. Lignes : [lire.py:6](https://github.com/exemple/depot/blob/abc/lire.py#L6)
+- **Règlement IA, article 13(1)**, si vous fournissez un système à haut risque. Transparence envers les déployeurs : Un système à haut risque doit être assez transparent pour que les déployeurs interprètent et utilisent ses sorties ; il est livré avec une notice d’utilisation. Lignes : [lire.py:6](https://github.com/exemple/depot/blob/abc/lire.py#L6)
+- **Règlement IA, article 14(1)**, si vous fournissez un système à haut risque. Contrôle humain : Un système à haut risque doit être conçu pour permettre un contrôle effectif par des personnes physiques. Lignes : [lire.py:6](https://github.com/exemple/depot/blob/abc/lire.py#L6)
+- **Règlement IA, article 19(1)**, si ces journaux sont sous votre contrôle. Journaux : conservation par le fournisseur : Le fournisseur conserve les journaux sous son contrôle au moins six mois, sauf autre règle (notamment protection des données). Lignes : [lire.py:6](https://github.com/exemple/depot/blob/abc/lire.py#L6)
+- **Règlement IA, article 26(1)**, si vous utilisez un système à haut risque. Déployeur : utiliser selon la notice : Le déployeur prend des mesures pour utiliser le système conformément à sa notice d’utilisation. Lignes : [lire.py:6](https://github.com/exemple/depot/blob/abc/lire.py#L6)
+- **Règlement IA, article 26(2)**, si vous utilisez un système à haut risque. Déployeur : contrôle humain confié : Le déployeur confie le contrôle humain à des personnes compétentes, formées, habilitées et soutenues. Lignes : [lire.py:6](https://github.com/exemple/depot/blob/abc/lire.py#L6)
+- **Règlement IA, article 26(5)**, si vous utilisez un système à haut risque. Déployeur : surveillance et suspension : Le déployeur surveille le fonctionnement ; s’il voit un risque, il informe le fournisseur et l’autorité de surveillance du marché et suspend l’utilisation ; incident grave : information immédiate. Lignes : [lire.py:6](https://github.com/exemple/depot/blob/abc/lire.py#L6)
+- **Règlement IA, article 26(6)**, si ces journaux sont sous votre contrôle. Déployeur : conservation des journaux : Le déployeur conserve les journaux sous son contrôle au moins six mois, sauf autre règle de l’Union ou nationale (notamment protection des données). Lignes : [lire.py:6](https://github.com/exemple/depot/blob/abc/lire.py#L6)
+- **Règlement IA, article 26(9)**, si une analyse d’impact est requise. Déployeur : lien avec l’AIPD : Le déployeur réutilise les informations de l’art. 13 pour son analyse d’impact RGPD (art. 35). Lignes : [lire.py:9](https://github.com/exemple/depot/blob/abc/lire.py#L9)
+- **Règlement IA, article 26(11)**, si le système prend une décision sur une personne ou y aide. Déployeur : informer les personnes concernées : Le déployeur informe les personnes qui font l’objet de décisions prises ou facilitées par un système de l’annexe III. Lignes : [lire.py:6](https://github.com/exemple/depot/blob/abc/lire.py#L6)
+
+## Questions pour l’avocat (9)
+
+1. Sommes-nous fournisseur, déployeur, ou les deux ? Le code appelle un modèle tiers, mais le système porte peut-être notre nom. (Règlement IA, article 3(3) ; Règlement IA, article 3(4)) [lire.py:6](https://github.com/exemple/depot/blob/abc/lire.py#L6)
+2. Une personne revoit-elle vraiment le résultat avant qu’il compte ? Le code compare la sortie du modèle à une valeur. (RGPD, article 22(1) ; RGPD, article 22(2)) [lire.py:12](https://github.com/exemple/depot/blob/abc/lire.py#L12)
+3. Un contrat de sous-traitance est-il signé avec chaque fournisseur de modèle ? Peut-il réutiliser nos données ? (RGPD, article 28(3)) [lire.py:3](https://github.com/exemple/depot/blob/abc/lire.py#L3)
+4. Où les données sont-elles traitées ? Quelle base permet le transfert : adéquation ou garanties appropriées ? (RGPD, article 45(1) ; RGPD, article 46(1)) [lire.py:3](https://github.com/exemple/depot/blob/abc/lire.py#L3)
+5. Faut-il enregistrer le système dans la base de l’Union, et à partir de quand ? L’article 113 modifié ne reporte pas l’article 49, alors que le classement dont il dépend est reporté. (Règlement IA, article 49(1)) [lire.py:6](https://github.com/exemple/depot/blob/abc/lire.py#L6)
+6. À partir de quand une personne peut-elle demander une explication ? Même doute de date que pour l’article 49. (Règlement IA, article 86(1)) [lire.py:6](https://github.com/exemple/depot/blob/abc/lire.py#L6)
+7. Le système est-il déjà en service, et une modification importante est-elle prévue ? La règle de transition en dépend. (Règlement IA, article 111(2)) [lire.py:6](https://github.com/exemple/depot/blob/abc/lire.py#L6)
+8. Êtes-vous un organisme public ou un service public privé ? Une analyse d’impact sur les droits fondamentaux serait alors due. (Règlement IA, article 27(1)) [lire.py:6](https://github.com/exemple/depot/blob/abc/lire.py#L6)
+9. Une analyse d’impact relative à la protection des données a-t-elle été faite avant la mise en service ? (RGPD, article 35(1) ; RGPD, article 35(3)) [lire.py:9](https://github.com/exemple/depot/blob/abc/lire.py#L9)
+
+## Projet de fiche pour le registre
+
+| Rubrique | Projet |
+|---|---|
+| Finalité | trier des CV |
+| Personnes et données | *à compléter* |
+| Destinataires | OpenAI |
+| Transferts hors de l’EEE | à vérifier avec chaque fournisseur |
+| Durée de conservation | *à compléter* |
+| Mesures de sécurité | *à compléter* |
+| Base légale | *à compléter* |
+
+## Ce que ce brouillon ne dit pas
+
+- Le code montre où l’IA est appelée. Il ne montre pas à quoi elle sert : l’usage a été déclaré par une personne.
+- Une bibliothèque n’est pas un système en service. Chaque point est écrit sous condition.
+- Seuls Python, JavaScript et TypeScript sont lus. Un appel caché derrière une bibliothèque inconnue n’est pas vu.
+- Les données sont repérées par le nom des variables et le texte des consignes. Ce sont des indices.
+
+Textes lus le 22 décembre 2026 : règlement (UE) 2024/1689 consolidé au 27 juillet 2026 (https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:02024R1689-20260727) et règlement (UE) 2016/679 (https://eur-lex.europa.eu/eli/reg/2016/679/oj/fra).
+
+> **Brouillon à faire vérifier par un avocat. Ce n’est pas un avis juridique.**
+"
+`;

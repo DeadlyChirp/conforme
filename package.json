@@ -1,0 +1,40 @@
+{
+  "name": "conforme",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "description": "Finds where a repository uses AI, with the line as evidence, and drafts an AI Act and GDPR file in French with the questions to hand to a lawyer.",
+  "bin": { "conforme": "src/cli/main.ts" },
+  "scripts": {
+    "dev": "vite --port 5185 --strictPort",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run --pool=forks --max-workers=1",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --port 5185 --strictPort",
+    "e2e": "playwright test",
+    "conforme": "node src/cli/main.ts",
+    "grammars": "node scripts/grammars.mjs",
+    "examples": "node scripts/examples.ts",
+    "eval": "node scripts/eval.ts",
+    "guard": "node scripts/guard.ts"
+  },
+  "packageManager": "pnpm@12.14.0",
+  "dependencies": {
+    "web-tree-sitter": "0.27.3",
+    "yaml": "2.9.1"
+  },
+  "devDependencies": {
+    "@fontsource-variable/public-sans": "5.3.1",
+    "@fontsource-variable/spline-sans-mono": "5.3.1",
+    "@fontsource-variable/bitter": "5.3.1",
+    "@playwright/test": "1.66.1",
+    "@types/node": "^26.6.12",
+    "tree-sitter-javascript": "0.25.0",
+    "tree-sitter-python": "0.25.0",
+    "tree-sitter-typescript": "0.23.2",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2"
+  }
+}

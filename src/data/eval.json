@@ -1,0 +1,209 @@
+{
+  "workshop": {
+    "files": 78,
+    "nothing": 19,
+    "families": [
+      {
+        "family": "call",
+        "right": 45,
+        "wrong": 0,
+        "missed": 0
+      },
+      {
+        "family": "log",
+        "right": 8,
+        "wrong": 0,
+        "missed": 0
+      },
+      {
+        "family": "output used to decide",
+        "right": 7,
+        "wrong": 0,
+        "missed": 0
+      },
+      {
+        "family": "face and emotion",
+        "right": 6,
+        "wrong": 0,
+        "missed": 0
+      },
+      {
+        "family": "personal data clue",
+        "right": 6,
+        "wrong": 0,
+        "missed": 0
+      },
+      {
+        "family": "agent tool",
+        "right": 5,
+        "wrong": 0,
+        "missed": 0
+      },
+      {
+        "family": "embedding",
+        "right": 5,
+        "wrong": 0,
+        "missed": 0
+      },
+      {
+        "family": "local model",
+        "right": 5,
+        "wrong": 0,
+        "missed": 0
+      },
+      {
+        "family": "vector store",
+        "right": 2,
+        "wrong": 0,
+        "missed": 0
+      }
+    ],
+    "total": {
+      "right": 89,
+      "wrong": 0,
+      "missed": 0
+    },
+    "precision": 1,
+    "recall": 1,
+    "errors": []
+  },
+  "heldOut": {
+    "files": 30,
+    "nothing": 6,
+    "families": [
+      {
+        "family": "call",
+        "right": 12,
+        "wrong": 1,
+        "missed": 6
+      },
+      {
+        "family": "local model",
+        "right": 3,
+        "wrong": 0,
+        "missed": 1
+      },
+      {
+        "family": "output used to decide",
+        "right": 4,
+        "wrong": 0,
+        "missed": 0
+      },
+      {
+        "family": "personal data clue",
+        "right": 2,
+        "wrong": 2,
+        "missed": 2
+      },
+      {
+        "family": "log",
+        "right": 1,
+        "wrong": 1,
+        "missed": 1
+      },
+      {
+        "family": "agent tool",
+        "right": 1,
+        "wrong": 0,
+        "missed": 0
+      },
+      {
+        "family": "embedding",
+        "right": 1,
+        "wrong": 0,
+        "missed": 0
+      },
+      {
+        "family": "face and emotion",
+        "right": 1,
+        "wrong": 0,
+        "missed": 0
+      },
+      {
+        "family": "vector store",
+        "right": 1,
+        "wrong": 0,
+        "missed": 0
+      }
+    ],
+    "total": {
+      "right": 26,
+      "wrong": 4,
+      "missed": 10
+    },
+    "precision": 0.8666666666666667,
+    "recall": 0.7222222222222222,
+    "errors": [
+      {
+        "file": "js/axios_instance.ts",
+        "label": "3 endpoint",
+        "kind": "missed"
+      },
+      {
+        "file": "js/moderation.ts",
+        "label": "4 llm",
+        "kind": "missed"
+      },
+      {
+        "file": "py/assistants_run.py",
+        "label": "4 llm",
+        "kind": "missed"
+      },
+      {
+        "file": "py/boto_session.py",
+        "label": "4 llm",
+        "kind": "missed"
+      },
+      {
+        "file": "py/dlib_detector.py",
+        "label": "4 log",
+        "kind": "wrong"
+      },
+      {
+        "file": "py/instructor_patch.py",
+        "label": "9 llm",
+        "kind": "missed"
+      },
+      {
+        "file": "py/llm_passed_untyped.py",
+        "label": "6 llm",
+        "kind": "missed"
+      },
+      {
+        "file": "py/patient_note.py",
+        "label": "4 data:health",
+        "kind": "wrong"
+      },
+      {
+        "file": "py/patient_note.py",
+        "label": "5 data:health",
+        "kind": "missed"
+      },
+      {
+        "file": "py/ranker_dict.py",
+        "label": "4 data:candidate",
+        "kind": "wrong"
+      },
+      {
+        "file": "py/ranker_dict.py",
+        "label": "5 data:candidate",
+        "kind": "missed"
+      },
+      {
+        "file": "py/unused_wrapper_class.py",
+        "label": "8 llm",
+        "kind": "wrong"
+      },
+      {
+        "file": "py/whisper_local.py",
+        "label": "2 local-model",
+        "kind": "missed"
+      },
+      {
+        "file": "py/whisper_local.py",
+        "label": "3 log",
+        "kind": "missed"
+      }
+    ]
+  }
+}

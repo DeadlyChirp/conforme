@@ -1,0 +1,33 @@
+[
+  {
+    "file": "lire.py",
+    "line": 6,
+    "endLine": 10,
+    "excerpt": "sortie = client.responses.create(",
+    "rule": "openai-chat",
+    "kind": "llm",
+    "vendor": "openai",
+    "confidence": "high",
+    "model": "gpt-5-mini",
+    "inputLine": 9,
+    "clientLine": 3,
+    "reason": {
+      "fr": "appel à un modèle de langage (openai.OpenAI().responses.create)",
+      "en": "call to a language model (openai.OpenAI().responses.create)"
+    }
+  },
+  {
+    "file": "lire.py",
+    "line": 12,
+    "endLine": 12,
+    "excerpt": "return avis if int(note) >= 10 else None",
+    "rule": "decision",
+    "kind": "decision",
+    "of": 6,
+    "confidence": "high",
+    "reason": {
+      "fr": "la sortie du modèle est comparée à une valeur",
+      "en": "the output of the model is compared to a value"
+    }
+  }
+]
