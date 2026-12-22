@@ -8,7 +8,20 @@
   "purpose": "cv",
   "readOn": "2026-12-22",
   "filesRead": 8,
-  "filesTotal": 8
+  "filesTotal": 8,
+  "review": {
+   "on": "2026-12-22",
+   "removed": [
+    {
+     "fr": "llm_agent.py, ligne 29 : indice « revenus et crédit ». La consigne demande au contraire d'ignorer le salaire de l'offre.",
+     "en": "llm_agent.py, line 29: clue “income and credit”. The prompt asks to ignore the salary of the job instead."
+    },
+    {
+     "fr": "interface.py, ligne 142 : un appel qui envoie « Hello! » pour tester la clé. Aucune donnée de personne n'y entre.",
+     "en": "interface.py, line 142: a call that sends “Hello!” to test the key. No data about people goes in."
+    }
+   ]
+  }
  },
  {
   "id": "deepface",

@@ -9,7 +9,7 @@ Draft for a lawyer to check. Not legal advice.
 - Check: a script (`...\scratchpad\build_law.py`) confirms that every `extract_fr` is a verbatim substring of the downloaded text (apostrophe style and the line-split `a)`/`i)` labels ignored; `[…]` marks a cut), and that each is at most 60 words.
 
 ## Result
-76 entries, all `status: "read"`. None `not_read`. Every article and paragraph on the list was read.
+91 entries, all `status: "read"` (76 at first, 15 added later the same day, see the end). None `not_read`. Every article and paragraph on the list was read.
 
 ## What I could not read or check
 - A consolidated AI Act version dated after 27.07.2026: I tried 2026-07-28, 08-02, 12-01, 12-02, 12-03, all 404. Assumed none exists yet. Check the "Consolidated versions" tab on EUR-Lex.
@@ -28,3 +28,10 @@ Draft for a lawyer to check. Not legal advice.
 8. **Art. 113(d):** Articles 102 to 110 apply from 2026-07-27 (not used by the engine).
 9. **GDPR numbering trap:** transfer information is Art. 13(1)(f); the automated-decision information is Art. 13(2)(f) (as the list asked) and Art. 15(1)(h).
 10. **Tone:** `condition` texts are conditional on purpose; no "violation" wording about a repository.
+
+## Added on 22 Dec 2026, after the first review
+Read in the same downloaded texts, with the same verbatim check on all 91 entries.
+- AI Act, Chapter III sections 2 and 3, dated 2027-12-02 by Art. 113(c): 9(1), 10(1), 11(1), 15(1), 17(1), 18(1). Art. 16 is used to name what stays outside the list: 16(b) name and address, 16(j) corrective measures, 16(k) proof to the authorities, 16(l) accessibility.
+- AI Act, same date question as Art. 49: 43(1), 43(2), 47(1), 48(3) sit in Chapter III section 5, and 72(1) in Chapter IX section 1. Art. 113(c) as amended moves only sections 1, 2 and 3 of Chapter III. They are questions for the lawyer, not dated points. Art. 73(1) (Chapter IX section 2) is named as left out.
+- GDPR: 13(1) and 14(1), the general information duties. The paraphrase of 35(3) now says "zone accessible au public".
+- Not read: CJEU C-634/21 (SCHUFA). EUR-Lex answered with an empty page, so nothing cites it.

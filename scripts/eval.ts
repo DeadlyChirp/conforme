@@ -20,7 +20,7 @@ async function measure(set: string) {
       files++;
       if (!labels.size) nothing++;
       const { findings } = await scan(trees, [{ path: `${dir}/${name}`, text }]);
-      const got = new Set(findings.map(labelOf));
+      const got = new Set(findings.filter((f) => f.kind !== "import").map(labelOf));
       for (const l of new Set([...got, ...labels])) {
         const t = tallies.get(familyOf(l)) ?? { right: 0, wrong: 0, missed: 0 };
         tallies.set(familyOf(l), t);

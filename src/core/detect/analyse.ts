@@ -35,6 +35,12 @@ const HTTP = /(^|\.)(fetch|post|request|get|urlopen|Request|axios|got|ky|stream|
 
 const clip = (s: string, n = 180): string => (s.length > n ? `${s.slice(0, n - 1)}…` : s);
 
+/** « langchain_openai », « langchain.llms » and « @langchain/openai » belong to the same family. */
+const family = (m: string): string => m.replace(/^@/, "").split(/[._/-]/)[0];
+/** Too general to say « AI » by their name alone: boto3 talks to all of AWS, « ai » and « agents » are common folder names. */
+const GENERAL = new Set(["boto3", "ai", "agents"]);
+const AI_MODULES = [...new Set(DETECTORS.flatMap((d) => d.modules))].filter((m) => !GENERAL.has(m)).sort((a, b) => b.length - a.length);
+
 export function analyse(file: SourceFile, root: N): Finding[] {
   const src = file.text;
   const lines = src.split(/\r?\n/);
@@ -104,6 +110,7 @@ export function analyse(file: SourceFile, root: N): Finding[] {
       }
     }
   };
+  const imported: { mod: string; n: N }[] = [];
   const walk = (n: N, scope: Scope): void => {
     let s = scope;
     if (FUNCS.has(n.t)) {
@@ -118,6 +125,7 @@ export function analyse(file: SourceFile, root: N): Finding[] {
     if (n.t === "import_statement" && f.source) {
       // import OpenAI, { x as y } from "z"
       const mod = own(strOf(f.source));
+      if (!n.c.some((c) => c.t === "type")) imported.push({ mod, n });
       if (!n.c.some((c) => c.t === "type"))
         for (const clause of n.c.filter((c) => c.t === "import_clause"))
           for (const c of clause.c) {
@@ -129,6 +137,7 @@ export function analyse(file: SourceFile, root: N): Finding[] {
     }
     if (n.t === "import_statement") {
       for (const c of n.c) {
+        if (c.t === "dotted_name" || c.t === "aliased_import") imported.push({ mod: text(c.f.name ?? c), n });
         if (c.t === "dotted_name") add(scope.names, text(c).split(".")[0], { k: "mod", path: text(c).split(".")[0] });
         if (c.t === "aliased_import") add(scope.names, text(c.f.alias), { k: "mod", path: text(c.f.name) });
       }
@@ -136,6 +145,7 @@ export function analyse(file: SourceFile, root: N): Finding[] {
     }
     if (n.t === "import_from_statement") {
       const mod = own(text(f.module_name));
+      imported.push({ mod, n });
       for (const c of n.c) {
         if (c === f.module_name) continue;
         if (c.t === "dotted_name") add(scope.names, text(c), { k: "mod", path: `${mod}.${text(c)}` });
@@ -347,12 +357,17 @@ export function analyse(file: SourceFile, root: N): Finding[] {
     const first = named ?? args(call).find((a) => a.t !== "keyword_argument" && a.t !== "object");
     return { inputLine: first?.l ?? call.l, clientLine: r?.ctor?.l ?? call.l };
   };
+  /** Families of libraries for which a call was recognised in this file. */
+  const resolved = new Set<string>();
   const match = (p: string): { det: Detector; rest: string } | undefined => {
     for (const det of DETECTORS)
       for (const m of det.modules) {
         if (!p.startsWith(m) || !/^[./]/.test(p.slice(m.length))) continue;
         const rest = p.slice(m.length + 1);
-        if (det.call.test(rest)) return { det, rest };
+        if (det.call.test(rest)) {
+          resolved.add(family(m));
+          return { det, rest };
+        }
       }
     return undefined;
   };
@@ -537,6 +552,12 @@ export function analyse(file: SourceFile, root: N): Finding[] {
   }
   function tool(n: N): void {
     push(n, { rule: "agent-tool", kind: "tool", confidence: "high", reason: { fr: "fonction mise à la disposition d'un agent", en: "function handed to an agent" } });
+  }
+  // Safety net: a library of AI is imported and nothing of it was recognised. Said once per file and library, never silently dropped.
+  for (const { mod, n } of imported) {
+    const m = AI_MODULES.find((x) => mod === x || (mod.startsWith(x) && /^[./]/.test(mod.slice(x.length))));
+    if (!m || resolved.has(family(m)) || out.some((o) => o.rule === `import-${family(m)}`) || /[./](types|errors|exceptions)\b/.test(mod) || file.path.split("/").includes(family(m))) continue;
+    push(n, { rule: `import-${family(m)}`, kind: "import", confidence: "low", reason: { fr: `bibliothèque « ${mod} » importée, appel non trouvé`, en: `library “${mod}” imported, call not found` } });
   }
   return out.sort((a, b) => a.line - b.line);
 }

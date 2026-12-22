@@ -8,6 +8,19 @@
  "readOn": "2026-12-22",
  "filesRead": 8,
  "filesTotal": 8,
+ "review": {
+  "on": "2026-12-22",
+  "removed": [
+   {
+    "fr": "llm_agent.py, ligne 29 : indice « revenus et crédit ». La consigne demande au contraire d'ignorer le salaire de l'offre.",
+    "en": "llm_agent.py, line 29: clue “income and credit”. The prompt asks to ignore the salary of the job instead."
+   },
+   {
+    "fr": "interface.py, ligne 142 : un appel qui envoie « Hello! » pour tester la clé. Aucune donnée de personne n'y entre.",
+    "en": "interface.py, line 142: a call that sends “Hello!” to test the key. No data about people goes in."
+   }
+  ]
+ },
  "findings": [
   {
    "file": "demo/llm_agent.py",
@@ -22,21 +35,6 @@
    "reason": {
     "fr": "mot « resume » dans le texte envoyé",
     "en": "word “resume” in the text sent"
-   }
-  },
-  {
-   "file": "demo/llm_agent.py",
-   "line": 29,
-   "endLine": 34,
-   "excerpt": "system_message = SystemMessage(content=\"\"\"",
-   "rule": "data-credit",
-   "kind": "data",
-   "topic": "credit",
-   "of": 109,
-   "confidence": "medium",
-   "reason": {
-    "fr": "mot « salary » dans le texte envoyé",
-    "en": "word “salary” in the text sent"
    }
   },
   {
@@ -233,20 +231,16 @@
    }
   },
   {
-   "file": "demo/interface.py",
-   "line": 142,
-   "endLine": 146,
-   "excerpt": "_ = openai.chat.completions.create(",
-   "rule": "openai-chat",
-   "kind": "llm",
-   "vendor": "openai",
-   "confidence": "high",
-   "model": "gpt-4o-mini",
-   "inputLine": 144,
-   "clientLine": 142,
+   "file": "demo/retriever.py",
+   "line": 7,
+   "endLine": 7,
+   "excerpt": "from langchain.agents.output_parsers import OpenAIFunctionsAgentOutputParser",
+   "rule": "import-langchain",
+   "kind": "import",
+   "confidence": "low",
    "reason": {
-    "fr": "appel à un modèle de langage (openai.chat.completions.create)",
-    "en": "call to a language model (openai.chat.completions.create)"
+    "fr": "bibliothèque « langchain.agents.output_parsers » importée, appel non trouvé",
+    "en": "library “langchain.agents.output_parsers” imported, call not found"
    }
   },
   {

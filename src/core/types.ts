@@ -19,6 +19,7 @@ export type Kind =
   | "data" // personal attribute read near what goes into a call
   | "decision" // output compared, sorted or tested
   | "log" // input or output written to a log
+  | "import" // AI library imported, no call recognised in the file
   | "dependency"; // named in a manifest, no call seen
 
 /** Kinds that are a use of AI by themselves. The others only describe one. */

@@ -1400,8 +1400,8 @@
   "title_fr": "AIPD : cas où elle est requise",
   "title_en": "DPIA: when required",
   "extract_fr": "l'évaluation systématique et approfondie d'aspects personnels concernant des personnes physiques, qui est fondée sur un traitement automatisé, y compris le profilage, et sur la base de laquelle sont prises des décisions produisant des effets juridiques à l'égard d'une personne physique ou l'affectant de manière significative de façon similaire",
-  "paraphrase_fr": "AIPD requise notamment pour l’évaluation systématique fondée sur un traitement automatisé avec décisions significatives, le traitement à grande échelle de données sensibles, la surveillance à grande échelle.",
-  "paraphrase_en": "DPIA required notably for systematic automated evaluation with significant decisions, large-scale sensitive data, large-scale monitoring.",
+  "paraphrase_fr": "AIPD requise notamment pour l’évaluation systématique fondée sur un traitement automatisé avec décisions significatives, le traitement à grande échelle de données sensibles, la surveillance systématique à grande échelle d’une zone accessible au public.",
+  "paraphrase_en": "DPIA required notably for systematic automated evaluation with significant decisions, large-scale sensitive data, large-scale systematic monitoring of a publicly accessible area.",
   "applies_to": [
    "controller"
   ],
@@ -1468,6 +1468,291 @@
   "condition": "If the vendor country has no adequacy decision.",
   "applies_from": "2018-05-25",
   "source_url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj/fra",
+  "read_on": "2026-12-22",
+  "status": "read"
+ },
+ {
+  "id": "AIA-9-1",
+  "instrument": "EU AI Act",
+  "article": "9",
+  "paragraph": "1",
+  "title_fr": "Gestion des risques",
+  "title_en": "Risk management",
+  "extract_fr": "Un système de gestion des risques est établi, mis en œuvre, documenté et tenu à jour en ce qui concerne les systèmes d’IA à haut risque.",
+  "paraphrase_fr": "Un système de gestion des risques est établi, documenté et tenu à jour pendant toute la vie du système.",
+  "paraphrase_en": "A risk management system is set up, documented and kept up to date throughout the life of the system.",
+  "applies_to": [
+   "provider"
+  ],
+  "condition": "If the system is high-risk (Chapter III, section 2).",
+  "applies_from": "2027-12-02",
+  "source_url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:02024R1689-20260727",
+  "read_on": "2026-12-22",
+  "status": "read"
+ },
+ {
+  "id": "AIA-10-1",
+  "instrument": "EU AI Act",
+  "article": "10",
+  "paragraph": "1",
+  "title_fr": "Données et gouvernance des données",
+  "title_en": "Data and data governance",
+  "extract_fr": "Les systèmes d'IA à haut risque faisant appel à des techniques qui impliquent l'entraînement de modèles d'IA au moyen de données sont développés sur la base de jeux de données d'entraînement, de validation et de test qui satisfont aux critères de qualité visés aux paragraphes 2, 3 et 4",
+  "paraphrase_fr": "Les jeux d’entraînement, de validation et de test répondent à des critères de qualité. Sans entraînement de modèle, seuls les jeux de test sont visés (10(6)).",
+  "paraphrase_en": "Training, validation and test sets meet quality criteria. Without model training, only the test sets are covered (10(6)).",
+  "applies_to": [
+   "provider"
+  ],
+  "condition": "If the system is high-risk (Chapter III, section 2); limited to test data when no model is trained.",
+  "applies_from": "2027-12-02",
+  "source_url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:02024R1689-20260727",
+  "read_on": "2026-12-22",
+  "status": "read"
+ },
+ {
+  "id": "AIA-11-1",
+  "instrument": "EU AI Act",
+  "article": "11",
+  "paragraph": "1",
+  "title_fr": "Documentation technique",
+  "title_en": "Technical documentation",
+  "extract_fr": "La documentation technique relative à un système d’IA à haut risque est établie avant que ce système ne soit mis sur le marché ou mis en service et est tenue à jour.",
+  "paraphrase_fr": "Une documentation technique est établie avant la mise sur le marché ou en service, puis tenue à jour.",
+  "paraphrase_en": "Technical documentation is drawn up before the system is placed on the market or put into service, then kept up to date.",
+  "applies_to": [
+   "provider"
+  ],
+  "condition": "If the system is high-risk (Chapter III, section 2).",
+  "applies_from": "2027-12-02",
+  "source_url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:02024R1689-20260727",
+  "read_on": "2026-12-22",
+  "status": "read"
+ },
+ {
+  "id": "AIA-15-1",
+  "instrument": "EU AI Act",
+  "article": "15",
+  "paragraph": "1",
+  "title_fr": "Exactitude, robustesse et cybersécurité",
+  "title_en": "Accuracy, robustness and cybersecurity",
+  "extract_fr": "La conception et le développement des systèmes d’IA à haut risque sont tels qu’ils leur permettent d’atteindre un niveau approprié d’exactitude, de robustesse et de cybersécurité, et de fonctionner de façon constante à cet égard tout au long de leur cycle de vie.",
+  "paraphrase_fr": "Le système atteint un niveau approprié d’exactitude, de robustesse et de cybersécurité, et le garde pendant toute sa vie.",
+  "paraphrase_en": "The system reaches an appropriate level of accuracy, robustness and cybersecurity, and keeps it throughout its life.",
+  "applies_to": [
+   "provider"
+  ],
+  "condition": "If the system is high-risk (Chapter III, section 2).",
+  "applies_from": "2027-12-02",
+  "source_url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:02024R1689-20260727",
+  "read_on": "2026-12-22",
+  "status": "read"
+ },
+ {
+  "id": "AIA-16",
+  "instrument": "EU AI Act",
+  "article": "16",
+  "paragraph": "",
+  "title_fr": "Obligations du fournisseur : la liste",
+  "title_en": "Provider obligations: the list",
+  "extract_fr": "Les fournisseurs de systèmes d’IA à haut risque: a) veillent à ce que leurs systèmes d’IA à haut risque soient conformes aux exigences énoncées à la section 2",
+  "paraphrase_fr": "Cet article énumère les obligations du fournisseur d’un système à haut risque et renvoie aux articles qui les détaillent.",
+  "paraphrase_en": "This article lists the obligations of the provider of a high-risk system and points to the articles that detail them.",
+  "applies_to": [
+   "provider"
+  ],
+  "condition": "Used to name what stays outside the list of points.",
+  "applies_from": "2027-12-02",
+  "source_url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:02024R1689-20260727",
+  "read_on": "2026-12-22",
+  "status": "read"
+ },
+ {
+  "id": "AIA-17-1",
+  "instrument": "EU AI Act",
+  "article": "17",
+  "paragraph": "1",
+  "title_fr": "Gestion de la qualité",
+  "title_en": "Quality management",
+  "extract_fr": "Les fournisseurs de systèmes d’IA à haut risque mettent en place un système de gestion de la qualité garantissant le respect du présent règlement.",
+  "paraphrase_fr": "Le fournisseur met en place un système de gestion de la qualité documenté, proportionné à sa taille (17(2)).",
+  "paraphrase_en": "The provider sets up a documented quality management system, in proportion to its size (17(2)).",
+  "applies_to": [
+   "provider"
+  ],
+  "condition": "If the system is high-risk (Chapter III, section 3).",
+  "applies_from": "2027-12-02",
+  "source_url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:02024R1689-20260727",
+  "read_on": "2026-12-22",
+  "status": "read"
+ },
+ {
+  "id": "AIA-18-1",
+  "instrument": "EU AI Act",
+  "article": "18",
+  "paragraph": "1",
+  "title_fr": "Conservation des documents",
+  "title_en": "Document keeping",
+  "extract_fr": "Pendant une période prenant fin 10 ans après la mise sur le marché ou la mise en service du système d’IA à haut risque, le fournisseur tient à la disposition des autorités nationales compétentes",
+  "paraphrase_fr": "Le fournisseur garde la documentation à la disposition des autorités pendant 10 ans.",
+  "paraphrase_en": "The provider keeps the documentation available to the authorities for 10 years.",
+  "applies_to": [
+   "provider"
+  ],
+  "condition": "If the system is high-risk (Chapter III, section 3).",
+  "applies_from": "2027-12-02",
+  "source_url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:02024R1689-20260727",
+  "read_on": "2026-12-22",
+  "status": "read"
+ },
+ {
+  "id": "AIA-43-1",
+  "instrument": "EU AI Act",
+  "article": "43",
+  "paragraph": "1",
+  "title_fr": "Évaluation de la conformité (annexe III, point 1)",
+  "title_en": "Conformity assessment (Annex III, point 1)",
+  "extract_fr": "Pour les systèmes d’IA à haut risque énumérés à l’annexe III, point 1 […] il choisit l’une des procédures d’évaluation de la conformité suivantes",
+  "paraphrase_fr": "Pour la biométrie, le fournisseur suit le contrôle interne ou passe par un organisme notifié, selon les normes appliquées.",
+  "paraphrase_en": "For biometrics, the provider follows internal control or goes through a notified body, depending on the standards applied.",
+  "applies_to": [
+   "provider"
+  ],
+  "condition": "Annex III, point 1 (Chapter III, section 5). Date question, same as Article 49: outside Chapter III sections 1 to 3, so not postponed by 113(c).",
+  "applies_from": "2026-08-02",
+  "source_url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:02024R1689-20260727",
+  "read_on": "2026-12-22",
+  "status": "read"
+ },
+ {
+  "id": "AIA-43-2",
+  "instrument": "EU AI Act",
+  "article": "43",
+  "paragraph": "2",
+  "title_fr": "Évaluation de la conformité (annexe III, points 2 à 8)",
+  "title_en": "Conformity assessment (Annex III, points 2 to 8)",
+  "extract_fr": "Pour les systèmes d’IA à haut risque visés à l’annexe III, points 2 à 8, les fournisseurs suivent la procédure d’évaluation de la conformité fondée sur le contrôle interne visée à l’annexe VI, qui ne prévoit pas d’intervention d’un organisme notifié.",
+  "paraphrase_fr": "Le fournisseur suit une évaluation de la conformité par contrôle interne, sans organisme notifié.",
+  "paraphrase_en": "The provider follows a conformity assessment by internal control, without a notified body.",
+  "applies_to": [
+   "provider"
+  ],
+  "condition": "Annex III, points 2 to 8 (Chapter III, section 5). Date question, same as Article 49: outside Chapter III sections 1 to 3, so not postponed by 113(c).",
+  "applies_from": "2026-08-02",
+  "source_url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:02024R1689-20260727",
+  "read_on": "2026-12-22",
+  "status": "read"
+ },
+ {
+  "id": "AIA-47-1",
+  "instrument": "EU AI Act",
+  "article": "47",
+  "paragraph": "1",
+  "title_fr": "Déclaration UE de conformité",
+  "title_en": "EU declaration of conformity",
+  "extract_fr": "Le fournisseur établit une déclaration UE de conformité écrite, lisible par machine, signée à la main ou électroniquement concernant chaque système d’IA à haut risque",
+  "paraphrase_fr": "Le fournisseur signe une déclaration UE de conformité pour chaque système et la garde dix ans.",
+  "paraphrase_en": "The provider signs an EU declaration of conformity for each system and keeps it for ten years.",
+  "applies_to": [
+   "provider"
+  ],
+  "condition": "High-risk system (Chapter III, section 5). Date question, same as Article 49: outside Chapter III sections 1 to 3, so not postponed by 113(c).",
+  "applies_from": "2026-08-02",
+  "source_url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:02024R1689-20260727",
+  "read_on": "2026-12-22",
+  "status": "read"
+ },
+ {
+  "id": "AIA-48-3",
+  "instrument": "EU AI Act",
+  "article": "48",
+  "paragraph": "3",
+  "title_fr": "Marquage CE",
+  "title_en": "CE marking",
+  "extract_fr": "Le marquage CE est apposé de façon visible, lisible et indélébile sur les systèmes d’IA à haut risque.",
+  "paraphrase_fr": "Le marquage CE est apposé sur le système ; il peut être numérique (48(2)).",
+  "paraphrase_en": "The CE marking is put on the system; it can be digital (48(2)).",
+  "applies_to": [
+   "provider"
+  ],
+  "condition": "High-risk system (Chapter III, section 5). Date question, same as Article 49: outside Chapter III sections 1 to 3, so not postponed by 113(c).",
+  "applies_from": "2026-08-02",
+  "source_url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:02024R1689-20260727",
+  "read_on": "2026-12-22",
+  "status": "read"
+ },
+ {
+  "id": "AIA-72-1",
+  "instrument": "EU AI Act",
+  "article": "72",
+  "paragraph": "1",
+  "title_fr": "Surveillance après commercialisation",
+  "title_en": "Post-market monitoring",
+  "extract_fr": "Les fournisseurs établissent et documentent un système de surveillance après commercialisation d’une manière qui soit proportionnée à la nature des technologies d’IA et des risques du système d’IA à haut risque.",
+  "paraphrase_fr": "Le fournisseur suit les performances du système après sa mise sur le marché, avec un plan documenté.",
+  "paraphrase_en": "The provider monitors how the system performs after it is placed on the market, with a documented plan.",
+  "applies_to": [
+   "provider"
+  ],
+  "condition": "High-risk system (Chapter IX, section 1). Date question, same as Article 49: outside Chapter III sections 1 to 3, so not postponed by 113(c).",
+  "applies_from": "2026-08-02",
+  "source_url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:02024R1689-20260727",
+  "read_on": "2026-12-22",
+  "status": "read"
+ },
+ {
+  "id": "GDPR-13-1",
+  "instrument": "GDPR",
+  "article": "13",
+  "paragraph": "1",
+  "title_fr": "Information de la personne, collecte directe",
+  "title_en": "Information for the person, direct collection",
+  "extract_fr": "Lorsque des données à caractère personnel relatives à une personne concernée sont collectées auprès de cette personne, le responsable du traitement lui fournit, au moment où les données en question sont obtenues, toutes les informations suivantes",
+  "paraphrase_fr": "Au moment de la collecte, la personne apprend qui traite ses données, pour quelles finalités, sur quelle base et qui les reçoit.",
+  "paraphrase_en": "When the data is collected, the person learns who processes it, for which purposes, on which basis and who receives it.",
+  "applies_to": [
+   "controller"
+  ],
+  "condition": "If the data comes from the person.",
+  "applies_from": "2018-05-25",
+  "source_url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj/fra",
+  "read_on": "2026-12-22",
+  "status": "read"
+ },
+ {
+  "id": "GDPR-14-1",
+  "instrument": "GDPR",
+  "article": "14",
+  "paragraph": "1",
+  "title_fr": "Information de la personne, autre source",
+  "title_en": "Information for the person, other source",
+  "extract_fr": "Lorsque les données à caractère personnel n'ont pas été collectées auprès de la personne concernée, le responsable du traitement fournit à celle-ci toutes les informations suivantes",
+  "paraphrase_fr": "Si les données viennent d’ailleurs, la personne reçoit les mêmes informations et la source, au plus tard un mois après.",
+  "paraphrase_en": "If the data comes from elsewhere, the person receives the same information and the source, within one month at most.",
+  "applies_to": [
+   "controller"
+  ],
+  "condition": "If the data does not come from the person.",
+  "applies_from": "2018-05-25",
+  "source_url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj/fra",
+  "read_on": "2026-12-22",
+  "status": "read"
+ },
+ {
+  "id": "AIA-73-1",
+  "instrument": "EU AI Act",
+  "article": "73",
+  "paragraph": "1",
+  "title_fr": "Signalement d’incidents graves",
+  "title_en": "Reporting of serious incidents",
+  "extract_fr": "Les fournisseurs de systèmes d’IA à haut risque mis sur le marché de l’Union signalent tout incident grave aux autorités de surveillance du marché des États membres dans lesquels cet incident s’est produit.",
+  "paraphrase_fr": "Le fournisseur signale tout incident grave aux autorités de surveillance du marché.",
+  "paraphrase_en": "The provider reports any serious incident to the market surveillance authorities.",
+  "applies_to": [
+   "provider"
+  ],
+  "condition": "Used to name what stays outside the list of points (Chapter IX, section 2).",
+  "applies_from": "2026-08-02",
+  "source_url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:02024R1689-20260727",
   "read_on": "2026-12-22",
   "status": "read"
  }

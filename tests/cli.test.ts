@@ -22,6 +22,9 @@ describe("command line", () => {
     expect(j.items.every((i: { evidence: unknown[] }) => i.evidence.length > 0)).toBe(true);
   });
   it("check: 0 when all is declared, 1 with the line when it is not", () => {
+    const bare = run("scan", "fixtures/declared").out;
+    expect(bare).toContain("Aucun usage n’est déclaré");
+    expect(bare).not.toContain("Points applicables");
     expect(run("check", "fixtures/declared").code).toBe(0);
     const r = run("check", "fixtures/undeclared");
     expect(r.code).toBe(1);

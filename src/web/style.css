@@ -114,7 +114,7 @@ main > section, footer { padding-inline: var(--edge); max-width: 1392px; margin-
 @keyframes nudge { 35% { transform: translateZ(-104px) rotateX(calc(var(--turn) * 25deg + 13deg)); } }
 
 /* The file, seen from the front edge: every sheet is a real sheet, its thickness counts */
-#stage { position: relative; height: 560px; perspective: 1500px; perspective-origin: 40% -10%; --w: 284px; --h: 240px; --t: 11.5px; --cols: 4; }
+#stage { position: relative; height: 560px; perspective: 1500px; perspective-origin: 40% -10%; --w: 284px; --h: 240px; --t: 9.2px; --cols: 4; }
 .desk { position: absolute; left: 0; bottom: 70px; width: var(--w); height: var(--h); transform-style: preserve-3d; transform-origin: 0 100%; transform: rotateX(62deg) rotateZ(-8deg); }
 .desk > * { position: absolute; }
 .marks { pointer-events: none; }
@@ -196,6 +196,9 @@ input[type="text"], select { height: 48px; padding: 0 12px; border: 2px solid va
 .meter i { display: block; height: 100%; background: var(--thread); transform-origin: 0 0; }
 .choices { display: flex; flex-wrap: wrap; gap: 12px 20px; margin: 16px 0 24px; }
 .choices .field { flex: 0 1 380px; }
+.todo #purpose { outline: 3px solid var(--thread); outline-offset: 2px; }
+#chosen:empty { display: none; }
+.note + #draft, .actions[hidden] + #draft { margin-top: 20px; }
 .actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 12px; }
 #draft { background: var(--sheet); padding: clamp(20px, 4vw, 56px); border-radius: var(--round); max-width: 960px; overflow-wrap: anywhere; }
 #draft.blank { background: none; border: 2px dashed var(--line); padding: 28px; max-width: 760px; }
@@ -212,6 +215,7 @@ input[type="text"], select { height: 48px; padding: 0 12px; border: 2px solid va
 #draft li::marker { color: var(--thread-dark); font-weight: 700; }
 #draft blockquote { padding: 12px 16px; background: var(--sheet-2); font-weight: 600; }
 #draft blockquote + h1 { margin-top: 28px; }
+#draft * + blockquote { margin-top: 24px; }
 code { font: 0.875em var(--code); }
 #draft code { background: var(--sheet-2); padding: 1px 4px; }
 #draft a { color: var(--thread-dark); }
@@ -241,7 +245,7 @@ footer .notice { font-weight: 700; margin-bottom: 4px; }
 @media (min-width: 1400px) {
   #hero { grid-template-columns: 484px 288px minmax(0, 1fr); column-gap: 48px; min-height: min(700px, calc(100vh - 150px)); }
   #code { font-size: 0.9375rem; --row: 32px; }
-  #stage { --w: 330px; --h: 260px; --t: 11px; }
+  #stage { --w: 330px; --h: 260px; --t: 9.4px; }
   .cover b { font-size: 3.125rem; }
   .cover span { font-size: 1.75rem; }
 }
@@ -268,7 +272,7 @@ footer .notice { font-weight: 700; margin-bottom: 4px; }
   .date small { font-size: 0.6875rem; margin-top: 1px; }
   .turners button { border-width: 0; width: 44px; }
   #detail { grid-column: 1 / -1; min-height: 0; margin: 2px 0 0; font-size: 0.8125rem; }
-  #stage { height: 292px; perspective: 1000px; --w: min(216px, 58vw); --h: 122px; --t: 7.2px; --cols: 3; }
+  #stage { height: 292px; perspective: 1000px; --w: min(216px, 58vw); --h: 122px; --t: 5.7px; --cols: 3; }
   #threads path { stroke-width: 1; }
   #threads path.in { stroke-width: 1.8; }
   .desk { left: 14px; bottom: 20px; }
@@ -299,7 +303,7 @@ footer .notice { font-weight: 700; margin-bottom: 4px; }
   .drum { height: 150px; }
   .drum label { font-size: 1.1875rem; }
   #detail { font-size: 1rem; }
-  #stage { height: 420px; --w: 330px; --h: 190px; --t: 9.6px; --cols: 4; }
+  #stage { height: 420px; --w: 330px; --h: 190px; --t: 7.7px; --cols: 4; }
   .tab { font-size: 0.75rem; height: 17px; line-height: 17px; }
   .cover b { font-size: 2.5rem; }
   .cover span { font-size: 1.375rem; }

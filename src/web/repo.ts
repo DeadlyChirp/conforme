@@ -1,7 +1,7 @@
 import { isReadable, MAX_BYTES, scanFile, usesOf } from "../core/detect/scan.ts";
 import { Trees } from "../core/detect/tree.ts";
 import { TOPICS } from "../core/detect/words.ts";
-import { draft, day, type Source, toMarkdown } from "../core/dossier/dossier.ts";
+import { draft, day, type Source, toInventory, toMarkdown } from "../core/dossier/dossier.ts";
 import { PURPOSES } from "../core/law/purposes.ts";
 import type { Finding, Role, SourceFile } from "../core/types.ts";
 import { el, lang, say, t } from "./dom.ts";
@@ -25,7 +25,8 @@ const trees = new Trees(async (file) => {
 export async function startRepo(root: HTMLElement): Promise<void> {
   let source: Source | undefined;
   let findings: Finding[] = [];
-  let chosen = false;
+  /** True while the use shown is the one we chose for a stored example. */
+  let ours = false;
   let running: AbortController | undefined;
 
   const address = el("input", { type: "text", id: "address", placeholder: "https://github.com/", autocomplete: "off", spellcheck: "false", autocapitalize: "off", "aria-describedby": "state" });
@@ -36,8 +37,9 @@ export async function startRepo(root: HTMLElement): Promise<void> {
   const state = el("p", { id: "state", role: "status" });
   const bar = el("i", {});
   const meter = el("div", { class: "meter", hidden: true }, bar);
-  const purposes = el("select", { id: "purpose" }, ...PURPOSES.map((p) => el("option", { value: p.id }, say(p.label[lang]))));
+  const purposes = el("select", { id: "purpose" }, el("option", { value: "" }, say(t.choose)), ...PURPOSES.map((p) => el("option", { value: p.id }, say(p.label[lang]))));
   const roles = el("select", { id: "role" }, ...(["both", "provider", "deployer"] as Role[]).map((r) => el("option", { value: r }, say(t.roles[r]))));
+  const chosen = el("p", { class: "note", id: "chosen" });
   const cues = el("p", { class: "note" });
   const copy = el("button", { class: "plain", type: "button" }, t.copy);
   const save = el("button", { class: "plain", type: "button" }, t.save);
@@ -45,15 +47,18 @@ export async function startRepo(root: HTMLElement): Promise<void> {
   const actions = el("div", { class: "actions", hidden: true }, copy, save, print);
   const page = el("article", { id: "draft", class: "blank", "aria-label": t.draft }, el("p", {}, say(t.empty)));
   const choices = el("div", { class: "choices", hidden: true }, el("p", { class: "field" }, el("label", { for: "purpose" }, say(t.purpose)), purposes), el("p", { class: "field" }, el("label", { for: "role" }, t.role), roles));
-  root.replaceChildren(form, el("div", { class: "examples" }, el("p", {}, say(t.examples)), examples), state, meter, choices, cues, actions, page);
+  root.replaceChildren(form, el("div", { class: "examples" }, el("p", {}, say(t.examples)), examples), state, meter, choices, chosen, cues, actions, page);
 
   addEventListener("beforeprint", () => page.querySelectorAll("details").forEach((d) => (d.open = true)));
-  const markdown = (): string => toMarkdown(draft(source!, findings, purposes.value, roles.value as Role, new Date()), lang);
+  const markdown = (): string => purposes.value ? toMarkdown(draft({ ...source!, ours }, findings, purposes.value, roles.value as Role, new Date()), lang) : toInventory(source!, findings, lang);
   const show = (): void => {
     if (!source) return;
     page.classList.remove("blank");
     page.replaceChildren(...render(markdown()));
-    actions.hidden = choices.hidden = false;
+    choices.hidden = false;
+    actions.hidden = !purposes.value;
+    choices.classList.toggle("todo", !purposes.value);
+    chosen.textContent = ours ? say(t.ours) : purposes.value ? "" : say(t.undeclared);
     const topics = TOPICS.filter((x) => findings.some((f) => f.topic === x.id));
     cues.textContent = topics.length ? say(t.cues(topics.map((x) => x.label[lang]).join(", "))) : "";
   };
@@ -66,8 +71,11 @@ export async function startRepo(root: HTMLElement): Promise<void> {
     bar.style.transform = `scaleX(${all ? done / all : 0})`;
     if (done < all) say2(t.progress(done, all));
   };
-  const finish = (s: Source, f: Finding[]): void => {
+  const finish = (s: Source, f: Finding[], use = ""): void => {
     source = s;
+    // What a code is for is never guessed: a new reading starts with nothing declared
+    purposes.value = use;
+    ours = use !== "";
     findings = f;
     const uses = usesOf(f).length;
     say2(`${t.done(s.filesRead, uses)}${s.filesTotal && s.filesTotal > s.filesRead ? ` ${t.capped(s.filesRead, s.filesTotal)}` : ""}`);
@@ -108,7 +116,7 @@ export async function startRepo(root: HTMLElement): Promise<void> {
       // The page never shows the draft of another repository under an error
       source = undefined;
       actions.hidden = choices.hidden = true;
-      cues.textContent = "";
+      cues.textContent = chosen.textContent = "";
       page.classList.add("blank");
       page.replaceChildren(el("p", {}, say(t.empty)));
     } finally {
@@ -144,7 +152,7 @@ export async function startRepo(root: HTMLElement): Promise<void> {
     }).then(() => (folder.value = ""));
   });
   purposes.addEventListener("change", () => {
-    chosen = true;
+    ours = false;
     show();
   });
   roles.addEventListener("change", show);
@@ -166,10 +174,9 @@ export async function startRepo(root: HTMLElement): Promise<void> {
     b.addEventListener("click", async () => {
       running?.abort(new DOMException("", "AbortError"));
       const full = (await fetch(`/examples/${x.id}.json`).then((r) => r.json())) as Example;
-      if (!chosen) purposes.value = x.purpose;
       for (const o of examples.querySelectorAll("button")) o.setAttribute("aria-pressed", String(o === b));
-      finish(full, full.findings);
+      finish(full, full.findings, x.purpose);
     });
-    examples.append(el("li", {}, b, " ", el("small", {}, `${say(t.exampleDate(day(x.readOn, lang)))}, ${x.licence}`)));
+    examples.append(el("li", {}, b, " ", el("small", {}, `${say(t.exampleDate(day(x.readOn, lang)))}, ${x.licence}, ${x.review ? say(t.reviewed) : say(t.raw)}`)));
   }
 }

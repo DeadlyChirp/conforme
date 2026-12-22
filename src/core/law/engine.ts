@@ -19,6 +19,7 @@ export interface Item {
 }
 export interface Question {
   id: string;
+  to: "team" | "lawyer";
   ask: Bi;
   texts: LawText[];
   evidence: Evidence[];
@@ -67,10 +68,12 @@ export function assess(findings: Finding[], purposeId: string, role: Role, today
   const day = today.toISOString().slice(0, 10);
   const uses = signs.get("ai") ?? [];
   const inputs = findings.filter((f) => USE_KINDS.includes(f.kind)).map((f) => ({ file: f.file, line: f.inputLine ?? f.line }));
-  const has = (n: Trait | Sign): boolean => signs.has(n as Sign) || (uses.length > 0 && purpose.traits.includes(n as Trait));
+  const plain = (n: Trait | Sign): boolean => signs.has(n as Sign) || (uses.length > 0 && purpose.traits.includes(n as Trait));
+  const has = (n: Trait | Sign): boolean => (n === "judges" ? plain("decision") || plain("decides") : plain(n));
+  const suits = (r?: Rule["role"]): boolean => !r || role === "both" || role === r;
   /** The line that raises a rule: what the code shows first, the call itself when only the purpose matters. */
   const evidenceFor = (needs: (Trait | Sign)[]): Evidence[] => {
-    const own = needs.filter((n) => n !== "ai" && signs.has(n as Sign)).flatMap((n) => signs.get(n as Sign)!);
+    const own = needs.map((n) => (n === "judges" ? "decision" : n)).filter((n) => n !== "ai" && signs.has(n as Sign)).flatMap((n) => signs.get(n as Sign)!);
     return uniq(own.length ? own : needs.includes("personal") ? inputs : uses);
   };
   const item = (id: string, needs: (Trait | Sign)[], when: Bi, forRole?: Rule["role"]): Item => {
@@ -78,7 +81,7 @@ export function assess(findings: Finding[], purposeId: string, role: Role, today
     return { text, when, role: forRole, evidence: evidenceFor(needs), inForce: text.applies_from <= day };
   };
 
-  const questions = QUESTIONS.filter((q) => q.needs.every(has) && !(q.not ?? []).some(has)).map((q) => ({ id: q.id, ask: q.ask, texts: q.texts.map(law), evidence: evidenceFor(q.needs) }));
+  const questions = QUESTIONS.filter((q) => suits(q.role) && q.needs.every(has) && !(q.not ?? []).some(has)).map((q) => ({ id: q.id, to: q.to, ask: q.ask, texts: q.texts.map(law), evidence: evidenceFor(q.needs) }));
   const result = { purpose, role, questions, signs: [...signs.keys()] };
   if (!uses.length) return { ...result, items: [], questions: [] };
 
@@ -89,7 +92,7 @@ export function assess(findings: Finding[], purposeId: string, role: Role, today
 
   const items: Item[] = [];
   for (const r of RULES) {
-    if (r.role && role !== "both" && role !== r.role) continue;
+    if (!suits(r.role)) continue;
     if (!r.needs.every(has) || items.some((i) => i.text.id === r.text)) continue;
     items.push(item(r.text, r.needs, r.when, r.role));
     if (r.text === "AIA-6-2" && purpose.annex) items.push(item(purpose.annex, r.needs, r.when));

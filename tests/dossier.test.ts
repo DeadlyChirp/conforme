@@ -3,7 +3,7 @@ import { beforeAll, describe, expect, it } from "vitest";
 import { diskTrees } from "../src/cli/trees.ts";
 import { check, glob, parseDeclaration } from "../src/core/check.ts";
 import { scan } from "../src/core/detect/scan.ts";
-import { draft, FORBIDDEN, NOTICE, toMarkdown, typo } from "../src/core/dossier/dossier.ts";
+import { draft, FORBIDDEN, NOTICE, toInventory, toMarkdown, typo } from "../src/core/dossier/dossier.ts";
 import { HERO_CODE, HERO_FILE } from "../src/core/hero.ts";
 import { PURPOSES } from "../src/core/law/purposes.ts";
 import type { Finding, Lang, Role } from "../src/core/types.ts";
@@ -52,6 +52,31 @@ describe("the draft file", () => {
     expect([d.uses.length, d.aside.length]).toEqual([1, 1]);
     expect(toMarkdown(d, "fr")).toContain("1 usage de plus dans les tests");
     expect(draft(source, inTests, "cv", "both", NOW).uses).toHaveLength(1);
+  });
+  it("declares nothing by itself: without a use, an inventory and no point", () => {
+    const md = toInventory(source, hero, "fr");
+    expect(md).toContain("Aucun usage n’est déclaré");
+    expect(md).toContain("lire.py:6");
+    expect(md).not.toMatch(/article|Points|Questions|Usage déclaré/);
+    for (const lang of ["fr", "en"] as Lang[]) expect(toInventory(source, all, lang)).not.toMatch(FORBIDDEN);
+  });
+  it("says when the use was chosen by us, and what was removed by hand", () => {
+    const md = toMarkdown(draft({ ...source, ours: true, review: { on: "2026-12-22", removed: [{ fr: "un appel", en: "a call" }] } }, hero, "cv", "both", NOW), "fr");
+    expect(md).toContain("trier des CV, choisi par nous pour cet exemple");
+    expect(md).toContain("Exemple relu à la main le 22 décembre 2026");
+    expect(toMarkdown(draft(source, hero, "cv", "both", NOW), "fr")).not.toContain("choisi par nous");
+  });
+  it("marks each clue about data as to be confirmed, in the list and in the record", () => {
+    const clue: Finding = { ...hero[0], rule: "data", kind: "data", topic: "candidate", line: 9 };
+    const md = toMarkdown(draft(source, [...hero, clue], "cv", "both", NOW), "fr");
+    expect(md).toContain("- candidatures, à confirmer");
+    expect(md).toContain("candidatures (à confirmer)");
+  });
+  it("the CV example holds nothing of what was removed by hand", () => {
+    const x = JSON.parse(readFileSync(new URL("../public/examples/resume-screening.json", import.meta.url), "utf8")) as { findings: Finding[]; review: { removed: unknown[] } };
+    expect(x.review.removed).toHaveLength(2);
+    expect(x.findings.some((f) => f.topic === "credit" || (f.file === "demo/interface.py" && f.line === 142))).toBe(false);
+    expect(toMarkdown(draft(source, x.findings, "cv", "both", NOW), "fr")).not.toMatch(/revenus|interface\.py:14[24]/);
   });
   it("says so when nothing is found, without concluding", () => {
     expect(toMarkdown(draft(source, [], "cv", "both", NOW), "fr")).toContain("Cela ne prouve pas");

@@ -4,17 +4,18 @@ import { basename, join, relative, resolve } from "node:path";
 import { parseArgs } from "node:util";
 import { check, parseDeclaration } from "../core/check.ts";
 import { isReadable, MAX_BYTES, scan } from "../core/detect/scan.ts";
-import { draft, NOTICE, toMarkdown } from "../core/dossier/dossier.ts";
+import { draft, NOTICE, toInventory, toMarkdown } from "../core/dossier/dossier.ts";
 import { PURPOSES } from "../core/law/purposes.ts";
 import type { Lang, Role, SourceFile } from "../core/types.ts";
 import { diskTrees } from "./trees.ts";
 
-const HELP = `conforme: finds where a repository uses AI and drafts an AI Act and GDPR file.
+const HELP = `conforme: finds where a repository uses AI and drafts an AI Act and GDPR dossier.
 ${NOTICE.en}
 
   conforme scan <path> [--purpose <id>] [--role provider|deployer|both] [--format md|json] [--lang fr|en] [--out <file>]
   conforme check <path> [--config conforme.yml] [--lang fr|en]
 
+Without --purpose, only the uses of AI are listed: the points depend on what the code is for.
 Purposes: ${PURPOSES.map((p) => p.id).join(", ")}
 Exit codes: 0 done, 1 a use of AI is not declared (check), 2 wrong arguments or unreadable file.`;
 
@@ -40,7 +41,7 @@ async function main(argv: string[]): Promise<number> {
   const { values: v, positionals } = parseArgs({
     args: argv,
     allowPositionals: true,
-    options: { purpose: { type: "string", default: "search" }, role: { type: "string", default: "both" }, format: { type: "string", default: "md" }, lang: { type: "string", default: "fr" }, out: { type: "string" }, config: { type: "string" }, help: { type: "boolean", short: "h", default: false } },
+    options: { purpose: { type: "string" }, role: { type: "string", default: "both" }, format: { type: "string", default: "md" }, lang: { type: "string", default: "fr" }, out: { type: "string" }, config: { type: "string" }, help: { type: "boolean", short: "h", default: false } },
   });
   const [command, path = "."] = positionals;
   if (v.help || !command) {
@@ -48,7 +49,7 @@ async function main(argv: string[]): Promise<number> {
     return v.help ? 0 : 2;
   }
   if (!["scan", "check"].includes(command)) throw new Usage(`Unknown command: ${command}`);
-  if (!PURPOSES.some((p) => p.id === v.purpose)) throw new Usage(`Unknown purpose: ${v.purpose}. Known: ${PURPOSES.map((p) => p.id).join(", ")}`);
+  if (v.purpose !== undefined && !PURPOSES.some((p) => p.id === v.purpose)) throw new Usage(`Unknown purpose: ${v.purpose}. Known: ${PURPOSES.map((p) => p.id).join(", ")}`);
   if (!["provider", "deployer", "both"].includes(v.role)) throw new Usage(`Unknown role: ${v.role}`);
   if (!["md", "json"].includes(v.format)) throw new Usage(`Unknown format: ${v.format}`);
   if (!["fr", "en"].includes(v.lang)) throw new Usage(`Unknown language: ${v.lang}`);
@@ -65,8 +66,9 @@ async function main(argv: string[]): Promise<number> {
     return report.undeclared.length ? 1 : 0;
   }
 
-  const d = draft({ name: basename(root), filesRead: result.filesRead }, result.findings, v.purpose, v.role as Role, new Date());
-  const output = v.format === "json" ? JSON.stringify({ notice: NOTICE[lang], purpose: v.purpose, role: v.role, filesRead: result.filesRead, skipped: result.skipped, findings: result.findings, items: d.assessment.items.map((i) => ({ text: i.text.id, from: i.text.applies_from, inForce: i.inForce, when: i.when[lang], evidence: i.evidence })), questions: d.assessment.questions.map((q) => ({ id: q.id, ask: q.ask[lang], evidence: q.evidence })) }, null, 2) : toMarkdown(d, lang);
+  const source = { name: basename(root), filesRead: result.filesRead };
+  const d = v.purpose === undefined ? undefined : draft(source, result.findings, v.purpose, v.role as Role, new Date());
+  const output = v.format === "json" ? JSON.stringify({ notice: NOTICE[lang], purpose: v.purpose ?? null, role: v.role, filesRead: result.filesRead, skipped: result.skipped, findings: result.findings, items: d?.assessment.items.map((i) => ({ text: i.text.id, from: i.text.applies_from, inForce: i.inForce, when: i.when[lang], evidence: i.evidence })), questions: d?.assessment.questions.map((q) => ({ id: q.id, to: q.to, ask: q.ask[lang], evidence: q.evidence })) }, null, 2) : d ? toMarkdown(d, lang) : toInventory(source, result.findings, lang);
   if (v.out) await writeFile(v.out, output);
   else console.log(output);
   return 0;

@@ -1,5 +1,5 @@
 import "./style.css";
-import { LIMITS, NOTICE } from "../core/dossier/dossier.ts";
+import { LIMITS, NOTICE, OUTSIDE } from "../core/dossier/dossier.ts";
 import evaluation from "../data/eval.json" with { type: "json" };
 import guard from "../data/guard.json" with { type: "json" };
 import { $, el, lang, say, t } from "./dom.ts";
@@ -32,7 +32,7 @@ $("#guard-body").append(
 const e = evaluation.heldOut;
 const share = (x: number | null): string => new Intl.NumberFormat(lang === "fr" ? "fr-FR" : "en-GB", { style: "percent", maximumFractionDigits: 0 }).format(x ?? 0);
 $("#limits-body").append(
-  el("div", {}, el("ul", {}, ...[...LIMITS.map((l) => l[lang]), ...t.notDone].map((l) => el("li", {}, say(l))))),
+  el("div", {}, el("ul", {}, ...[...LIMITS.map((l) => l[lang]), OUTSIDE[lang], ...t.notDone].map((l) => el("li", {}, say(l))))),
   el(
     "div",
     {},

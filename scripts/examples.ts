@@ -25,7 +25,14 @@ for (const r of repos) {
       return { path, text: await res.text() };
     }))));
   const result = await scan(trees, files);
-  const head = { id: r.id, name: r.name, commit: r.commit, base: `https://github.com/${r.name}/blob/${r.commit}/`, licence: r.licence, purpose: r.purpose, readOn: r.readOn, filesRead: result.filesRead, filesTotal: all.length };
+  // Read by hand: the corrections are written in eval/repos.json and shown in the example. The detectors are not touched.
+  const review = "review" in r ? r.review : undefined;
+  for (const x of review?.removed ?? []) {
+    const hit = (f: (typeof result.findings)[number]): boolean => f.file === x.file && f.line === x.line && f.kind === x.kind && (!("topic" in x) || f.topic === x.topic);
+    if (!result.findings.some(hit)) throw new Error(`${r.name}: nothing to remove at ${x.file}:${x.line}`);
+    result.findings = result.findings.filter((f) => !hit(f) && !(x.kind === "llm" && f.file === x.file && f.of === x.line));
+  }
+  const head = { id: r.id, name: r.name, commit: r.commit, base: `https://github.com/${r.name}/blob/${r.commit}/`, licence: r.licence, purpose: r.purpose, readOn: r.readOn, filesRead: result.filesRead, filesTotal: all.length, ...(review && { review: { on: review.on, removed: review.removed.map((x) => x.why) } }) };
   index.push(head);
   writeFileSync(`${out}${r.id}.json`, `${JSON.stringify({ ...head, findings: result.findings }, null, 1)}\n`);
   console.log(r.name, `${result.filesRead}/${all.length} files`, `${usesOf(result.findings).length} uses`, `${result.findings.length} findings`);

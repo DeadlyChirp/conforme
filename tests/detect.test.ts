@@ -18,7 +18,7 @@ describe("labelled snippets", () => {
       if (known.has(`${dir}/${name}`)) continue;
       it(`${dir}/${name}`, async () => {
         const { text, labels } = unlabel(readFileSync(new URL(`${dir}/${name}`, root), "utf8"));
-        expect((await find(name, text)).map(labelOf).sort()).toEqual([...labels].sort());
+        expect((await find(name, text)).filter((f) => f.kind !== "import").map(labelOf).sort()).toEqual([...labels].sort());
       });
     }
 });
@@ -43,6 +43,19 @@ describe("details", () => {
   it("follows a model kept on self and imported from a submodule", async () => {
     const f = await find("a.py", "from langchain_openai.chat_models import ChatOpenAI\n\nclass Bot:\n  def __init__(self):\n    self.llm = ChatOpenAI(model=\"m\")\n\n  def ask(self, messages):\n    return self.llm.invoke(messages)\n");
     expect(f.map((x) => [x.kind, x.vendor, x.line, x.clientLine])).toEqual([["llm", "openai", 8, 5]]);
+  });
+  it("follows langchain.llms and langchain.chat_models, called directly or through an agent", async () => {
+    const direct = await find("a.py", "from langchain.llms import OpenAI\nllm = OpenAI(temperature=0.7)\nshow(llm(text))\n");
+    expect(direct.map((x) => [x.kind, x.line])).toEqual([["llm", 3]]);
+    const agent = await find("b.py", "from langchain.agents import initialize_agent\nfrom langchain.chat_models import ChatOpenAI\nagent = initialize_agent([], ChatOpenAI())\nagent.run(messages)\n");
+    expect(agent.map((x) => [x.kind, x.line])).toEqual([["llm", 4]]);
+  });
+  it("an AI library with no call recognised is said, with its line", async () => {
+    const f = await find("a.py", "import os\nimport anthropic\n\ndef go(client):\n    return client.ask(1)\n");
+    expect(f.map((x) => [x.kind, x.line])).toEqual([["import", 2]]);
+    expect(await find("a.ts", "import OpenAI from \"openai\";\nimport { x } from \"./openai\";\nexport const c = new OpenAI();\n")).toMatchObject([{ kind: "import", line: 1 }]);
+    expect(await find("a.ts", "import type OpenAI from \"openai\";\n")).toEqual([]);
+    expect(await find("a.py", "from anthropic import Anthropic\nAnthropic().messages.create(model=\"m\", max_tokens=1, messages=[])\n")).toMatchObject([{ kind: "llm" }]);
   });
   it("max(0, x) keeps a number in a range, max(scores) chooses", async () => {
     const code = (last: string) => `from openai import OpenAI\nc = OpenAI()\nscore = float(c.responses.create(model="m", input="x").output_text)\n${last}\n`;

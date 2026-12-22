@@ -24,7 +24,7 @@ test("the wheel: the code stays, the file grows, then one page", async ({ page }
   await page.goto("/");
   const code = await page.locator("#code").innerText();
   expect(await count(page)).toBe(1);
-  for (const [use, n] of [["répondre aux clients", 14], ["noter des copies", 29], ["trier des CV", 30]] as const) {
+  for (const [use, n] of [["répondre aux clients", 16], ["noter des copies", 37], ["trier des CV", 38]] as const) {
     await page.getByRole("button", { name: "Usage suivant" }).click();
     await expect(page.getByRole("radio", { name: use })).toBeChecked();
     await expect(page.locator(".sheet:not(.away)")).toHaveCount(n);
@@ -63,8 +63,11 @@ test("a stored example becomes a draft, and the use changes it", async ({ page }
   await expect(draft.locator("h1")).toContainText("Resume-Screening-RAG-Pipeline");
   await expect(draft.locator("blockquote").first()).toContainText("Brouillon à faire vérifier par un avocat");
   await expect(draft).toContainText("annexe III, 4(a)");
+  await expect(draft).toContainText("choisi par nous pour cet exemple");
+  await expect(draft).toContainText("Exemple relu à la main");
   await page.getByLabel("À quoi sert ce code").selectOption("spelling");
   await expect(draft).not.toContainText("annexe III, 4(a)");
+  await expect(draft).not.toContainText("choisi par nous pour cet exemple");
   expect(await sideways(page)).toBeLessThanOrEqual(0);
 });
 
@@ -74,6 +77,14 @@ test("a local folder is read in the browser and sent nowhere", async ({ page }) 
   await page.locator("input[type=file]").setInputFiles("fixtures/undeclared");
   await expect(page.locator("#state")).toContainText("3 fichiers lus, 2 usages");
   await expect(page.locator("#draft")).toContainText("src/triage.ts:5");
+  // Nothing is declared in the visitor's place: no point, no question, nothing to export
+  await expect(page.getByLabel("À quoi sert ce code")).toHaveValue("");
+  await expect(page.locator("#draft")).toContainText("Aucun usage n’est déclaré");
+  await expect(page.locator("#draft")).not.toContainText("Points applicables");
+  await expect(page.getByRole("button", { name: "Télécharger" })).toBeHidden();
+  await page.getByLabel("À quoi sert ce code").selectOption("cv");
+  await expect(page.locator("#draft")).toContainText("Points applicables sous condition");
+  await expect(page.getByRole("button", { name: "Télécharger" })).toBeVisible();
 });
 
 test("a wrong address says what to write", async ({ page }) => {
@@ -107,5 +118,5 @@ test("English", async ({ page }) => {
   await page.goto("/?lang=en");
   await expect(page.locator("h1")).toHaveText("Use this code to");
   await page.getByRole("button", { name: "Next use" }).click();
-  await expect(page.locator(".cover")).toContainText("14 points to check");
+  await expect(page.locator(".cover")).toContainText("16 points to check");
 });

@@ -224,7 +224,12 @@ export function startHero(): void {
         el("ul", {}, ...g.items.map((i) => el("li", { onpointerenter: () => light(i), onpointerleave: () => light() }, el("a", { href: i.text.source_url, rel: "external" }, cite(i.text, lang)), `, ${say(i.when[lang])}. `, say(`${title(i.text)[lang]}${lang === "fr" ? " :" : ":"} ${said(i.text)[lang]} `), el("span", { class: "at" }, where(i))))),
       ];
     });
-    $("#reading-body").replaceChildren(...groups, el("h3", {}, say(`${t.questions} (${a.questions.length})`)), el("ul", {}, ...a.questions.map((q) => el("li", {}, say(`${q.ask[lang]} (${q.texts.map((x) => cite(x, lang)).join(" ; ")}) `), el("span", { class: "at" }, where(q))))));
+    const asked = (to: "team" | "lawyer", label: string): HTMLElement[] => {
+      const list = a.questions.filter((q) => q.to === to);
+      if (!list.length) return [];
+      return [el("h3", {}, say(`${label} (${list.length})`)), el("ul", {}, ...list.map((q) => el("li", {}, say(`${q.ask[lang]} (${q.texts.map((x) => cite(x, lang)).join(" ; ")}) `), el("span", { class: "at" }, where(q)))))];
+    };
+    $("#reading-body").replaceChildren(...groups, ...asked("team", t.team), ...asked("lawyer", t.questions));
   }
 
   function show(animate: boolean): void {

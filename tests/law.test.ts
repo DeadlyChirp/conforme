@@ -35,7 +35,7 @@ describe("texts", () => {
 
 describe("same twelve lines, five uses", () => {
   it("counts", () => {
-    expect(WHEEL.map((w) => ids(w).length)).toEqual([1, 14, 29, 30, 1]);
+    expect(WHEEL.map((w) => ids(w).length)).toEqual([1, 16, 37, 38, 1]);
   });
   it("spelling: only AI literacy, the rest is a question", () => {
     expect(ids("spelling")).toEqual(["AIA-4-1"]);
@@ -72,10 +72,10 @@ describe("role", () => {
   it("splits the duties of provider and deployer, with nothing lost", () => {
     const provider = ids("cv", "provider");
     const deployer = ids("cv", "deployer");
-    expect(provider).toEqual(expect.arrayContaining(["AIA-12-1", "AIA-13-1", "AIA-14-1", "AIA-19-1"]));
+    expect(provider).toEqual(expect.arrayContaining(["AIA-9-1", "AIA-10-1", "AIA-11-1", "AIA-12-1", "AIA-13-1", "AIA-14-1", "AIA-15-1", "AIA-17-1", "AIA-18-1", "AIA-19-1"]));
     expect(provider.some((i) => i.startsWith("AIA-26"))).toBe(false);
     expect(deployer).toEqual(expect.arrayContaining(["AIA-26-1", "AIA-26-2", "AIA-26-5", "AIA-26-6", "AIA-26-9", "AIA-26-11"]));
-    expect(deployer).not.toContain("AIA-12-1");
+    for (const id of ["AIA-9-1", "AIA-11-1", "AIA-12-1", "AIA-17-1"]) expect(deployer).not.toContain(id);
     expect(new Set([...provider, ...deployer])).toEqual(new Set(ids("cv")));
   });
   it("workers are informed only when workers are concerned", () => {
@@ -108,6 +108,26 @@ describe("dates", () => {
       expect(groups.map((g) => g.date)).toEqual([...new Set(groups.map((g) => g.date))].sort());
     }
   });
+  it("provider duties of Chapter III, sections 2 and 3, on 2 December 2027", () => {
+    const cv = assess(hero, "cv", "provider", NOW).items;
+    for (const id of ["AIA-9-1", "AIA-10-1", "AIA-11-1", "AIA-15-1", "AIA-17-1", "AIA-18-1"]) expect(cv.find((i) => i.text.id === id)).toMatchObject({ inForce: false, text: { applies_from: "2027-12-02" } });
+  });
+  it("Articles 43, 47, 48 and 72 are questions for the provider, never dated duties", () => {
+    for (const p of PURPOSES) expect(ids(p.id).some((i) => /^AIA-(43|47|48|72)-/.test(i))).toBe(false);
+    const of = (p: string, role: Role) => assess(hero, p, role, NOW).questions;
+    expect(of("cv", "provider").flatMap((q) => q.texts.map((t) => t.id))).toEqual(expect.arrayContaining(["AIA-43-2", "AIA-47-1", "AIA-48-3", "AIA-72-1"]));
+    expect(of("identify", "provider").flatMap((q) => q.texts.map((t) => t.id))).toContain("AIA-43-1");
+    expect(of("cv", "deployer").map((q) => q.id)).not.toContain("conformity");
+  });
+  it("every question goes to the team or to the lawyer", () => {
+    for (const p of PURPOSES) for (const q of assess(hero, p.id, "both", NOW).questions) expect(["team", "lawyer"]).toContain(q.to);
+    expect(assess(hero, "cv", "both", NOW).questions.filter((q) => q.to === "lawyer").map((q) => q.id)).toEqual(["role", "conformity", "monitoring", "registration", "explanation"]);
+  });
+  it("information duties: collected from the person, or from elsewhere", () => {
+    expect(ids("support")).toEqual(expect.arrayContaining(["GDPR-13-1", "GDPR-14-1"]));
+    expect(RULES.find((r) => r.text === "GDPR-25-1")?.when.fr).toBe("si vous êtes responsable du traitement");
+    expect(law("GDPR-35-3").paraphrase_fr).toContain("zone accessible au public");
+  });
   it("Articles 49 and 86 are questions, never dated duties", () => {
     for (const p of PURPOSES) expect(ids(p.id).some((i) => i === "AIA-49" || i === "AIA-86-1")).toBe(false);
     const q = assess(hero, "cv", "both", NOW).questions.map((x) => x.id);
@@ -120,9 +140,22 @@ describe("evidence", () => {
   it("no use of AI, no file", () => {
     expect(assess([], "cv", "both", NOW)).toMatchObject({ items: [], questions: [] });
   });
-  it("no comparison in the code: no automated decision item", () => {
-    const got = ids("cv", "both", without("decision"));
-    for (const id of ["GDPR-22-1", "GDPR-22-3", "GDPR-13-2-f", "GDPR-15-1-h", "GDPR-35-3"]) expect(got).not.toContain(id);
+  const AUTOMATED = ["GDPR-22-1", "GDPR-22-3", "GDPR-13-2-f", "GDPR-15-1-h", "GDPR-35-3"];
+  it("the declared use is a decision about a person: Article 22 and the human question, even with no threshold in the code", () => {
+    for (const p of ["cv", "grading", "credit", "insurance", "monitoring"]) {
+      expect(ids(p, "both", without("decision"))).toEqual(expect.arrayContaining(AUTOMATED));
+      const q = assess(without("decision"), p, "both", NOW).questions;
+      expect(q.map((x) => x.id)).toContain("human-declared");
+      expect(q.map((x) => x.id)).not.toContain("human");
+      for (const i of [...assess(without("decision"), p, "both", NOW).items, ...q]) expect(i.evidence.length).toBeGreaterThan(0);
+    }
+    expect(assess(hero, "cv", "both", NOW).questions.map((q) => q.id)).toContain("human");
+  });
+  it("a use that is not a decision needs the threshold", () => {
+    for (const id of AUTOMATED) {
+      expect(ids("health", "both", without("decision"))).not.toContain(id);
+      expect(ids("health")).toContain(id);
+    }
   });
   it("a local model: no processor and no transfer", () => {
     const got = ids("cv", "both", hero.map((f) => (f.vendor ? { ...f, vendor: "local" } : f)));

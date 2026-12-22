@@ -18,6 +18,10 @@ export interface Source {
   base?: string;
   filesRead: number;
   filesTotal?: number;
+  /** The use was chosen by us, for a stored example. */
+  ours?: boolean;
+  /** Stored example read by hand: what was taken out, and why. */
+  review?: { on: string; removed: Bi[] };
 }
 
 export interface Dossier {
@@ -26,6 +30,8 @@ export interface Dossier {
   uses: Finding[];
   /** Uses seen only in tests, examples and scripts. Counted, not listed: they show how the code may be used. */
   aside: Finding[];
+  /** AI libraries imported in a file where no call was recognised. */
+  imports: Finding[];
   assessment: Assessment;
   data: { label: Bi; sensitive: boolean; findings: Finding[] }[];
   vendors: { id: string; name: string; seat: Bi; uses: Finding[] }[];
@@ -42,11 +48,15 @@ const SEATS: Record<string, Bi> = {
   config: { fr: "éditeur ou région fixés par la configuration", en: "publisher or region set by the configuration" },
 };
 
-export function draft(source: Source, all: Finding[], purposeId: string, role: Role, today: Date): Dossier {
+function inventoryOf(all: Finding[]): Pick<Dossier, "findings" | "uses" | "aside" | "imports"> {
   const main = all.filter((f) => !isSecondary(f.file));
   const findings = usesOf(main).length ? main : all;
   const uses = usesOf(findings);
-  const aside = usesOf(all).filter((u) => !uses.includes(u));
+  return { findings, uses, aside: usesOf(all).filter((u) => !uses.includes(u)), imports: findings.filter((f) => f.kind === "import") };
+}
+
+export function draft(source: Source, all: Finding[], purposeId: string, role: Role, today: Date): Dossier {
+  const { findings, uses, aside, imports } = inventoryOf(all);
   const topics = new Map<string, Finding[]>();
   for (const f of findings) if (f.kind === "data" && f.topic) topics.set(f.topic, [...(topics.get(f.topic) ?? []), f]);
   const vendors = new Map<string, Finding[]>();
@@ -56,6 +66,7 @@ export function draft(source: Source, all: Finding[], purposeId: string, role: R
     findings,
     uses,
     aside,
+    imports,
     assessment: assess(findings, purposeId, role, today),
     data: TOPICS.filter((t) => topics.has(t.id)).map((t) => ({ label: t.label, sensitive: !!t.sensitive, findings: topics.get(t.id)! })),
     vendors: [...vendors].map(([id, u]) => ({ id, name: VENDORS[id].name, seat: SEATS[VENDORS[id].seat], uses: u })),
@@ -64,7 +75,7 @@ export function draft(source: Source, all: Finding[], purposeId: string, role: R
 }
 
 export const WORDS = {
-  title: { fr: "Dossier IA et données personnelles", en: "AI and personal data file" },
+  title: { fr: "Dossier IA et données personnelles", en: "AI and personal data dossier" },
   purpose: { fr: "Usage déclaré", en: "Declared use" },
   role: { fr: "Rôle déclaré", en: "Declared role" },
   roles: {
@@ -77,7 +88,10 @@ export const WORDS = {
   vendors: { fr: "Qui reçoit les données", en: "Who receives the data" },
   record: { fr: "Projet de fiche pour le registre", en: "Draft entry for the record of processing" },
   duties: { fr: "Points applicables sous condition", en: "Points that would apply, with their condition" },
+  imports: { fr: "Imports d'IA vus, appel non trouvé", en: "AI imports seen, call not found" },
+  team: { fr: "Questions pour l'équipe ou le DPO", en: "Questions for the team or the DPO" },
   questions: { fr: "Questions pour l'avocat", en: "Questions for the lawyer" },
+  confirm: { fr: "à confirmer", en: "to be confirmed" },
   limits: { fr: "Ce que ce brouillon ne dit pas", en: "What this draft does not say" },
   ask: { fr: "à compléter", en: "to be completed" },
 } satisfies Record<string, Bi | Record<string, Bi>>;
@@ -108,30 +122,36 @@ export const cite = (t: LawText, lang: Lang): string => {
   return `${name}, ${/^(Ann)/.test(r) ? r.replace("Annexe", "annexe") : `article ${r}`}`;
 };
 
+/** What Article 16 asks of a provider and the list of points leaves out. */
+export const OUTSIDE: Bi = {
+  fr: `Hors de la liste, pour le fournisseur (${cite(law("AIA-16"), "fr")}) : son nom et son adresse sur le système, les mesures correctives, la coopération avec les autorités, l'accessibilité. Hors de la liste aussi : le signalement des incidents graves (${cite(law("AIA-73-1"), "fr")}).`,
+  en: `Left out of the list, for the provider (${cite(law("AIA-16"), "en")}): its name and address on the system, corrective measures, cooperation with the authorities, accessibility. Also left out: the reporting of serious incidents (${cite(law("AIA-73-1"), "en")}).`,
+};
+
 /** French typography: narrow no-break space before double punctuation. */
 export const typo = (s: string, lang: Lang): string => (lang === "fr" ? s.replace(/ ([;!?»])/g, "\u202f$1").replace(/ :/g, "\u00a0:").replace(/« /g, "«\u202f").replace(/'/g, "’") : s.replace(/'/g, "’"));
 
 /** Lines listed in the inventory before the rest is counted. */
 const MOST = 40;
 
-export function toMarkdown(d: Dossier, lang: Lang): string {
-  const a = d.assessment;
+/** Small writer shared by the inventory and the draft. */
+function writer(source: Source, lang: Lang) {
+  const L: string[] = [];
   const t = (b: Bi): string => b[lang];
   const colon = lang === "fr" ? " :" : ":";
-  const at = (e: Evidence): string => (d.source.base ? `[${e.file}:${e.line}](${d.source.base}${encodeURI(e.file)}#L${e.line})` : `\`${e.file}:${e.line}\``);
-  const seen = (list: Evidence[]): string => list.slice(0, 4).map(at).join(", ") + (list.length > 4 ? (lang === "fr" ? ` et ${list.length - 4} autres` : ` and ${list.length - 4} more`) : "");
-  const L: string[] = [];
+  const at = (e: Evidence): string => (source.base ? `[${e.file}:${e.line}](${source.base}${encodeURI(e.file)}#L${e.line})` : `\`${e.file}:${e.line}\``);
   const p = (...s: string[]): void => void L.push(...s, "");
-  p(`> **${t(NOTICE)}**`);
-  p(`# ${t(WORDS.title)}${colon} ${d.source.name}`);
-  p(
-    `- ${t(WORDS.purpose)}${colon} ${t(a.purpose.label)}`,
-    `- ${t(WORDS.role)}${colon} ${t(WORDS.roles[a.role])}`,
-    ...(d.source.commit ? [`- Commit${colon} \`${d.source.commit}\``] : []),
-    `- ${lang === "fr" ? "Fichiers lus" : "Files read"}${colon} ${d.source.filesRead}${d.source.filesTotal && d.source.filesTotal > d.source.filesRead ? ` / ${d.source.filesTotal}` : ""}`,
-    `- ${lang === "fr" ? "Établi le" : "Drafted on"} ${day(d.today.toISOString().slice(0, 10), lang)}`,
-  );
+  // Code between backquotes and link targets stay as they are in the repository
+  const text = (): string => L.join("\n").split(/(`[^`\n]*`|\]\([^)\s]*\))/).map((part, i) => (i % 2 ? part : typo(part, lang))).join("").replace(/\n{3,}/g, "\n\n");
+  const facts = [
+    ...(source.commit ? [`- Commit${colon} \`${source.commit}\``] : []),
+    `- ${lang === "fr" ? "Fichiers lus" : "Files read"}${colon} ${source.filesRead}${source.filesTotal && source.filesTotal > source.filesRead ? ` / ${source.filesTotal}` : ""}`,
+  ];
+  return { t, colon, at, p, text, facts };
+}
 
+function writeUses(w: ReturnType<typeof writer>, d: Pick<Dossier, "uses" | "aside" | "imports">, lang: Lang): void {
+  const { t, colon, at, p } = w;
   p(`## ${t(WORDS.inventory)} (${d.uses.length})`);
   if (!d.uses.length) p(lang === "fr" ? "Aucun appel à un modèle trouvé dans les fichiers lus. Cela ne prouve pas qu'il n'y en a pas." : "No call to a model found in the files read. This does not prove there is none.");
   else p(...d.uses.slice(0, MOST).map((u) => `- ${at(u)} ${u.model ? `\`${u.model}\`, ` : ""}${t(u.reason)}${colon} \`${u.excerpt.replaceAll("`", "'")}\``));
@@ -140,15 +160,58 @@ export function toMarkdown(d: Dossier, lang: Lang): string {
   if (more > 0) p(lang === "fr" ? `Et ${more} autres dans le même code.` : `And ${more} more in the same code.`);
   if (d.aside.length) p(lang === "fr" ? `${d.aside.length} usage${d.aside.length > 1 ? "s" : ""} de plus dans les tests, les exemples et les scripts, laissé${d.aside.length > 1 ? "s" : ""} de côté.` : `${d.aside.length} more use${d.aside.length > 1 ? "s" : ""} in tests, examples and scripts, set aside.`);
 
+  if (d.imports.length) {
+    p(`## ${t(WORDS.imports)} (${d.imports.length})`);
+    p(...d.imports.slice(0, MOST).map((u) => `- ${at(u)}${colon} \`${u.excerpt.replaceAll("`", "'")}\``));
+    if (d.imports.length > MOST) p(lang === "fr" ? `Et ${d.imports.length - MOST} autres.` : `And ${d.imports.length - MOST} more.`);
+  }
+}
+
+/** What the code shows, before anyone has said what it is for: no point, no question, no draft. */
+export function toInventory(source: Source, all: Finding[], lang: Lang): string {
+  const w = writer(source, lang);
+  w.p(`# ${lang === "fr" ? "Usages d'IA dans" : "Uses of AI in"} ${source.name}`);
+  w.p(...w.facts);
+  w.p(lang === "fr" ? "**Aucun usage n'est déclaré.** Dites à quoi sert ce code : les points et les questions en dépendent." : "**No use has been declared.** Say what this code is for: the points and the questions depend on it.");
+  writeUses(w, inventoryOf(all), lang);
+  w.p(`> **${w.t(NOTICE)}**`);
+  return w.text();
+}
+
+export function toMarkdown(d: Dossier, lang: Lang): string {
+  const a = d.assessment;
+  const w = writer(d.source, lang);
+  const { t, colon, at, p } = w;
+  const seen = (list: Evidence[]): string => list.slice(0, 4).map(at).join(", ") + (list.length > 4 ? (lang === "fr" ? ` et ${list.length - 4} autres` : ` and ${list.length - 4} more`) : "");
+  p(`> **${t(NOTICE)}**`);
+  p(`# ${t(WORDS.title)}${colon} ${d.source.name}`);
+  p(
+    `- ${t(WORDS.purpose)}${colon} ${t(a.purpose.label)}${d.source.ours ? (lang === "fr" ? ", choisi par nous pour cet exemple" : ", chosen by us for this example") : ""}`,
+    `- ${t(WORDS.role)}${colon} ${t(WORDS.roles[a.role])}`,
+    ...w.facts,
+    `- ${lang === "fr" ? "Établi le" : "Drafted on"} ${day(d.today.toISOString().slice(0, 10), lang)}`,
+  );
+
+  if (d.source.review) {
+    p(lang === "fr" ? `Exemple relu à la main le ${day(d.source.review.on, lang)}. Retiré de la sortie de l'outil :` : `Example read by hand on ${day(d.source.review.on, lang)}. Taken out of the tool's output:`);
+    p(...d.source.review.removed.map((x) => `- ${t(x)}`));
+  }
+
+  writeUses(w, d, lang);
+
   p(`## ${t(WORDS.data)}`);
   if (!d.data.length) p(lang === "fr" ? "Aucun indice dans les noms ou les consignes. À vérifier avec l'équipe." : "No clue in names or prompts. To be checked with the team.");
-  else p(...d.data.map((x) => `- ${t(x.label)}${x.sensitive ? (lang === "fr" ? " (catégorie particulière possible)" : " (possible special category)") : ""}${colon} ${seen(x.findings)}`));
+  else p(...d.data.map((x) => `- ${t(x.label)}${x.sensitive ? (lang === "fr" ? " (catégorie particulière possible)" : " (possible special category)") : ""}, ${t(WORDS.confirm)}${colon} ${seen(x.findings)}`));
 
   p(`## ${t(WORDS.vendors)}`);
   p(...(d.vendors.length ? d.vendors.map((v) => `- ${v.id === "local" && lang === "en" ? "The machine that runs the code" : v.name}, ${t(v.seat)}. ${lang === "fr" ? "Région réelle à confirmer." : "Actual region to be confirmed."} ${seen(v.uses)}`) : [`- ${t(WORDS.ask)}`]));
 
-  p(`## ${t(WORDS.questions)} (${a.questions.length})`);
-  p(...a.questions.map((q, i) => `${i + 1}. ${t(q.ask)} (${q.texts.map((x) => cite(x, lang)).join(" ; ")}) ${seen(q.evidence)}`));
+  for (const [to, label] of [["team", WORDS.team], ["lawyer", WORDS.questions]] as const) {
+    const list = a.questions.filter((q) => q.to === to);
+    if (!list.length) continue;
+    p(`## ${t(label)} (${list.length})`);
+    p(...list.map((q, i) => `${i + 1}. ${t(q.ask)} (${q.texts.map((x) => cite(x, lang)).join(" ; ")}) ${seen(q.evidence)}`));
+  }
 
   const points = (list: Item[]): void => {
     for (const g of byDate(list)) {
@@ -160,6 +223,7 @@ export function toMarkdown(d: Dossier, lang: Lang): string {
   p(`## ${t(WORDS.duties)} (${a.items.length})`);
   if (a.ban)
     p(lang === "fr" ? "Avec cet usage, le dossier se réduit à une question : le règlement range cette pratique parmi les interdictions, sauf exception." : "With this use, the file comes down to one question: the regulation lists this practice among the bans, subject to an exception.", "", `> ${a.ban.text.extract_fr}`);
+  if (a.items.some((i) => i.text.id === "AIA-17-1")) p(t(OUTSIDE));
   points(a.items);
 
   if (a.items.some((i) => i.text.id === "GDPR-30-1")) {
@@ -167,16 +231,15 @@ export function toMarkdown(d: Dossier, lang: Lang): string {
     p(`## ${t(WORDS.record)}`);
     const rows: [string, string][] =
       lang === "fr"
-        ? [["Finalité", t(a.purpose.label)], ["Personnes et données", d.data.map((x) => t(x.label)).join(", ") || ask], ["Destinataires", d.vendors.map((v) => v.name).join(", ") || ask], ["Transferts hors de l'EEE", d.vendors.some((v) => v.id !== "local") ? "à vérifier avec chaque fournisseur" : ask], ["Durée de conservation", ask], ["Mesures de sécurité", ask], ["Base légale", ask]]
-        : [["Purpose", t(a.purpose.label)], ["People and data", d.data.map((x) => t(x.label)).join(", ") || ask], ["Recipients", d.vendors.map((v) => v.name).join(", ") || ask], ["Transfers outside the EEA", d.vendors.some((v) => v.id !== "local") ? "to be checked with each provider" : ask], ["Retention", ask], ["Security measures", ask], ["Legal basis", ask]];
+        ? [["Finalité", t(a.purpose.label)], ["Personnes et données", d.data.map((x) => `${t(x.label)} (${t(WORDS.confirm)})`).join(", ") || ask], ["Destinataires", d.vendors.map((v) => v.name).join(", ") || ask], ["Transferts hors de l'EEE", d.vendors.some((v) => v.id !== "local") ? "à vérifier avec chaque fournisseur" : ask], ["Durée de conservation", ask], ["Mesures de sécurité", ask], ["Base légale", ask]]
+        : [["Purpose", t(a.purpose.label)], ["People and data", d.data.map((x) => `${t(x.label)} (${t(WORDS.confirm)})`).join(", ") || ask], ["Recipients", d.vendors.map((v) => v.name).join(", ") || ask], ["Transfers outside the EEA", d.vendors.some((v) => v.id !== "local") ? "to be checked with each provider" : ask], ["Retention", ask], ["Security measures", ask], ["Legal basis", ask]];
     p(lang === "fr" ? "| Rubrique | Projet |" : "| Heading | Draft |", "|---|---|", ...rows.map(([k, v]) => `| ${k} | ${v} |`));
   }
   p(`## ${t(WORDS.limits)}`);
   p(...LIMITS.map((x) => `- ${t(x)}`));
   p(lawSources(lang));
   p(`> **${t(NOTICE)}**`);
-  // Code between backquotes and link targets stay as they are in the repository
-  return L.join("\n").split(/(`[^`\n]*`|\]\([^)\s]*\))/).map((part, i) => (i % 2 ? part : typo(part, lang))).join("").replace(/\n{3,}/g, "\n\n");
+  return w.text();
 }
 
 /** Words that would sound like a verdict on a repository. They are kept out of every generated text, and a test checks it. */

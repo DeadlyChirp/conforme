@@ -54,7 +54,9 @@ export const DETECTORS: Detector[] = [
   { id: "langchain-anthropic", kind: "llm", vendor: "anthropic", modules: ["langchain_anthropic", "@langchain/anthropic"], call: LC_RUN, what: chat },
   { id: "langchain-mistral", kind: "llm", vendor: "mistral", modules: ["langchain_mistralai", "@langchain/mistralai"], call: LC_RUN, what: chat },
   { id: "langchain-ollama", kind: "llm", vendor: "local", modules: ["langchain_ollama", "@langchain/ollama"], call: LC_RUN, what: chat },
-  { id: "langchain", kind: "llm", vendor: "router", modules: ["langchain", "langchain_community", "langchain_core", "@langchain/core"], call: new RegExp(`(ChatOpenAI|ChatAnthropic|ChatOllama|OpenAI|Ollama|HuggingFaceHub|LLMChain|RetrievalQA|ConversationalRetrievalChain|init_chat_model|initChatModel|create_agent|AgentExecutor)(\\.from_\\w+)?\\(\\).*${LC_RUN.source}`), what: chat },
+  // langchain.llms and langchain.chat_models: any class of these two modules, called directly or through a method
+  { id: "langchain-model", kind: "llm", vendor: "router", modules: ["langchain", "langchain_community"], call: new RegExp(`^(llms|chat_models)\\.(\\w+\\.)*[A-Z]\\w*\\(\\)($|.*${LC_RUN.source})`), what: chat },
+  { id: "langchain", kind: "llm", vendor: "router", modules: ["langchain", "langchain_community", "langchain_core", "@langchain/core"], call: new RegExp(`(ChatOpenAI|ChatAnthropic|ChatOllama|OpenAI|Ollama|HuggingFaceHub|LLMChain|RetrievalQA|ConversationalRetrievalChain|init_chat_model|initChatModel|create_agent|initialize_agent|AgentExecutor)(\\.from_\\w+)?\\(\\).*${LC_RUN.source}`), what: chat },
   { id: "langchain-embedding", kind: "embedding", vendor: "router", modules: ["langchain", "langchain_community", "langchain_openai", "langchain_huggingface", "@langchain/openai"], call: /Embeddings\(\)\.(a?embed_(query|documents)|embed(Query|Documents))$/, what: embed },
   { id: "llama-index", kind: "llm", vendor: "router", modules: ["llama_index", "llamaindex"], call: /(as_query_engine|asQueryEngine|as_chat_engine|asChatEngine)\(\)\.(a?query|a?chat|stream_chat)$|(OpenAI|Anthropic|Ollama|MistralAI)\(\)\.(a?complete|a?chat)$/, what: chat },
 

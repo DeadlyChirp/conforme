@@ -10,6 +10,136 @@
  "filesTotal": 273,
  "findings": [
   {
+   "file": "deepface/models/FacialRecognition.py",
+   "line": 28,
+   "endLine": 28,
+   "excerpt": "from tensorflow.keras.models import Model",
+   "rule": "import-tensorflow",
+   "kind": "import",
+   "confidence": "low",
+   "reason": {
+    "fr": "bibliothèque « tensorflow.keras.models » importée, appel non trouvé",
+    "en": "library “tensorflow.keras.models” imported, call not found"
+   }
+  },
+  {
+   "file": "deepface/models/FacialRecognition.py",
+   "line": 30,
+   "endLine": 30,
+   "excerpt": "from keras.models import Model",
+   "rule": "import-keras",
+   "kind": "import",
+   "confidence": "low",
+   "reason": {
+    "fr": "bibliothèque « keras.models » importée, appel non trouvé",
+    "en": "library “keras.models” imported, call not found"
+   }
+  },
+  {
+   "file": "deepface/models/demography/tf/Age.py",
+   "line": 22,
+   "endLine": 22,
+   "excerpt": "from keras.models import Model, Sequential",
+   "rule": "import-keras",
+   "kind": "import",
+   "confidence": "low",
+   "reason": {
+    "fr": "bibliothèque « keras.models » importée, appel non trouvé",
+    "en": "library “keras.models” imported, call not found"
+   }
+  },
+  {
+   "file": "deepface/models/demography/tf/Age.py",
+   "line": 25,
+   "endLine": 25,
+   "excerpt": "from tensorflow.keras.models import Model, Sequential",
+   "rule": "import-tensorflow",
+   "kind": "import",
+   "confidence": "low",
+   "reason": {
+    "fr": "bibliothèque « tensorflow.keras.models » importée, appel non trouvé",
+    "en": "library “tensorflow.keras.models” imported, call not found"
+   }
+  },
+  {
+   "file": "deepface/models/demography/tf/Emotion.py",
+   "line": 19,
+   "endLine": 19,
+   "excerpt": "from keras.models import Sequential",
+   "rule": "import-keras",
+   "kind": "import",
+   "confidence": "low",
+   "reason": {
+    "fr": "bibliothèque « keras.models » importée, appel non trouvé",
+    "en": "library “keras.models” imported, call not found"
+   }
+  },
+  {
+   "file": "deepface/models/demography/tf/Emotion.py",
+   "line": 22,
+   "endLine": 22,
+   "excerpt": "from tensorflow.keras.models import Sequential",
+   "rule": "import-tensorflow",
+   "kind": "import",
+   "confidence": "low",
+   "reason": {
+    "fr": "bibliothèque « tensorflow.keras.models » importée, appel non trouvé",
+    "en": "library “tensorflow.keras.models” imported, call not found"
+   }
+  },
+  {
+   "file": "deepface/models/demography/tf/Gender.py",
+   "line": 24,
+   "endLine": 24,
+   "excerpt": "from keras.models import Model, Sequential",
+   "rule": "import-keras",
+   "kind": "import",
+   "confidence": "low",
+   "reason": {
+    "fr": "bibliothèque « keras.models » importée, appel non trouvé",
+    "en": "library “keras.models” imported, call not found"
+   }
+  },
+  {
+   "file": "deepface/models/demography/tf/Gender.py",
+   "line": 27,
+   "endLine": 27,
+   "excerpt": "from tensorflow.keras.models import Model, Sequential",
+   "rule": "import-tensorflow",
+   "kind": "import",
+   "confidence": "low",
+   "reason": {
+    "fr": "bibliothèque « tensorflow.keras.models » importée, appel non trouvé",
+    "en": "library “tensorflow.keras.models” imported, call not found"
+   }
+  },
+  {
+   "file": "deepface/models/demography/tf/Race.py",
+   "line": 20,
+   "endLine": 20,
+   "excerpt": "from keras.models import Model, Sequential",
+   "rule": "import-keras",
+   "kind": "import",
+   "confidence": "low",
+   "reason": {
+    "fr": "bibliothèque « keras.models » importée, appel non trouvé",
+    "en": "library “keras.models” imported, call not found"
+   }
+  },
+  {
+   "file": "deepface/models/demography/tf/Race.py",
+   "line": 23,
+   "endLine": 23,
+   "excerpt": "from tensorflow.keras.models import Model, Sequential",
+   "rule": "import-tensorflow",
+   "kind": "import",
+   "confidence": "low",
+   "reason": {
+    "fr": "bibliothèque « tensorflow.keras.models » importée, appel non trouvé",
+    "en": "library “tensorflow.keras.models” imported, call not found"
+   }
+  },
+  {
    "file": "deepface/models/face_detection/external/Dlib.py",
    "line": 38,
    "endLine": 38,
@@ -88,6 +218,214 @@
    }
   },
   {
+   "file": "deepface/models/facial_recognition/tf/ArcFace.py",
+   "line": 20,
+   "endLine": 20,
+   "excerpt": "from keras.models import Model",
+   "rule": "import-keras",
+   "kind": "import",
+   "confidence": "low",
+   "reason": {
+    "fr": "bibliothèque « keras.models » importée, appel non trouvé",
+    "en": "library “keras.models” imported, call not found"
+   }
+  },
+  {
+   "file": "deepface/models/facial_recognition/tf/ArcFace.py",
+   "line": 33,
+   "endLine": 33,
+   "excerpt": "from tensorflow.keras.models import Model",
+   "rule": "import-tensorflow",
+   "kind": "import",
+   "confidence": "low",
+   "reason": {
+    "fr": "bibliothèque « tensorflow.keras.models » importée, appel non trouvé",
+    "en": "library “tensorflow.keras.models” imported, call not found"
+   }
+  },
+  {
+   "file": "deepface/models/facial_recognition/tf/DeepID.py",
+   "line": 14,
+   "endLine": 14,
+   "excerpt": "from keras.models import Model",
+   "rule": "import-keras",
+   "kind": "import",
+   "confidence": "low",
+   "reason": {
+    "fr": "bibliothèque « keras.models » importée, appel non trouvé",
+    "en": "library “keras.models” imported, call not found"
+   }
+  },
+  {
+   "file": "deepface/models/facial_recognition/tf/DeepID.py",
+   "line": 26,
+   "endLine": 26,
+   "excerpt": "from tensorflow.keras.models import Model",
+   "rule": "import-tensorflow",
+   "kind": "import",
+   "confidence": "low",
+   "reason": {
+    "fr": "bibliothèque « tensorflow.keras.models » importée, appel non trouvé",
+    "en": "library “tensorflow.keras.models” imported, call not found"
+   }
+  },
+  {
+   "file": "deepface/models/facial_recognition/tf/Facenet.py",
+   "line": 20,
+   "endLine": 20,
+   "excerpt": "from keras.models import Model",
+   "rule": "import-keras",
+   "kind": "import",
+   "confidence": "low",
+   "reason": {
+    "fr": "bibliothèque « keras.models » importée, appel non trouvé",
+    "en": "library “keras.models” imported, call not found"
+   }
+  },
+  {
+   "file": "deepface/models/facial_recognition/tf/Facenet.py",
+   "line": 34,
+   "endLine": 34,
+   "excerpt": "from tensorflow.keras.models import Model",
+   "rule": "import-tensorflow",
+   "kind": "import",
+   "confidence": "low",
+   "reason": {
+    "fr": "bibliothèque « tensorflow.keras.models » importée, appel non trouvé",
+    "en": "library “tensorflow.keras.models” imported, call not found"
+   }
+  },
+  {
+   "file": "deepface/models/facial_recognition/tf/FbDeepFace.py",
+   "line": 15,
+   "endLine": 15,
+   "excerpt": "from keras.models import Model, Sequential",
+   "rule": "import-keras",
+   "kind": "import",
+   "confidence": "low",
+   "reason": {
+    "fr": "bibliothèque « keras.models » importée, appel non trouvé",
+    "en": "library “keras.models” imported, call not found"
+   }
+  },
+  {
+   "file": "deepface/models/facial_recognition/tf/FbDeepFace.py",
+   "line": 24,
+   "endLine": 24,
+   "excerpt": "from tensorflow.keras.models import Model, Sequential",
+   "rule": "import-tensorflow",
+   "kind": "import",
+   "confidence": "low",
+   "reason": {
+    "fr": "bibliothèque « tensorflow.keras.models » importée, appel non trouvé",
+    "en": "library “tensorflow.keras.models” imported, call not found"
+   }
+  },
+  {
+   "file": "deepface/models/facial_recognition/tf/GhostFaceNet.py",
+   "line": 5,
+   "endLine": 5,
+   "excerpt": "import tensorflow as tf",
+   "rule": "import-tensorflow",
+   "kind": "import",
+   "confidence": "low",
+   "reason": {
+    "fr": "bibliothèque « tensorflow » importée, appel non trouvé",
+    "en": "library “tensorflow” imported, call not found"
+   }
+  },
+  {
+   "file": "deepface/models/facial_recognition/tf/GhostFaceNet.py",
+   "line": 16,
+   "endLine": 16,
+   "excerpt": "import keras",
+   "rule": "import-keras",
+   "kind": "import",
+   "confidence": "low",
+   "reason": {
+    "fr": "bibliothèque « keras » importée, appel non trouvé",
+    "en": "library “keras” imported, call not found"
+   }
+  },
+  {
+   "file": "deepface/models/facial_recognition/tf/OpenFace.py",
+   "line": 5,
+   "endLine": 5,
+   "excerpt": "import tensorflow as tf",
+   "rule": "import-tensorflow",
+   "kind": "import",
+   "confidence": "low",
+   "reason": {
+    "fr": "bibliothèque « tensorflow » importée, appel non trouvé",
+    "en": "library “tensorflow” imported, call not found"
+   }
+  },
+  {
+   "file": "deepface/models/facial_recognition/tf/OpenFace.py",
+   "line": 16,
+   "endLine": 16,
+   "excerpt": "from keras.models import Model",
+   "rule": "import-keras",
+   "kind": "import",
+   "confidence": "low",
+   "reason": {
+    "fr": "bibliothèque « keras.models » importée, appel non trouvé",
+    "en": "library “keras.models” imported, call not found"
+   }
+  },
+  {
+   "file": "deepface/models/facial_recognition/tf/VGGFace.py",
+   "line": 19,
+   "endLine": 19,
+   "excerpt": "from keras.models import Model, Sequential",
+   "rule": "import-keras",
+   "kind": "import",
+   "confidence": "low",
+   "reason": {
+    "fr": "bibliothèque « keras.models » importée, appel non trouvé",
+    "en": "library “keras.models” imported, call not found"
+   }
+  },
+  {
+   "file": "deepface/models/facial_recognition/tf/VGGFace.py",
+   "line": 29,
+   "endLine": 29,
+   "excerpt": "from tensorflow.keras.models import Model, Sequential",
+   "rule": "import-tensorflow",
+   "kind": "import",
+   "confidence": "low",
+   "reason": {
+    "fr": "bibliothèque « tensorflow.keras.models » importée, appel non trouvé",
+    "en": "library “tensorflow.keras.models” imported, call not found"
+   }
+  },
+  {
+   "file": "deepface/models/spoofing/tf/FasNetBackbone.py",
+   "line": 15,
+   "endLine": 15,
+   "excerpt": "from keras.models import Model",
+   "rule": "import-keras",
+   "kind": "import",
+   "confidence": "low",
+   "reason": {
+    "fr": "bibliothèque « keras.models » importée, appel non trouvé",
+    "en": "library “keras.models” imported, call not found"
+   }
+  },
+  {
+   "file": "deepface/models/spoofing/tf/FasNetBackbone.py",
+   "line": 33,
+   "endLine": 33,
+   "excerpt": "from tensorflow.keras.models import Model",
+   "rule": "import-tensorflow",
+   "kind": "import",
+   "confidence": "low",
+   "reason": {
+    "fr": "bibliothèque « tensorflow.keras.models » importée, appel non trouvé",
+    "en": "library “tensorflow.keras.models” imported, call not found"
+   }
+  },
+  {
    "file": "deepface/api/src/modules/models/service.py",
    "line": 25,
    "endLine": 25,
@@ -146,6 +484,32 @@
    "reason": {
     "fr": "bibliothèque « dlib » déclarée (Machine qui exécute le code)",
     "en": "library “dlib” declared (Machine qui exécute le code)"
+   }
+  },
+  {
+   "file": "deepface/commons/package_utils.py",
+   "line": 22,
+   "endLine": 22,
+   "excerpt": "import tensorflow as tf",
+   "rule": "import-tensorflow",
+   "kind": "import",
+   "confidence": "low",
+   "reason": {
+    "fr": "bibliothèque « tensorflow » importée, appel non trouvé",
+    "en": "library “tensorflow” imported, call not found"
+   }
+  },
+  {
+   "file": "deepface/commons/package_utils.py",
+   "line": 52,
+   "endLine": 52,
+   "excerpt": "import tf_keras",
+   "rule": "import-tf",
+   "kind": "import",
+   "confidence": "low",
+   "reason": {
+    "fr": "bibliothèque « tf_keras » importée, appel non trouvé",
+    "en": "library “tf_keras” imported, call not found"
    }
   },
   {
@@ -455,6 +819,19 @@
   },
   {
    "file": "experiments/engines/benchmark.py",
+   "line": 132,
+   "endLine": 132,
+   "excerpt": "import tensorflow as framework  # pylint: disable=import-outside-toplevel",
+   "rule": "import-tensorflow",
+   "kind": "import",
+   "confidence": "low",
+   "reason": {
+    "fr": "bibliothèque « tensorflow » importée, appel non trouvé",
+    "en": "library “tensorflow” imported, call not found"
+   }
+  },
+  {
+   "file": "experiments/engines/benchmark.py",
    "line": 194,
    "endLine": 199,
    "excerpt": "return DeepFace.represent(",
@@ -467,6 +844,19 @@
    "reason": {
     "fr": "traitement de visages (deepface.DeepFace.represent)",
     "en": "processing of faces (deepface.DeepFace.represent)"
+   }
+  },
+  {
+   "file": "experiments/engines/report.py",
+   "line": 19,
+   "endLine": 19,
+   "excerpt": "from deepface.config.threshold import thresholds",
+   "rule": "import-deepface",
+   "kind": "import",
+   "confidence": "low",
+   "reason": {
+    "fr": "bibliothèque « deepface.config.threshold » importée, appel non trouvé",
+    "en": "library “deepface.config.threshold” imported, call not found"
    }
   },
   {
@@ -653,6 +1043,32 @@
    }
   },
   {
+   "file": "deepface/modules/database/pinecone.py",
+   "line": 29,
+   "endLine": 29,
+   "excerpt": "from pinecone import Pinecone, ServerlessSpec",
+   "rule": "import-pinecone",
+   "kind": "import",
+   "confidence": "low",
+   "reason": {
+    "fr": "bibliothèque « pinecone » importée, appel non trouvé",
+    "en": "library “pinecone” imported, call not found"
+   }
+  },
+  {
+   "file": "deepface/modules/database/qdrant.py",
+   "line": 19,
+   "endLine": 19,
+   "excerpt": "from qdrant_client import QdrantClient as _QdrantClient",
+   "rule": "import-qdrant",
+   "kind": "import",
+   "confidence": "low",
+   "reason": {
+    "fr": "bibliothèque « qdrant_client » importée, appel non trouvé",
+    "en": "library “qdrant_client” imported, call not found"
+   }
+  },
+  {
    "file": "deepface/api/src/modules/core/service.py",
    "line": 48,
    "endLine": 56,
@@ -713,6 +1129,19 @@
    "reason": {
     "fr": "analyse d'un visage : âge, genre, émotion ou origine selon les options (deepface.DeepFace.analyze)",
     "en": "analysis of a face: age, gender, emotion or origin depending on options (deepface.DeepFace.analyze)"
+   }
+  },
+  {
+   "file": "tests/integration/test_find_color_model.py",
+   "line": 8,
+   "endLine": 8,
+   "excerpt": "from deepface.modules import recognition, verification",
+   "rule": "import-deepface",
+   "kind": "import",
+   "confidence": "low",
+   "reason": {
+    "fr": "bibliothèque « deepface.modules » importée, appel non trouvé",
+    "en": "library “deepface.modules” imported, call not found"
    }
   },
   {
@@ -834,6 +1263,97 @@
    }
   },
   {
+   "file": "tests/unit/test_ann_query_face_order.py",
+   "line": 4,
+   "endLine": 4,
+   "excerpt": "from deepface.modules import datastore",
+   "rule": "import-deepface",
+   "kind": "import",
+   "confidence": "low",
+   "reason": {
+    "fr": "bibliothèque « deepface.modules » importée, appel non trouvé",
+    "en": "library “deepface.modules” imported, call not found"
+   }
+  },
+  {
+   "file": "tests/unit/test_face_crop_bounds.py",
+   "line": 9,
+   "endLine": 9,
+   "excerpt": "from deepface.models.Detector import FacialAreaRegion",
+   "rule": "import-deepface",
+   "kind": "import",
+   "confidence": "low",
+   "reason": {
+    "fr": "bibliothèque « deepface.models.Detector » importée, appel non trouvé",
+    "en": "library “deepface.models.Detector” imported, call not found"
+   }
+  },
+  {
+   "file": "tests/unit/test_mediapipe_concurrent_inference.py",
+   "line": 10,
+   "endLine": 10,
+   "excerpt": "from deepface.models.face_detection.external.MediaPipe import MediaPipeClient",
+   "rule": "import-deepface",
+   "kind": "import",
+   "confidence": "low",
+   "reason": {
+    "fr": "bibliothèque « deepface.models.face_detection.external.MediaPipe » importée, appel non trouvé",
+    "en": "library “deepface.models.face_detection.external.MediaPipe” imported, call not found"
+   }
+  },
+  {
+   "file": "tests/unit/test_opencv_concurrent_inference.py",
+   "line": 10,
+   "endLine": 10,
+   "excerpt": "from deepface.models.face_detection.opencv.OpenCv import OpenCvClient",
+   "rule": "import-deepface",
+   "kind": "import",
+   "confidence": "low",
+   "reason": {
+    "fr": "bibliothèque « deepface.models.face_detection.opencv.OpenCv » importée, appel non trouvé",
+    "en": "library “deepface.models.face_detection.opencv.OpenCv” imported, call not found"
+   }
+  },
+  {
+   "file": "tests/unit/test_sqlite_face_buffers.py",
+   "line": 11,
+   "endLine": 11,
+   "excerpt": "from deepface.modules.database.sqlite import SqliteClient",
+   "rule": "import-deepface",
+   "kind": "import",
+   "confidence": "low",
+   "reason": {
+    "fr": "bibliothèque « deepface.modules.database.sqlite » importée, appel non trouvé",
+    "en": "library “deepface.modules.database.sqlite” imported, call not found"
+   }
+  },
+  {
+   "file": "tests/unit/test_ssd_concurrent_inference.py",
+   "line": 11,
+   "endLine": 11,
+   "excerpt": "from deepface.models.face_detection.opencv import Ssd",
+   "rule": "import-deepface",
+   "kind": "import",
+   "confidence": "low",
+   "reason": {
+    "fr": "bibliothèque « deepface.models.face_detection.opencv » importée, appel non trouvé",
+    "en": "library “deepface.models.face_detection.opencv” imported, call not found"
+   }
+  },
+  {
+   "file": "tests/integration/test_database_clients.py",
+   "line": 9,
+   "endLine": 9,
+   "excerpt": "from deepface.modules import datastore",
+   "rule": "import-deepface",
+   "kind": "import",
+   "confidence": "low",
+   "reason": {
+    "fr": "bibliothèque « deepface.modules » importée, appel non trouvé",
+    "en": "library “deepface.modules” imported, call not found"
+   }
+  },
+  {
    "file": "tests/integration/test_filestore_find.py",
    "line": 88,
    "endLine": 88,
@@ -944,6 +1464,214 @@
    }
   },
   {
+   "file": "tests/integration/test_gallery_read_indexes.py",
+   "line": 13,
+   "endLine": 13,
+   "excerpt": "from deepface.modules.database.mongo import MongoDbClient",
+   "rule": "import-deepface",
+   "kind": "import",
+   "confidence": "low",
+   "reason": {
+    "fr": "bibliothèque « deepface.modules.database.mongo » importée, appel non trouvé",
+    "en": "library “deepface.modules.database.mongo” imported, call not found"
+   }
+  },
+  {
+   "file": "tests/integration/test_milvus_complete_gallery_lite.py",
+   "line": 10,
+   "endLine": 10,
+   "excerpt": "from deepface.modules.database import milvus",
+   "rule": "import-deepface",
+   "kind": "import",
+   "confidence": "low",
+   "reason": {
+    "fr": "bibliothèque « deepface.modules.database » importée, appel non trouvé",
+    "en": "library “deepface.modules.database” imported, call not found"
+   }
+  },
+  {
+   "file": "tests/integration/test_milvus_distance_lite.py",
+   "line": 8,
+   "endLine": 8,
+   "excerpt": "from deepface.modules import datastore",
+   "rule": "import-deepface",
+   "kind": "import",
+   "confidence": "low",
+   "reason": {
+    "fr": "bibliothèque « deepface.modules » importée, appel non trouvé",
+    "en": "library “deepface.modules” imported, call not found"
+   }
+  },
+  {
+   "file": "tests/integration/test_milvus_registration_lite.py",
+   "line": 11,
+   "endLine": 11,
+   "excerpt": "from deepface.modules.database import milvus",
+   "rule": "import-deepface",
+   "kind": "import",
+   "confidence": "low",
+   "reason": {
+    "fr": "bibliothèque « deepface.modules.database » importée, appel non trouvé",
+    "en": "library “deepface.modules.database” imported, call not found"
+   }
+  },
+  {
+   "file": "tests/integration/test_mysql_index_transactions.py",
+   "line": 10,
+   "endLine": 10,
+   "excerpt": "from deepface.modules.database.mysql import MySqlClient, _parse_uri",
+   "rule": "import-deepface",
+   "kind": "import",
+   "confidence": "low",
+   "reason": {
+    "fr": "bibliothèque « deepface.modules.database.mysql » importée, appel non trouvé",
+    "en": "library “deepface.modules.database.mysql” imported, call not found"
+   }
+  },
+  {
+   "file": "tests/integration/test_mysql_uri_database.py",
+   "line": 10,
+   "endLine": 10,
+   "excerpt": "from deepface.modules.database.mysql import MySqlClient, _parse_uri",
+   "rule": "import-deepface",
+   "kind": "import",
+   "confidence": "low",
+   "reason": {
+    "fr": "bibliothèque « deepface.modules.database.mysql » importée, appel non trouvé",
+    "en": "library “deepface.modules.database.mysql” imported, call not found"
+   }
+  },
+  {
+   "file": "tests/integration/test_neo4j_search_lifetime.py",
+   "line": 9,
+   "endLine": 9,
+   "excerpt": "from deepface.modules import datastore",
+   "rule": "import-deepface",
+   "kind": "import",
+   "confidence": "low",
+   "reason": {
+    "fr": "bibliothèque « deepface.modules » importée, appel non trouvé",
+    "en": "library “deepface.modules” imported, call not found"
+   }
+  },
+  {
+   "file": "tests/integration/test_pgvector_decoder.py",
+   "line": 14,
+   "endLine": 14,
+   "excerpt": "from deepface.modules import datastore",
+   "rule": "import-deepface",
+   "kind": "import",
+   "confidence": "low",
+   "reason": {
+    "fr": "bibliothèque « deepface.modules » importée, appel non trouvé",
+    "en": "library “deepface.modules” imported, call not found"
+   }
+  },
+  {
+   "file": "tests/integration/test_postgres_register.py",
+   "line": 8,
+   "endLine": 8,
+   "excerpt": "from deepface import DeepFace",
+   "rule": "import-deepface",
+   "kind": "import",
+   "confidence": "low",
+   "reason": {
+    "fr": "bibliothèque « deepface » importée, appel non trouvé",
+    "en": "library “deepface” imported, call not found"
+   }
+  },
+  {
+   "file": "tests/integration/test_postgres_search.py",
+   "line": 8,
+   "endLine": 8,
+   "excerpt": "from deepface import DeepFace",
+   "rule": "import-deepface",
+   "kind": "import",
+   "confidence": "low",
+   "reason": {
+    "fr": "bibliothèque « deepface » importée, appel non trouvé",
+    "en": "library “deepface” imported, call not found"
+   }
+  },
+  {
+   "file": "tests/integration/test_register_qdrant_cleanup.py",
+   "line": 8,
+   "endLine": 8,
+   "excerpt": "from deepface.modules import datastore",
+   "rule": "import-deepface",
+   "kind": "import",
+   "confidence": "low",
+   "reason": {
+    "fr": "bibliothèque « deepface.modules » importée, appel non trouvé",
+    "en": "library “deepface.modules” imported, call not found"
+   }
+  },
+  {
+   "file": "tests/integration/test_registration_path_case.py",
+   "line": 12,
+   "endLine": 12,
+   "excerpt": "from deepface.modules import datastore, modeling",
+   "rule": "import-deepface",
+   "kind": "import",
+   "confidence": "low",
+   "reason": {
+    "fr": "bibliothèque « deepface.modules » importée, appel non trouvé",
+    "en": "library “deepface.modules” imported, call not found"
+   }
+  },
+  {
+   "file": "tests/integration/test_search_qdrant_cleanup.py",
+   "line": 6,
+   "endLine": 6,
+   "excerpt": "from deepface.modules import datastore",
+   "rule": "import-deepface",
+   "kind": "import",
+   "confidence": "low",
+   "reason": {
+    "fr": "bibliothèque « deepface.modules » importée, appel non trouvé",
+    "en": "library “deepface.modules” imported, call not found"
+   }
+  },
+  {
+   "file": "tests/integration/test_sqlite_write_rollback.py",
+   "line": 8,
+   "endLine": 8,
+   "excerpt": "from deepface.modules.database.sqlite import SqliteClient",
+   "rule": "import-deepface",
+   "kind": "import",
+   "confidence": "low",
+   "reason": {
+    "fr": "bibliothèque « deepface.modules.database.sqlite » importée, appel non trouvé",
+    "en": "library “deepface.modules.database.sqlite” imported, call not found"
+   }
+  },
+  {
+   "file": "tests/integration/test_weaviate_search.py",
+   "line": 9,
+   "endLine": 9,
+   "excerpt": "from deepface import DeepFace",
+   "rule": "import-deepface",
+   "kind": "import",
+   "confidence": "low",
+   "reason": {
+    "fr": "bibliothèque « deepface » importée, appel non trouvé",
+    "en": "library “deepface” imported, call not found"
+   }
+  },
+  {
+   "file": "tests/integration/test_weight_sources.py",
+   "line": 11,
+   "endLine": 11,
+   "excerpt": "from deepface.modules import modeling",
+   "rule": "import-deepface",
+   "kind": "import",
+   "confidence": "low",
+   "reason": {
+    "fr": "bibliothèque « deepface.modules » importée, appel non trouvé",
+    "en": "library “deepface.modules” imported, call not found"
+   }
+  },
+  {
    "file": "tests/unit/overlay.py",
    "line": 13,
    "endLine": 13,
@@ -989,6 +1717,19 @@
    "reason": {
     "fr": "traitement de visages (deepface.DeepFace.stream)",
     "en": "processing of faces (deepface.DeepFace.stream)"
+   }
+  },
+  {
+   "file": "tests/unit/test_analyze_numpy_batch.py",
+   "line": 6,
+   "endLine": 6,
+   "excerpt": "from deepface.modules import demography, modeling",
+   "rule": "import-deepface",
+   "kind": "import",
+   "confidence": "low",
+   "reason": {
+    "fr": "bibliothèque « deepface.modules » importée, appel non trouvé",
+    "en": "library “deepface.modules” imported, call not found"
    }
   },
   {
@@ -1680,6 +2421,188 @@
    }
   },
   {
+   "file": "tests/unit/test_angular_distance.py",
+   "line": 3,
+   "endLine": 3,
+   "excerpt": "from deepface.modules import verification as target",
+   "rule": "import-deepface",
+   "kind": "import",
+   "confidence": "low",
+   "reason": {
+    "fr": "bibliothèque « deepface.modules » importée, appel non trouvé",
+    "en": "library “deepface.modules” imported, call not found"
+   }
+  },
+  {
+   "file": "tests/unit/test_api_form_images.py",
+   "line": 10,
+   "endLine": 10,
+   "excerpt": "from deepface.api.src.app import create_app",
+   "rule": "import-deepface",
+   "kind": "import",
+   "confidence": "low",
+   "reason": {
+    "fr": "bibliothèque « deepface.api.src.app » importée, appel non trouvé",
+    "en": "library “deepface.api.src.app” imported, call not found"
+   }
+  },
+  {
+   "file": "tests/unit/test_api_form_options.py",
+   "line": 8,
+   "endLine": 8,
+   "excerpt": "from deepface.api.src.modules.core.routes import read_options",
+   "rule": "import-deepface",
+   "kind": "import",
+   "confidence": "low",
+   "reason": {
+    "fr": "bibliothèque « deepface.api.src.modules.core.routes » importée, appel non trouvé",
+    "en": "library “deepface.api.src.modules.core.routes” imported, call not found"
+   }
+  },
+  {
+   "file": "tests/unit/test_api.py",
+   "line": 25,
+   "endLine": 25,
+   "excerpt": "from deepface.api.src.app import create_app",
+   "rule": "import-deepface",
+   "kind": "import",
+   "confidence": "low",
+   "reason": {
+    "fr": "bibliothèque « deepface.api.src.app » importée, appel non trouvé",
+    "en": "library “deepface.api.src.app” imported, call not found"
+   }
+  },
+  {
+   "file": "tests/unit/test_backend_isolation.py",
+   "line": 11,
+   "endLine": 11,
+   "excerpt": "from deepface.commons import backend_utils",
+   "rule": "import-deepface",
+   "kind": "import",
+   "confidence": "low",
+   "reason": {
+    "fr": "bibliothèque « deepface.commons » importée, appel non trouvé",
+    "en": "library “deepface.commons” imported, call not found"
+   }
+  },
+  {
+   "file": "tests/unit/test_base64_decode.py",
+   "line": 7,
+   "endLine": 7,
+   "excerpt": "from deepface.commons import image_utils",
+   "rule": "import-deepface",
+   "kind": "import",
+   "confidence": "low",
+   "reason": {
+    "fr": "bibliothèque « deepface.commons » importée, appel non trouvé",
+    "en": "library “deepface.commons” imported, call not found"
+   }
+  },
+  {
+   "file": "tests/unit/test_buffalo_preprocessing.py",
+   "line": 6,
+   "endLine": 6,
+   "excerpt": "from deepface.models.facial_recognition.onnx.Buffalo_L import Buffalo_L",
+   "rule": "import-deepface",
+   "kind": "import",
+   "confidence": "low",
+   "reason": {
+    "fr": "bibliothèque « deepface.models.facial_recognition.onnx.Buffalo_L » importée, appel non trouvé",
+    "en": "library “deepface.models.facial_recognition.onnx.Buffalo_L” imported, call not found"
+   }
+  },
+  {
+   "file": "tests/unit/test_cached_gallery_query.py",
+   "line": 6,
+   "endLine": 6,
+   "excerpt": "from deepface.modules import recognition",
+   "rule": "import-deepface",
+   "kind": "import",
+   "confidence": "low",
+   "reason": {
+    "fr": "bibliothèque « deepface.modules » importée, appel non trouvé",
+    "en": "library “deepface.modules” imported, call not found"
+   }
+  },
+  {
+   "file": "tests/unit/test_cassandra_contact_points.py",
+   "line": 3,
+   "endLine": 3,
+   "excerpt": "from deepface.modules.database.cassandra import _parse_uri",
+   "rule": "import-deepface",
+   "kind": "import",
+   "confidence": "low",
+   "reason": {
+    "fr": "bibliothèque « deepface.modules.database.cassandra » importée, appel non trouvé",
+    "en": "library “deepface.modules.database.cassandra” imported, call not found"
+   }
+  },
+  {
+   "file": "tests/unit/test_centerface_empty.py",
+   "line": 8,
+   "endLine": 8,
+   "excerpt": "from deepface.models.face_detection.onnx.CenterFace import CenterFace, CenterFaceClient",
+   "rule": "import-deepface",
+   "kind": "import",
+   "confidence": "low",
+   "reason": {
+    "fr": "bibliothèque « deepface.models.face_detection.onnx.CenterFace » importée, appel non trouvé",
+    "en": "library “deepface.models.face_detection.onnx.CenterFace” imported, call not found"
+   }
+  },
+  {
+   "file": "tests/unit/test_centerface_request_geometry.py",
+   "line": 11,
+   "endLine": 11,
+   "excerpt": "from deepface.models.face_detection.onnx.CenterFace import CenterFace, CenterFaceClient",
+   "rule": "import-deepface",
+   "kind": "import",
+   "confidence": "low",
+   "reason": {
+    "fr": "bibliothèque « deepface.models.face_detection.onnx.CenterFace » importée, appel non trouvé",
+    "en": "library “deepface.models.face_detection.onnx.CenterFace” imported, call not found"
+   }
+  },
+  {
+   "file": "tests/unit/test_commons.py",
+   "line": 8,
+   "endLine": 8,
+   "excerpt": "from deepface.commons import folder_utils, weight_utils, package_utils",
+   "rule": "import-deepface",
+   "kind": "import",
+   "confidence": "low",
+   "reason": {
+    "fr": "bibliothèque « deepface.commons » importée, appel non trouvé",
+    "en": "library “deepface.commons” imported, call not found"
+   }
+  },
+  {
+   "file": "tests/unit/test_commons.py",
+   "line": 22,
+   "endLine": 22,
+   "excerpt": "from keras.models import Sequential",
+   "rule": "import-keras",
+   "kind": "import",
+   "confidence": "low",
+   "reason": {
+    "fr": "bibliothèque « keras.models » importée, appel non trouvé",
+    "en": "library “keras.models” imported, call not found"
+   }
+  },
+  {
+   "file": "tests/unit/test_commons.py",
+   "line": 25,
+   "endLine": 25,
+   "excerpt": "from tensorflow.keras.models import Sequential",
+   "rule": "import-tensorflow",
+   "kind": "import",
+   "confidence": "low",
+   "reason": {
+    "fr": "bibliothèque « tensorflow.keras.models » importée, appel non trouvé",
+    "en": "library “tensorflow.keras.models” imported, call not found"
+   }
+  },
+  {
    "file": "tests/unit/test_datastore_formats.py",
    "line": 62,
    "endLine": 62,
@@ -1721,6 +2644,32 @@
    "reason": {
     "fr": "une entrée ou une sortie du modèle est écrite dans un journal",
     "en": "an input or an output of the model is written to a log"
+   }
+  },
+  {
+   "file": "tests/unit/test_datastore_normalized_metric.py",
+   "line": 9,
+   "endLine": 9,
+   "excerpt": "from deepface.modules import datastore, verification",
+   "rule": "import-deepface",
+   "kind": "import",
+   "confidence": "low",
+   "reason": {
+    "fr": "bibliothèque « deepface.modules » importée, appel non trouvé",
+    "en": "library “deepface.modules” imported, call not found"
+   }
+  },
+  {
+   "file": "tests/unit/test_default_dict_threshold.py",
+   "line": 6,
+   "endLine": 6,
+   "excerpt": "from deepface.modules import recognition",
+   "rule": "import-deepface",
+   "kind": "import",
+   "confidence": "low",
+   "reason": {
+    "fr": "bibliothèque « deepface.modules » importée, appel non trouvé",
+    "en": "library “deepface.modules” imported, call not found"
    }
   },
   {
@@ -1869,6 +2818,19 @@
    "reason": {
     "fr": "traitement de visages (deepface.DeepFace.verify)",
     "en": "processing of faces (deepface.DeepFace.verify)"
+   }
+  },
+  {
+   "file": "tests/unit/test_euclidean_dimensions.py",
+   "line": 6,
+   "endLine": 6,
+   "excerpt": "from deepface.modules import verification",
+   "rule": "import-deepface",
+   "kind": "import",
+   "confidence": "low",
+   "reason": {
+    "fr": "bibliothèque « deepface.modules » importée, appel non trouvé",
+    "en": "library “deepface.modules” imported, call not found"
    }
   },
   {
@@ -2518,6 +3480,45 @@
    "reason": {
     "fr": "traitement de visages (deepface.DeepFace.represent)",
     "en": "processing of faces (deepface.DeepFace.represent)"
+   }
+  },
+  {
+   "file": "tests/unit/test_faiss_missing_neighbours.py",
+   "line": 10,
+   "endLine": 10,
+   "excerpt": "from deepface.modules import datastore",
+   "rule": "import-deepface",
+   "kind": "import",
+   "confidence": "low",
+   "reason": {
+    "fr": "bibliothèque « deepface.modules » importée, appel non trouvé",
+    "en": "library “deepface.modules” imported, call not found"
+   }
+  },
+  {
+   "file": "tests/unit/test_filestore.py",
+   "line": 8,
+   "endLine": 8,
+   "excerpt": "from deepface.modules import filestore",
+   "rule": "import-deepface",
+   "kind": "import",
+   "confidence": "low",
+   "reason": {
+    "fr": "bibliothèque « deepface.modules » importée, appel non trouvé",
+    "en": "library “deepface.modules” imported, call not found"
+   }
+  },
+  {
+   "file": "tests/unit/test_find_color_consistency.py",
+   "line": 7,
+   "endLine": 7,
+   "excerpt": "from deepface.models.Detector import DetectedFace, FacialAreaRegion",
+   "rule": "import-deepface",
+   "kind": "import",
+   "confidence": "low",
+   "reason": {
+    "fr": "bibliothèque « deepface.models.Detector » importée, appel non trouvé",
+    "en": "library “deepface.models.Detector” imported, call not found"
    }
   },
   {
@@ -3529,6 +4530,331 @@
    }
   },
   {
+   "file": "tests/unit/test_ftp_connection.py",
+   "line": 6,
+   "endLine": 6,
+   "excerpt": "from deepface.modules.filestore import FtpFileStore",
+   "rule": "import-deepface",
+   "kind": "import",
+   "confidence": "low",
+   "reason": {
+    "fr": "bibliothèque « deepface.modules.filestore » importée, appel non trouvé",
+    "en": "library “deepface.modules.filestore” imported, call not found"
+   }
+  },
+  {
+   "file": "tests/unit/test_ftp_path_encoding.py",
+   "line": 6,
+   "endLine": 6,
+   "excerpt": "from deepface.modules.filestore import FtpFileStore",
+   "rule": "import-deepface",
+   "kind": "import",
+   "confidence": "low",
+   "reason": {
+    "fr": "bibliothèque « deepface.modules.filestore » importée, appel non trouvé",
+    "en": "library “deepface.modules.filestore” imported, call not found"
+   }
+  },
+  {
+   "file": "tests/unit/test_gallery_detection_policy.py",
+   "line": 10,
+   "endLine": 10,
+   "excerpt": "from deepface.models.FacialRecognition import FacialRecognition",
+   "rule": "import-deepface",
+   "kind": "import",
+   "confidence": "low",
+   "reason": {
+    "fr": "bibliothèque « deepface.models.FacialRecognition » importée, appel non trouvé",
+    "en": "library “deepface.models.FacialRecognition” imported, call not found"
+   }
+  },
+  {
+   "file": "tests/unit/test_ghostfacenet_padding.py",
+   "line": 11,
+   "endLine": 11,
+   "excerpt": "from deepface.models.facial_recognition.pytorch.GhostFaceNet import ConvBn",
+   "rule": "import-deepface",
+   "kind": "import",
+   "confidence": "low",
+   "reason": {
+    "fr": "bibliothèque « deepface.models.facial_recognition.pytorch.GhostFaceNet » importée, appel non trouvé",
+    "en": "library “deepface.models.facial_recognition.pytorch.GhostFaceNet” imported, call not found"
+   }
+  },
+  {
+   "file": "tests/unit/test_grayscale_float_faces.py",
+   "line": 6,
+   "endLine": 6,
+   "excerpt": "from deepface.modules import detection",
+   "rule": "import-deepface",
+   "kind": "import",
+   "confidence": "low",
+   "reason": {
+    "fr": "bibliothèque « deepface.modules » importée, appel non trouvé",
+    "en": "library “deepface.modules” imported, call not found"
+   }
+  },
+  {
+   "file": "tests/unit/test_grpc_identify.py",
+   "line": 10,
+   "endLine": 10,
+   "excerpt": "from deepface.commons.logger import Logger",
+   "rule": "import-deepface",
+   "kind": "import",
+   "confidence": "low",
+   "reason": {
+    "fr": "bibliothèque « deepface.commons.logger » importée, appel non trouvé",
+    "en": "library “deepface.commons.logger” imported, call not found"
+   }
+  },
+  {
+   "file": "tests/unit/test_grpc.py",
+   "line": 10,
+   "endLine": 10,
+   "excerpt": "from deepface.commons.logger import Logger",
+   "rule": "import-deepface",
+   "kind": "import",
+   "confidence": "low",
+   "reason": {
+    "fr": "bibliothèque « deepface.commons.logger » importée, appel non trouvé",
+    "en": "library “deepface.commons.logger” imported, call not found"
+   }
+  },
+  {
+   "file": "tests/unit/test_http_image_cleanup.py",
+   "line": 9,
+   "endLine": 9,
+   "excerpt": "from deepface.commons import image_utils",
+   "rule": "import-deepface",
+   "kind": "import",
+   "confidence": "low",
+   "reason": {
+    "fr": "bibliothèque « deepface.commons » importée, appel non trouvé",
+    "en": "library “deepface.commons” imported, call not found"
+   }
+  },
+  {
+   "file": "tests/unit/test_image_hash_nanoseconds.py",
+   "line": 8,
+   "endLine": 8,
+   "excerpt": "from deepface.commons import image_utils",
+   "rule": "import-deepface",
+   "kind": "import",
+   "confidence": "low",
+   "reason": {
+    "fr": "bibliothèque « deepface.commons » importée, appel non trouvé",
+    "en": "library “deepface.commons” imported, call not found"
+   }
+  },
+  {
+   "file": "tests/unit/test_index_client_cleanup.py",
+   "line": 9,
+   "endLine": 9,
+   "excerpt": "from deepface.modules import datastore",
+   "rule": "import-deepface",
+   "kind": "import",
+   "confidence": "low",
+   "reason": {
+    "fr": "bibliothèque « deepface.modules » importée, appel non trouvé",
+    "en": "library “deepface.modules” imported, call not found"
+   }
+  },
+  {
+   "file": "tests/unit/test_landmark_sanitization.py",
+   "line": 3,
+   "endLine": 3,
+   "excerpt": "from deepface.modules.detection import extract_faces, DetectedFace, FacialAreaRegion, is_valid_landmark",
+   "rule": "import-deepface",
+   "kind": "import",
+   "confidence": "low",
+   "reason": {
+    "fr": "bibliothèque « deepface.modules.detection » importée, appel non trouvé",
+    "en": "library “deepface.modules.detection” imported, call not found"
+   }
+  },
+  {
+   "file": "tests/unit/test_mcp.py",
+   "line": 18,
+   "endLine": 18,
+   "excerpt": "from deepface.api.src import mcp_server",
+   "rule": "import-deepface",
+   "kind": "import",
+   "confidence": "low",
+   "reason": {
+    "fr": "bibliothèque « deepface.api.src » importée, appel non trouvé",
+    "en": "library “deepface.api.src” imported, call not found"
+   }
+  },
+  {
+   "file": "tests/unit/test_mediapipe_color_order.py",
+   "line": 8,
+   "endLine": 8,
+   "excerpt": "from deepface.models.face_detection.external.MediaPipe import MediaPipeClient",
+   "rule": "import-deepface",
+   "kind": "import",
+   "confidence": "low",
+   "reason": {
+    "fr": "bibliothèque « deepface.models.face_detection.external.MediaPipe » importée, appel non trouvé",
+    "en": "library “deepface.models.face_detection.external.MediaPipe” imported, call not found"
+   }
+  },
+  {
+   "file": "tests/unit/test_mediapipe_installation.py",
+   "line": 8,
+   "endLine": 8,
+   "excerpt": "from deepface.models.face_detection.external.MediaPipe import MediaPipeClient",
+   "rule": "import-deepface",
+   "kind": "import",
+   "confidence": "low",
+   "reason": {
+    "fr": "bibliothèque « deepface.models.face_detection.external.MediaPipe » importée, appel non trouvé",
+    "en": "library “deepface.models.face_detection.external.MediaPipe” imported, call not found"
+   }
+  },
+  {
+   "file": "tests/unit/test_milvus_complete_gallery.py",
+   "line": 9,
+   "endLine": 9,
+   "excerpt": "from deepface.modules.database.milvus import MilvusClient",
+   "rule": "import-deepface",
+   "kind": "import",
+   "confidence": "low",
+   "reason": {
+    "fr": "bibliothèque « deepface.modules.database.milvus » importée, appel non trouvé",
+    "en": "library “deepface.modules.database.milvus” imported, call not found"
+   }
+  },
+  {
+   "file": "tests/unit/test_milvus_distance.py",
+   "line": 10,
+   "endLine": 10,
+   "excerpt": "from deepface.modules import datastore",
+   "rule": "import-deepface",
+   "kind": "import",
+   "confidence": "low",
+   "reason": {
+    "fr": "bibliothèque « deepface.modules » importée, appel non trouvé",
+    "en": "library “deepface.modules” imported, call not found"
+   }
+  },
+  {
+   "file": "tests/unit/test_milvus_stable_ids.py",
+   "line": 12,
+   "endLine": 12,
+   "excerpt": "from deepface.modules.database.milvus import MilvusClient",
+   "rule": "import-deepface",
+   "kind": "import",
+   "confidence": "low",
+   "reason": {
+    "fr": "bibliothèque « deepface.modules.database.milvus » importée, appel non trouvé",
+    "en": "library “deepface.modules.database.milvus” imported, call not found"
+   }
+  },
+  {
+   "file": "tests/unit/test_mongo_identify_ids.py",
+   "line": 21,
+   "endLine": 21,
+   "excerpt": "from deepface.api.src.app import create_app",
+   "rule": "import-deepface",
+   "kind": "import",
+   "confidence": "low",
+   "reason": {
+    "fr": "bibliothèque « deepface.api.src.app » importée, appel non trouvé",
+    "en": "library “deepface.api.src.app” imported, call not found"
+   }
+  },
+  {
+   "file": "tests/unit/test_mtcnn_engines.py",
+   "line": 7,
+   "endLine": 7,
+   "excerpt": "from deepface.commons import backend_utils",
+   "rule": "import-deepface",
+   "kind": "import",
+   "confidence": "low",
+   "reason": {
+    "fr": "bibliothèque « deepface.commons » importée, appel non trouvé",
+    "en": "library “deepface.commons” imported, call not found"
+   }
+  },
+  {
+   "file": "tests/unit/test_neo4j_connection_uri.py",
+   "line": 10,
+   "endLine": 10,
+   "excerpt": "from deepface.modules.database.neo4j import Neo4jClient",
+   "rule": "import-deepface",
+   "kind": "import",
+   "confidence": "low",
+   "reason": {
+    "fr": "bibliothèque « deepface.modules.database.neo4j » importée, appel non trouvé",
+    "en": "library “deepface.modules.database.neo4j” imported, call not found"
+   }
+  },
+  {
+   "file": "tests/unit/test_onnx_directml_session.py",
+   "line": 10,
+   "endLine": 10,
+   "excerpt": "from deepface.commons import onnx_utils",
+   "rule": "import-deepface",
+   "kind": "import",
+   "confidence": "low",
+   "reason": {
+    "fr": "bibliothèque « deepface.commons » importée, appel non trouvé",
+    "en": "library “deepface.commons” imported, call not found"
+   }
+  },
+  {
+   "file": "tests/unit/test_onnx_dynamic_shapes.py",
+   "line": 6,
+   "endLine": 6,
+   "excerpt": "from deepface.commons import onnx_utils",
+   "rule": "import-deepface",
+   "kind": "import",
+   "confidence": "low",
+   "reason": {
+    "fr": "bibliothèque « deepface.commons » importée, appel non trouvé",
+    "en": "library “deepface.commons” imported, call not found"
+   }
+  },
+  {
+   "file": "tests/unit/test_onnx_preload_dlls.py",
+   "line": 10,
+   "endLine": 10,
+   "excerpt": "from deepface.commons import onnx_utils",
+   "rule": "import-deepface",
+   "kind": "import",
+   "confidence": "low",
+   "reason": {
+    "fr": "bibliothèque « deepface.commons » importée, appel non trouvé",
+    "en": "library “deepface.commons” imported, call not found"
+   }
+  },
+  {
+   "file": "tests/unit/test_onnx_providers.py",
+   "line": 5,
+   "endLine": 5,
+   "excerpt": "from deepface.commons import onnx_utils",
+   "rule": "import-deepface",
+   "kind": "import",
+   "confidence": "low",
+   "reason": {
+    "fr": "bibliothèque « deepface.commons » importée, appel non trouvé",
+    "en": "library “deepface.commons” imported, call not found"
+   }
+  },
+  {
+   "file": "tests/unit/test_opencv_haarcascade.py",
+   "line": 8,
+   "endLine": 8,
+   "excerpt": "from deepface.models.face_detection.opencv import OpenCv",
+   "rule": "import-deepface",
+   "kind": "import",
+   "confidence": "low",
+   "reason": {
+    "fr": "bibliothèque « deepface.models.face_detection.opencv » importée, appel non trouvé",
+    "en": "library “deepface.models.face_detection.opencv” imported, call not found"
+   }
+  },
+  {
    "file": "tests/unit/test_output_normalization.py",
    "line": 11,
    "endLine": 15,
@@ -3734,6 +5060,45 @@
    "reason": {
     "fr": "traitement de visages (deepface.DeepFace.represent)",
     "en": "processing of faces (deepface.DeepFace.represent)"
+   }
+  },
+  {
+   "file": "tests/unit/test_pinecone_index_names.py",
+   "line": 7,
+   "endLine": 7,
+   "excerpt": "from deepface.modules.database.pinecone import PineconeClient",
+   "rule": "import-deepface",
+   "kind": "import",
+   "confidence": "low",
+   "reason": {
+    "fr": "bibliothèque « deepface.modules.database.pinecone » importée, appel non trouvé",
+    "en": "library “deepface.modules.database.pinecone” imported, call not found"
+   }
+  },
+  {
+   "file": "tests/unit/test_pinecone_listing_pages.py",
+   "line": 8,
+   "endLine": 8,
+   "excerpt": "from deepface.modules.database.pinecone import PineconeClient",
+   "rule": "import-deepface",
+   "kind": "import",
+   "confidence": "low",
+   "reason": {
+    "fr": "bibliothèque « deepface.modules.database.pinecone » importée, appel non trouvé",
+    "en": "library “deepface.modules.database.pinecone” imported, call not found"
+   }
+  },
+  {
+   "file": "tests/unit/test_register_connection_cleanup.py",
+   "line": 6,
+   "endLine": 6,
+   "excerpt": "from deepface.modules import datastore",
+   "rule": "import-deepface",
+   "kind": "import",
+   "confidence": "low",
+   "reason": {
+    "fr": "bibliothèque « deepface.modules » importée, appel non trouvé",
+    "en": "library “deepface.modules” imported, call not found"
    }
   },
   {
@@ -4858,6 +6223,45 @@
    }
   },
   {
+   "file": "tests/unit/test_representation_empty_faces.py",
+   "line": 10,
+   "endLine": 10,
+   "excerpt": "from deepface.modules import representation",
+   "rule": "import-deepface",
+   "kind": "import",
+   "confidence": "low",
+   "reason": {
+    "fr": "bibliothèque « deepface.modules » importée, appel non trouvé",
+    "en": "library “deepface.modules” imported, call not found"
+   }
+  },
+  {
+   "file": "tests/unit/test_return_type.py",
+   "line": 5,
+   "endLine": 5,
+   "excerpt": "from deepface.commons import package_utils",
+   "rule": "import-deepface",
+   "kind": "import",
+   "confidence": "low",
+   "reason": {
+    "fr": "bibliothèque « deepface.commons » importée, appel non trouvé",
+    "en": "library “deepface.commons” imported, call not found"
+   }
+  },
+  {
+   "file": "tests/unit/test_s3_object_paths.py",
+   "line": 7,
+   "endLine": 7,
+   "excerpt": "from deepface.modules.filestore import S3FileStore",
+   "rule": "import-deepface",
+   "kind": "import",
+   "confidence": "low",
+   "reason": {
+    "fr": "bibliothèque « deepface.modules.filestore » importée, appel non trouvé",
+    "en": "library “deepface.modules.filestore” imported, call not found"
+   }
+  },
+  {
    "file": "tests/unit/test_scrfd.py",
    "line": 69,
    "endLine": 69,
@@ -4902,6 +6306,123 @@
    }
   },
   {
+   "file": "tests/unit/test_search_graph_lifetime.py",
+   "line": 8,
+   "endLine": 8,
+   "excerpt": "from deepface.modules import datastore",
+   "rule": "import-deepface",
+   "kind": "import",
+   "confidence": "low",
+   "reason": {
+    "fr": "bibliothèque « deepface.modules » importée, appel non trouvé",
+    "en": "library “deepface.modules” imported, call not found"
+   }
+  },
+  {
+   "file": "tests/unit/test_similarity_confidence.py",
+   "line": 6,
+   "endLine": 6,
+   "excerpt": "from deepface.modules import modeling, recognition, verification",
+   "rule": "import-deepface",
+   "kind": "import",
+   "confidence": "low",
+   "reason": {
+    "fr": "bibliothèque « deepface.modules » importée, appel non trouvé",
+    "en": "library “deepface.modules” imported, call not found"
+   }
+  },
+  {
+   "file": "tests/unit/test_single_read_find.py",
+   "line": 7,
+   "endLine": 7,
+   "excerpt": "from deepface.modules import recognition",
+   "rule": "import-deepface",
+   "kind": "import",
+   "confidence": "low",
+   "reason": {
+    "fr": "bibliothèque « deepface.modules » importée, appel non trouvé",
+    "en": "library “deepface.modules” imported, call not found"
+   }
+  },
+  {
+   "file": "tests/unit/test_singleton.py",
+   "line": 1,
+   "endLine": 1,
+   "excerpt": "from deepface.commons.logger import Logger",
+   "rule": "import-deepface",
+   "kind": "import",
+   "confidence": "low",
+   "reason": {
+    "fr": "bibliothèque « deepface.commons.logger » importée, appel non trouvé",
+    "en": "library “deepface.commons.logger” imported, call not found"
+   }
+  },
+  {
+   "file": "tests/unit/test_sqlite_database.py",
+   "line": 9,
+   "endLine": 9,
+   "excerpt": "from deepface.modules import datastore",
+   "rule": "import-deepface",
+   "kind": "import",
+   "confidence": "low",
+   "reason": {
+    "fr": "bibliothèque « deepface.modules » importée, appel non trouvé",
+    "en": "library “deepface.modules” imported, call not found"
+   }
+  },
+  {
+   "file": "tests/unit/test_ssd_input_preprocessing.py",
+   "line": 12,
+   "endLine": 12,
+   "excerpt": "from deepface.models.face_detection.opencv import Ssd",
+   "rule": "import-deepface",
+   "kind": "import",
+   "confidence": "low",
+   "reason": {
+    "fr": "bibliothèque « deepface.models.face_detection.opencv » importée, appel non trouvé",
+    "en": "library “deepface.models.face_detection.opencv” imported, call not found"
+   }
+  },
+  {
+   "file": "tests/unit/test_ssd_opencv_version.py",
+   "line": 5,
+   "endLine": 5,
+   "excerpt": "from deepface.models.face_detection.opencv import Ssd",
+   "rule": "import-deepface",
+   "kind": "import",
+   "confidence": "low",
+   "reason": {
+    "fr": "bibliothèque « deepface.models.face_detection.opencv » importée, appel non trouvé",
+    "en": "library “deepface.models.face_detection.opencv” imported, call not found"
+   }
+  },
+  {
+   "file": "tests/unit/test_stream_opencv.py",
+   "line": 5,
+   "endLine": 5,
+   "excerpt": "from deepface.modules import streaming",
+   "rule": "import-deepface",
+   "kind": "import",
+   "confidence": "low",
+   "reason": {
+    "fr": "bibliothèque « deepface.modules » importée, appel non trouvé",
+    "en": "library “deepface.modules” imported, call not found"
+   }
+  },
+  {
+   "file": "tests/unit/test_stream_recording_target.py",
+   "line": 5,
+   "endLine": 5,
+   "excerpt": "from deepface.modules import streaming",
+   "rule": "import-deepface",
+   "kind": "import",
+   "confidence": "low",
+   "reason": {
+    "fr": "bibliothèque « deepface.modules » importée, appel non trouvé",
+    "en": "library “deepface.modules” imported, call not found"
+   }
+  },
+  {
    "file": "tests/unit/test_thin_image_resize.py",
    "line": 51,
    "endLine": 51,
@@ -4915,6 +6436,32 @@
    "reason": {
     "fr": "traitement de visages (deepface.DeepFace.represent)",
     "en": "processing of faces (deepface.DeepFace.represent)"
+   }
+  },
+  {
+   "file": "tests/unit/test_underperforming_warning.py",
+   "line": 7,
+   "endLine": 7,
+   "excerpt": "from deepface.commons.logger import Logger",
+   "rule": "import-deepface",
+   "kind": "import",
+   "confidence": "low",
+   "reason": {
+    "fr": "bibliothèque « deepface.commons.logger » importée, appel non trouvé",
+    "en": "library “deepface.commons.logger” imported, call not found"
+   }
+  },
+  {
+   "file": "tests/unit/test_unicode_image_paths.py",
+   "line": 7,
+   "endLine": 7,
+   "excerpt": "from deepface.commons.image_utils import load_image",
+   "rule": "import-deepface",
+   "kind": "import",
+   "confidence": "low",
+   "reason": {
+    "fr": "bibliothèque « deepface.commons.image_utils » importée, appel non trouvé",
+    "en": "library “deepface.commons.image_utils” imported, call not found"
    }
   },
   {
@@ -5869,6 +7416,71 @@
    }
   },
   {
+   "file": "tests/unit/test_version.py",
+   "line": 5,
+   "endLine": 5,
+   "excerpt": "from deepface import DeepFace",
+   "rule": "import-deepface",
+   "kind": "import",
+   "confidence": "low",
+   "reason": {
+    "fr": "bibliothèque « deepface » importée, appel non trouvé",
+    "en": "library “deepface” imported, call not found"
+   }
+  },
+  {
+   "file": "tests/unit/test_vgg_descriptor_memory.py",
+   "line": 9,
+   "endLine": 9,
+   "excerpt": "from deepface.models.facial_recognition.pytorch import VGGFace  # noqa: E402",
+   "rule": "import-deepface",
+   "kind": "import",
+   "confidence": "low",
+   "reason": {
+    "fr": "bibliothèque « deepface.models.facial_recognition.pytorch » importée, appel non trouvé",
+    "en": "library “deepface.models.facial_recognition.pytorch” imported, call not found"
+   }
+  },
+  {
+   "file": "tests/unit/test_weaviate_client.py",
+   "line": 12,
+   "endLine": 12,
+   "excerpt": "from deepface import __version__",
+   "rule": "import-deepface",
+   "kind": "import",
+   "confidence": "low",
+   "reason": {
+    "fr": "bibliothèque « deepface » importée, appel non trouvé",
+    "en": "library “deepface” imported, call not found"
+   }
+  },
+  {
+   "file": "tests/unit/test_weight_download_soft_failure.py",
+   "line": 9,
+   "endLine": 9,
+   "excerpt": "from deepface.commons import weight_utils",
+   "rule": "import-deepface",
+   "kind": "import",
+   "confidence": "low",
+   "reason": {
+    "fr": "bibliothèque « deepface.commons » importée, appel non trouvé",
+    "en": "library “deepface.commons” imported, call not found"
+   }
+  },
+  {
+   "file": "tests/unit/test_yolo_engines.py",
+   "line": 7,
+   "endLine": 7,
+   "excerpt": "from deepface.commons import backend_utils",
+   "rule": "import-deepface",
+   "kind": "import",
+   "confidence": "low",
+   "reason": {
+    "fr": "bibliothèque « deepface.commons » importée, appel non trouvé",
+    "en": "library “deepface.commons” imported, call not found"
+   }
+  },
+  {
    "file": "tests/unit/test_yunet_border_crops.py",
    "line": 39,
    "endLine": 41,
@@ -5955,6 +7567,32 @@
    "reason": {
     "fr": "la sortie du modèle est comparée à une valeur",
     "en": "the output of the model is compared to a value"
+   }
+  },
+  {
+   "file": "tests/unit/test_yunet_empty_nms.py",
+   "line": 8,
+   "endLine": 8,
+   "excerpt": "from deepface.models.face_detection.onnx.YuNet import INPUT_SIZE, STRIDES, YuNetClient",
+   "rule": "import-deepface",
+   "kind": "import",
+   "confidence": "low",
+   "reason": {
+    "fr": "bibliothèque « deepface.models.face_detection.onnx.YuNet » importée, appel non trouvé",
+    "en": "library “deepface.models.face_detection.onnx.YuNet” imported, call not found"
+   }
+  },
+  {
+   "file": "tests/unit/test_zero_threshold.py",
+   "line": 9,
+   "endLine": 9,
+   "excerpt": "from deepface.modules import modeling, recognition, verification",
+   "rule": "import-deepface",
+   "kind": "import",
+   "confidence": "low",
+   "reason": {
+    "fr": "bibliothèque « deepface.modules » importée, appel non trouvé",
+    "en": "library “deepface.modules” imported, call not found"
    }
   },
   {
