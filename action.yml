@@ -16,6 +16,7 @@ runs:
     - uses: actions/setup-node@v5
       with:
         node-version: 24
+        package-manager-cache: false
     - name: Install the two runtime libraries
       shell: bash
       working-directory: ${{ github.action_path }}
